@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/*
+ * C Suite Collision design tokens.
+ * Every colour, radius and type token used by the site is defined here and
+ * exposed to Tailwind as utilities (bg-ink, text-muted, rounded-card, ...).
+ */
+@theme {
+  /* Brand colour */
+  --color-green: #a3f550;        /* Electric Green: fills, CTAs, data. Never text on white. */
+  --color-green-dark: #306b20;   /* Accessible green for text on white (6.6:1). */
+  --color-green-soft: #edfcdc;   /* Tint of Electric Green for quiet data fills. */
+  --color-ink: #101110;
+  --color-ink-2: #1b1d1b;        /* Raised surface on ink. */
+  --color-ink-3: #2a2d2a;        /* Hairlines on ink. */
+  --color-white: #ffffff;
+  --color-mist: #f3f5f1;
+  --color-muted: #5c625b;        /* Secondary text (6.2:1 on white). */
+  --color-muted-dark: #a1a79f;   /* Secondary text on ink (7.9:1). */
+  --color-line: #e4e7e1;
+  --color-line-strong: #d3d8cf;
+  --color-alert: #b4421f;        /* Attention states in product UI (5.4:1). */
+
+  /* Type */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --text-display: clamp(2.75rem, 1.6rem + 5vw, 5.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.045em;
+  --text-headline: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.04em;
+  --text-title: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.025em;
+  --text-lede: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lede--line-height: 1.55;
+  --text-lede--letter-spacing: -0.01em;
+
+  /* Radius: one consistent 8–12px family */
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--color-green);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: var(--color-green);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility section-y {
+  padding-block: 6rem;
+  @media (width >= 64rem) {
+    padding-block: 9rem;
+  }
+}
+
+/* Lead dialog entrance */
+.lead-dialog[open] {
+  animation: dialog-in 280ms var(--ease-out-quart);
+}
+.lead-dialog[open]::backdrop {
+  animation: backdrop-in 280ms var(--ease-out-quart);
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
