@@ -23,7 +23,7 @@ const tabs: Array<{
     key: "operations",
     label: "Operations",
     summary:
-      "See where you make money and where it slips away, category by category and technician by technician. Then see how the best shops like yours compare.",
+      "See where you make money and where it slips away, category by category and technician by technician. Every number has a target, and you can watch yourself close the gap month by month.",
     pains: [
       "Leaving money on every estimate?",
       "Margin leaking where you can't see it?",
@@ -59,9 +59,9 @@ const tabs: Array<{
     label: "Lead capture",
     soon: true,
     summary:
-      "Every call, form and message is a car that could be in your bays. Lead capture will help make sure each one gets an answer.",
-    pains: ["Losing leads you already paid for?"],
-    features: ["Missed inquiries", "Lead follow-up", "Inquiry tracking"],
+      "Every estimate that hasn't turned into a repair order lands on a daily follow-up list, with the reason each job is won or lost. Easy to follow up, easy to see why.",
+    pains: ["Losing leads you already paid for?", "Estimates that never come back?"],
+    features: ["Daily follow-up list", "Open estimates not yet repair orders", "Why jobs are won or lost", "Estimate-to-RO conversion against target"],
   },
 ];
 

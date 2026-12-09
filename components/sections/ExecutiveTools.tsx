@@ -10,7 +10,7 @@ const team = [
   { role: "CFO", area: "Finance", line: "Margins, cash flow and forecasting." },
   { role: "COO", area: "Operations", line: "Production, capacity and efficiency." },
   { role: "CMO", area: "Marketing", line: "Get found. Look consistent everywhere." },
-  { role: "CRO", area: "Lead capture", line: "Turn more inquiries into jobs.", soon: true },
+  { role: "CRO", area: "Lead capture", line: "A daily follow-up list for estimates that haven't become jobs.", soon: true },
   { role: "HR", area: "People", line: "Staffing, training and accountability.", soon: true },
   { role: "CTO", area: "Technology", line: "Automation that takes work off your plate.", soon: true },
   { role: "CEO", area: "Strategy", line: "Risk, growth and a business that runs without you.", soon: true },

@@ -7,6 +7,7 @@ import { SampleTag } from "@/components/ui/SampleTag";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadButton } from "@/components/lead/LeadButton";
 import { useEnter } from "@/components/dashboard/charts";
+import { cn } from "@/lib/cn";
 
 /* ----------------------------------------------------------------------------
  * Illustrative peer distribution (sample data, not real shops).
@@ -76,7 +77,7 @@ export function Benchmarking() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-7">
-            <Eyebrow onInk>PEER BENCHMARKS</Eyebrow>
+            <Eyebrow onInk>BENCHMARKS AND LEVELS</Eyebrow>
             <h2 id="bench-title" className="mt-5 text-display font-medium">
               Average isn&apos;t
               <br />
@@ -166,18 +167,172 @@ export function Benchmarking() {
             </svg>
           </div>
 
-          <div className="mt-10 flex flex-col gap-6 border-t border-ink-3 pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-md text-[0.9375rem] text-muted-dark">
-              Every metric is shown against the shops doing it best, so you always know what good
-              looks like.
-            </p>
-            <LeadButton source="benchmarks" variant="green" size="lg" arrow className="w-full sm:w-auto">
-              See how your shop compares
-            </LeadButton>
-          </div>
         </div>
+
+        <Levels />
       </Container>
     </section>
+  );
+}
+
+/* ----------------------------------------------------------------------------
+ * Levels and targets. Illustrative sample data; level names and score bands
+ * are proposals awaiting validation (see the strategic blueprint).
+ * ------------------------------------------------------------------------- */
+
+const LEVELS = [
+  { name: "Elite", min: 90 },
+  { name: "Premier", min: 80 },
+  { name: "Advanced", min: 70 },
+  { name: "Established", min: 60 },
+  { name: "Progressing", min: 50 },
+  { name: "Developing", min: 40 },
+  { name: "Foundational", min: 30 },
+  { name: "Emerging", min: 0 },
+];
+
+const levelOf = (score: number) => LEVELS.find((l) => score >= l.min)!;
+const nextOf = (score: number) => [...LEVELS].reverse().find((l) => l.min > score);
+
+const OVERALL = 74;
+
+const categories = [
+  { name: "Financial performance", score: 78 },
+  { name: "Labor", score: 82 },
+  { name: "Operations", score: 71 },
+  { name: "Estimating", score: 67 },
+  { name: "Capture", score: 64 },
+  { name: "Marketing", score: 58 },
+  { name: "Customer experience", score: 86 },
+  { name: "Repair quality and safety", score: 91 },
+];
+
+function Levels() {
+  const current = levelOf(OVERALL);
+  const next = nextOf(OVERALL);
+  return (
+    <div className="mt-6 rounded-card border border-ink-3 bg-ink-2 p-5 sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-start justify-between gap-6">
+        <div className="max-w-xl">
+          <h3 className="text-title font-medium">Level up every part of your business.</h3>
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-dark">
+            Each area gets its own score, level and next target, so you can improve one at a time. Together they make
+            your overall ranking. Every shop can reach Elite; there&apos;s no curve.
+          </p>
+        </div>
+        <SampleTag onInk />
+      </div>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+        {/* Overall ranking + ladder */}
+        <div>
+          <p className="text-[0.8125rem] text-muted-dark">Overall ranking</p>
+          <p className="mt-2 font-mono text-[4rem] leading-none font-medium tracking-[-0.05em] tabular">
+            {OVERALL}
+            <span className="text-[0.35em] tracking-[-0.02em] text-muted-dark">/100</span>
+          </p>
+          <p className="mt-3 text-[0.9375rem]">
+            <span className="text-green">{current.name}</span>
+            {next && <span className="text-muted-dark"> · {next.min - OVERALL} pts to {next.name}</span>}
+          </p>
+          <ol className="mt-6 space-y-1" aria-label="Achievement levels">
+            {LEVELS.map((l, i) => {
+              const isCurrent = l.name === current.name;
+              const max = i === 0 ? 100 : LEVELS[i - 1].min - 1;
+              return (
+                <li
+                  key={l.name}
+                  aria-current={isCurrent ? "step" : undefined}
+                  className={cn(
+                    "flex items-center justify-between rounded-[6px] px-2.5 py-1 text-[0.8125rem]",
+                    isCurrent ? "bg-green font-medium text-ink" : "text-muted-dark",
+                  )}
+                >
+                  <span>
+                    <span className={cn("mr-2.5 font-mono text-[0.6875rem]", isCurrent ? "text-ink" : "text-muted-dark")}>
+                      0{i + 1}
+                    </span>
+                    {l.name}
+                  </span>
+                  <span className="font-mono text-[0.6875rem] tabular">
+                    {l.min}–{max}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* Category levels and targets */}
+        <div>
+          <div className="hidden grid-cols-[1fr_7rem_6.5rem] gap-4 border-b border-ink-3 pb-2 text-[0.75rem] text-muted-dark sm:grid">
+            <span>Area</span>
+            <span>Level</span>
+            <span className="text-right">Next target</span>
+          </div>
+          <ul>
+            {categories.map((c, i) => {
+              const lvl = levelOf(c.score);
+              const nxt = nextOf(c.score);
+              return (
+                <li
+                  key={c.name}
+                  className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 border-b border-ink-3 py-3.5 sm:grid-cols-[1fr_7rem_6.5rem]"
+                >
+                  <div className="min-w-0">
+                    <p className="flex items-baseline justify-between gap-3 text-[0.875rem]">
+                      {c.name}
+                      <span className="font-mono text-[0.8125rem] tabular">{c.score}</span>
+                    </p>
+                    <div className="relative mt-2 h-1.5 rounded-full bg-ink-3" aria-hidden="true">
+                      <motion.div
+                        className="absolute inset-y-0 left-0 rounded-full bg-white"
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${c.score}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, delay: i * 0.05, ease: [0.25, 1, 0.5, 1] }}
+                      />
+                      {nxt && (
+                        <span
+                          className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-green"
+                          style={{ left: `${nxt.min}%` }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                  <span
+                    className={cn(
+                      "justify-self-end rounded-[4px] px-1.5 py-0.5 font-mono text-[0.6875rem] sm:justify-self-start",
+                      lvl.name === "Elite" ? "bg-green text-ink" : "bg-ink-3 text-white",
+                    )}
+                  >
+                    {lvl.name}
+                  </span>
+                  <span className="col-span-2 text-[0.75rem] text-muted-dark sm:col-span-1 sm:text-right">
+                    {nxt ? (
+                      <>
+                        <span className="text-green">{nxt.name}</span> at {nxt.min}
+                      </>
+                    ) : (
+                      "Keep it up"
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-10 flex flex-col gap-6 border-t border-ink-3 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-md text-[0.9375rem] text-muted-dark">
+          See where your shop ranks today, and the next target for every part of the business.
+        </p>
+        <LeadButton source="benchmarks" variant="green" size="lg" arrow className="w-full sm:w-auto">
+          See how your shop ranks
+        </LeadButton>
+      </div>
+    </div>
   );
 }
 

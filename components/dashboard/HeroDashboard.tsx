@@ -13,13 +13,16 @@ import {
 } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { SampleTag } from "@/components/ui/SampleTag";
-import { AreaLine, ComparisonBar, SegmentMeter } from "./charts";
+import { ComparisonBar, SegmentMeter, TrendChart } from "./charts";
 import { cn } from "@/lib/cn";
 
 const ease = [0.25, 1, 0.5, 1] as const;
 
 // Illustrative sample data only. Not real shop or industry figures.
-const efficiency = [94, 97, 95, 101, 99, 104, 103, 108, 106, 111, 109, 114];
+// Monthly technician efficiency, Jun–Dec, then the projected path to the March target.
+const efficiency = [94, 98, 101, 104, 108, 111, 114];
+const efficiencyProjection = [116, 118, 120];
+const months = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
 
 const sidebar = [
   { icon: LayoutGrid, label: "Overview", active: true },
@@ -141,18 +144,21 @@ export function HeroDashboard() {
                     On track · 6 pts to go
                   </span>
                 </div>
-                <AreaLine
-                  title="Technician efficiency over the last 12 weeks, rising from 94% to 114% against a target of 120%. Illustrative sample data."
-                  data={efficiency}
-                  min={86}
+                <TrendChart
+                  title="Technician efficiency by month, rising from 94% in June to 114% in December, projected to reach the 120% target by March. Illustrative sample data."
+                  actual={efficiency}
+                  projection={efficiencyProjection}
+                  periods={months}
+                  min={88}
                   max={124}
-                  reference={{ value: 120, label: "Target 120%" }}
-                  labels={["Wk 1", "Wk 4", "Wk 8", "Wk 12"]}
+                  yTicks={[90, 100, 110, 120]}
+                  unit="%"
+                  target={{ value: 120, label: "Target 120% by Mar" }}
                   eager
                   delay={1}
-                  className="mt-6 mb-6 h-28 sm:h-32"
+                  className="mt-5 mb-7 h-32 sm:h-36"
                 />
-                <WorthRow worth="$27,360/yr" note="+20 pts in 12 weeks" />
+                <WorthRow worth="$27,360/yr" note="+20 pts since June" />
               </Card>
 
               <Card delay={0.85}>

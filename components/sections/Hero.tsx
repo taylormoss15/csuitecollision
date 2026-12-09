@@ -17,8 +17,8 @@ export function Hero() {
             Your unfair advantage.
           </h1>
           <p className="mx-auto mt-7 max-w-xl text-lede text-muted text-pretty">
-            Make more money. Reduce the stress of ownership. Build a more valuable business. Your executive team, in
-            one place.
+            Every shop deserves a world-class C-suite strategy team. Now you can have one. Make more money, with less
+            stress, and build a business worth more.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <LeadButton source="hero" size="lg" arrow className="w-full sm:w-auto">

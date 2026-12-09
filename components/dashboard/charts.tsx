@@ -17,150 +17,211 @@ export function useEnter<T extends Element>(eager = false) {
 /* Line + area chart                                                          */
 /* -------------------------------------------------------------------------- */
 
-type AreaLineProps = {
-  data: number[];
+type TrendChartProps = {
+  /** Actual values, one per period, oldest first. */
+  actual: number[];
+  /** Projected values continuing after the last actual point (drawn dashed). */
+  projection?: number[];
+  /** One label per period (actual + projection), e.g. months. */
+  periods: string[];
   min: number;
   max: number;
-  reference?: { value: number; label: string };
-  labels?: string[];
+  yTicks: number[];
+  /** Suffix for y-axis labels, e.g. "%" or "d". */
+  unit?: string;
+  target?: { value: number; label: string; align?: "left" | "right" };
+  title: string;
   className?: string;
   eager?: boolean;
   delay?: number;
   tone?: "light" | "dark";
-  title: string;
 };
 
 /**
- * A refined single-series chart. The SVG stretches to its container while
- * strokes stay crisp (non-scaling-stroke); labels are HTML for sharp text.
+ * Time-series chart with a labelled y axis, period labels on the x axis,
+ * an optional target line and a dashed projection toward the target.
+ * The SVG stretches to its container while strokes stay crisp; all text is HTML.
  */
-export function AreaLine({
-  data,
+export function TrendChart({
+  actual,
+  projection = [],
+  periods,
   min,
   max,
-  reference,
-  labels,
+  yTicks,
+  unit = "",
+  target,
+  title,
   className,
   eager,
   delay = 0,
   tone = "light",
-  title,
-}: AreaLineProps) {
+}: TrendChartProps) {
   const [ref, entered] = useEnter<HTMLDivElement>(eager);
   const reduce = useReducedMotion();
   const titleId = useId();
   const W = 100;
   const H = 100;
-  const x = (i: number) => (i / (data.length - 1)) * W;
+  const total = actual.length + projection.length;
+  const x = (i: number) => (i / (total - 1)) * W;
   const y = (v: number) => H - ((v - min) / (max - min)) * H;
-
-  // Smooth monotone-ish curve using cubic segments with horizontal tangents.
-  const line = data
-    .map((v, i) => {
-      if (i === 0) return `M ${x(i)} ${y(v)}`;
-      const px = x(i - 1);
-      const py = y(data[i - 1]);
-      const cx = (px + x(i)) / 2;
-      return `C ${cx} ${py}, ${cx} ${y(v)}, ${x(i)} ${y(v)}`;
-    })
-    .join(" ");
-  const area = `${line} L ${W} ${H} L 0 ${H} Z`;
-  const last = data[data.length - 1];
   const show = entered || reduce;
+  const dark = tone === "dark";
+
+  const curve = (pts: Array<[number, number]>) =>
+    pts
+      .map(([i, v], k) => {
+        if (k === 0) return `M ${x(i)} ${y(v)}`;
+        const [pi, pv] = pts[k - 1];
+        const cx = (x(pi) + x(i)) / 2;
+        return `C ${cx} ${y(pv)}, ${cx} ${y(v)}, ${x(i)} ${y(v)}`;
+      })
+      .join(" ");
+
+  const actualPts = actual.map((v, i) => [i, v] as [number, number]);
+  const lastIdx = actual.length - 1;
+  const line = curve(actualPts);
+  const area = `${line} L ${x(lastIdx)} ${H} L 0 ${H} Z`;
+  const proj = projection.length
+    ? curve([[lastIdx, actual[lastIdx]], ...projection.map((v, k) => [lastIdx + 1 + k, v] as [number, number])])
+    : "";
+  const muted = dark ? "text-muted-dark" : "text-muted";
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="none"
-        className="absolute inset-0 size-full overflow-visible"
-        role="img"
-        aria-labelledby={titleId}
-      >
-        <title id={titleId}>{title}</title>
-        {[0.25, 0.5, 0.75].map((t) => (
-          <line
-            key={t}
-            x1="0"
-            x2={W}
-            y1={H * t}
-            y2={H * t}
-            stroke={tone === "dark" ? "#2A2D2A" : "#EEF0EC"}
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-          />
+    <div ref={ref} className={cn("grid grid-cols-[2.25rem_1fr] gap-x-2", className)}>
+      {/* Y axis */}
+      <div aria-hidden="true" className={cn("relative font-mono text-[0.625rem]", muted)}>
+        {yTicks.map((t) => (
+          <span key={t} className="absolute right-0 -translate-y-1/2 tabular" style={{ top: `${y(t)}%` }}>
+            {t}
+            {unit}
+          </span>
         ))}
-        {reference && (
-          <line
-            x1="0"
-            x2={W}
-            y1={y(reference.value)}
-            y2={y(reference.value)}
-            stroke={tone === "dark" ? "#5C625B" : "#B9BFB5"}
-            strokeWidth="1"
-            strokeDasharray="3 4"
-            vectorEffect="non-scaling-stroke"
-          />
-        )}
-        <motion.path
-          d={area}
-          fill="#A3F550"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: show ? (tone === "dark" ? 0.14 : 0.22) : 0 }}
-          transition={{ duration: 1, delay: delay + 0.5, ease }}
-        />
-        <motion.path
-          d={line}
-          fill="none"
-          stroke={tone === "dark" ? "#A3F550" : "#4F9A2E"}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-          initial={{ pathLength: reduce ? 1 : 0 }}
-          animate={{ pathLength: show ? 1 : 0 }}
-          transition={{ duration: 1.4, delay, ease }}
-        />
-      </svg>
+      </div>
 
-      {/* End-point marker in HTML so it stays perfectly round. */}
-      <motion.span
-        aria-hidden="true"
-        className={cn(
-          "absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-[3px]",
-          tone === "dark" ? "bg-green ring-ink-2" : "bg-ink ring-white",
-        )}
-        style={{ left: "100%", top: `${y(last)}%` }}
-        initial={{ opacity: 0, scale: reduce ? 1 : 0.4 }}
-        animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.4 }}
-        transition={{ duration: 0.4, delay: delay + 1.2, ease }}
-      />
-
-      {reference && (
-        <span
-          className={cn(
-            "absolute left-0 -translate-y-[calc(100%+4px)] font-mono text-[0.625rem]",
-            tone === "dark" ? "text-muted-dark" : "text-muted",
-          )}
-          style={{ top: `${y(reference.value)}%` }}
+      <div className="relative h-full">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full overflow-visible"
+          role="img"
+          aria-labelledby={titleId}
         >
-          {reference.label}
-        </span>
-      )}
+          <title id={titleId}>{title}</title>
+          {yTicks.map((t) => (
+            <line
+              key={t}
+              x1="0"
+              x2={W}
+              y1={y(t)}
+              y2={y(t)}
+              stroke={dark ? "#2A2D2A" : "#EEF0EC"}
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+          {/* "Now" divider between actual and projected */}
+          {projection.length > 0 && (
+            <line
+              x1={x(lastIdx)}
+              x2={x(lastIdx)}
+              y1="0"
+              y2={H}
+              stroke={dark ? "#3C403B" : "#E4E7E1"}
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
+          {target && (
+            <line
+              x1="0"
+              x2={W}
+              y1={y(target.value)}
+              y2={y(target.value)}
+              stroke={dark ? "#A3F550" : "#306B20"}
+              strokeWidth="1"
+              strokeDasharray="4 4"
+              vectorEffect="non-scaling-stroke"
+            />
+          )}
+          <motion.path
+            d={area}
+            fill="#A3F550"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: show ? (dark ? 0.14 : 0.22) : 0 }}
+            transition={{ duration: 1, delay: delay + 0.5, ease }}
+          />
+          <motion.path
+            d={line}
+            fill="none"
+            stroke={dark ? "#A3F550" : "#4F9A2E"}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            initial={{ pathLength: reduce ? 1 : 0 }}
+            animate={{ pathLength: show ? 1 : 0 }}
+            transition={{ duration: 1.2, delay, ease }}
+          />
+          {proj && (
+            <motion.path
+              d={proj}
+              fill="none"
+              stroke={dark ? "#A3F550" : "#4F9A2E"}
+              strokeWidth="2"
+              strokeDasharray="2 5"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: show ? 0.9 : 0 }}
+              transition={{ duration: 0.6, delay: delay + 1.2, ease }}
+            />
+          )}
+        </svg>
 
-      {labels && (
-        <div
+        {/* Current value marker */}
+        <motion.span
           aria-hidden="true"
           className={cn(
-            "absolute inset-x-0 top-full mt-2.5 flex justify-between font-mono text-[0.625rem]",
-            tone === "dark" ? "text-muted-dark" : "text-muted",
+            "absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-[3px]",
+            dark ? "bg-green ring-ink-2" : "bg-ink ring-white",
           )}
-        >
-          {labels.map((l) => (
-            <span key={l}>{l}</span>
+          style={{ left: `${x(lastIdx)}%`, top: `${y(actual[lastIdx])}%` }}
+          initial={{ opacity: 0, scale: reduce ? 1 : 0.4 }}
+          animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.4 }}
+          transition={{ duration: 0.4, delay: delay + 1.1, ease }}
+        />
+
+        {target && (
+          <span
+            className={cn(
+              "absolute -translate-y-[calc(100%+3px)] font-mono text-[0.625rem]",
+              target.align === "left" ? "left-1" : "right-0",
+              dark ? "text-green" : "text-green-dark",
+            )}
+            style={{ top: `${y(target.value)}%` }}
+          >
+            {target.label}
+          </span>
+        )}
+
+        {/* X axis */}
+        <div aria-hidden="true" className={cn("absolute inset-x-0 top-full mt-2 h-4 font-mono text-[0.625rem]", muted)}>
+          {periods.map((p, i) => (
+            <span
+              key={p + i}
+              className={cn(
+                "absolute whitespace-nowrap",
+                i === 0 ? "" : i === total - 1 ? "-translate-x-full" : "-translate-x-1/2",
+                i === lastIdx && projection.length > 0 && (dark ? "text-white" : "text-ink"),
+              )}
+              style={{ left: `${x(i)}%` }}
+            >
+              {p}
+            </span>
           ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

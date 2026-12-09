@@ -17,15 +17,15 @@ export function Accountability() {
           <Reveal className="lg:col-span-7">
             <Eyebrow>STAY ACCOUNTABLE</Eyebrow>
             <h2 id="rhythm-title" className="mt-5 text-headline font-medium text-balance">
-              Daily. Weekly. Monthly.
+              Not a report.
               <br />
-              <span className="text-muted">Your executive team keeps you on track.</span>
+              <span className="text-muted">A conversation that keeps you on track.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9 lg:self-end">
             <p className="text-lede text-muted text-pretty">
-              Reports tell you what happened. We help you decide what to do, keep everyone on it, and show whether it
-              worked.
+              Every day, week and month, you tell it what&apos;s really happening: wins, roadblocks, a tech out sick. It
+              adjusts the plan with you, so your targets stay real and you keep moving toward them.
             </p>
           </Reveal>
         </div>
@@ -50,7 +50,7 @@ export function Accountability() {
 
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <Reveal delay={0.05}>
-            <Rhythm when="Daily" length="2–5 minutes" title="Executive digest" body="Where you stand against your targets, today's actions, alerts and wins. By email or in the app.">
+            <Rhythm when="Daily" length="2–5 minutes" title="Executive digest" body="Where you stand against your targets, today's actions, alerts and wins. Reply in a tap. By email or in the app.">
               <div className="rounded-[10px] bg-white p-4 shadow-[0_0_0_1px_var(--color-line)]">
                 <p className="flex items-center gap-2 text-[0.75rem] text-muted">
                   <Bell className="size-3.5" aria-hidden="true" />
@@ -71,28 +71,34 @@ export function Accountability() {
                     <span>Win: parts margin hit 32.1% yesterday</span>
                   </li>
                 </ul>
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 text-[0.6875rem]">
+                  <span className="rounded-[6px] bg-ink px-2 py-1 text-white">Done</span>
+                  <span className="rounded-[6px] px-2 py-1 shadow-[inset_0_0_0_1px_var(--color-line-strong)]">
+                    Something&apos;s in the way
+                  </span>
+                </div>
               </div>
             </Rhythm>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Rhythm when="Weekly" length="10 minutes" title="Management check-in" body="Your score, progress to the next level, actions done and overdue, and roadblocks. Your GM can run it for you.">
+            <Rhythm when="Weekly" length="10 minutes" title="Management check-in" body="Be honest about progress and roadblocks. The plan adjusts to keep you moving. Your GM can run it for you.">
               <div className="rounded-[10px] bg-white p-4 shadow-[0_0_0_1px_var(--color-line)]">
-                <div className="flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[0.75rem] text-muted">Shop score</p>
-                    <p className="mt-1 font-mono text-[1.75rem] leading-none font-medium tracking-[-0.04em] tabular">
-                      74<span className="text-[0.9375rem] text-muted">/100</span>
-                    </p>
-                  </div>
-                  <span className="rounded-[4px] bg-green-soft px-1.5 py-px font-mono text-[0.6875rem] text-green-dark">
-                    +2 this week
+                <p className="flex items-center justify-between text-[0.75rem] text-muted">
+                  Week 49 check-in
+                  <span className="font-mono text-ink">
+                    74<span className="text-muted">/100 · +2</span>
                   </span>
+                </p>
+                <div className="mt-3 space-y-2 text-[0.75rem] leading-snug">
+                  <p className="ml-6 rounded-[8px] rounded-br-[2px] bg-ink px-3 py-2 text-white">
+                    Two techs out this week. Cycle time will slip.
+                  </p>
+                  <p className="mr-6 rounded-[8px] rounded-bl-[2px] bg-mist px-3 py-2">
+                    Got it. Cycle-time target moved one week, to mid-April. Moving 2 drop-offs to Monday and keeping your
+                    parts margin plan as is.
+                  </p>
                 </div>
-                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-mist" aria-hidden="true">
-                  <div className="h-full w-[40%] rounded-full bg-green" />
-                </div>
-                <p className="mt-2 text-[0.75rem] text-muted">Advanced · 6 pts to Premier</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-[0.75rem]">
                   <span className="rounded-[6px] bg-mist px-2.5 py-1.5">
                     <span className="font-mono font-medium">5</span> actions done
