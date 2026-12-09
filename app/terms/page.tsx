@@ -23,7 +23,7 @@ export default function Page() {
 
       <h2>The site</h2>
       <p>
-        The site describes our products and lets you request a free shop scorecard. Paid subscriptions are covered by a
+        The site describes our products and lets you rank your shop for free. Paid subscriptions are covered by a
         separate subscription agreement that you accept when you sign up. If that agreement conflicts with these terms,
         the subscription agreement controls.
       </p>
@@ -36,7 +36,7 @@ export default function Page() {
 
       <h2>Not professional advice</h2>
       <p>
-        Information on the site and in any scorecard is general business information. It is not financial, accounting,
+        Information on the site and in any ranking or report is general business information. It is not financial, accounting,
         legal or tax advice. You are responsible for the decisions you make for your business.
       </p>
 

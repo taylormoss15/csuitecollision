@@ -16,12 +16,12 @@ export default function Page() {
     <LegalPage title="Privacy Policy" updated="December 9, 2026">
       <p>
         This policy explains what information {site.legalName} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects when you
-        visit csuitecollision.com or request a free shop scorecard, how we use it, and the choices you have. If you have
+        visit csuitecollision.com or rank your shop, how we use it, and the choices you have. If you have
         questions, email us at {mail}.
       </p>
 
       <h2>Information you give us</h2>
-      <p>When you request a free scorecard or contact us, we collect:</p>
+      <p>When you rank your shop or contact us, we collect:</p>
       <ul>
         <li>Your name and work email address</li>
         <li>Your shop&apos;s name and number of locations</li>
@@ -41,7 +41,7 @@ export default function Page() {
 
       <h2>How we use information</h2>
       <ul>
-        <li>To prepare your scorecard and respond to your request</li>
+        <li>To prepare your ranking and respond to your request</li>
         <li>To tell you about C Suite Collision. You can ask us to stop at any time.</li>
         <li>To provide, maintain and improve our service</li>
         <li>To keep the site and service secure</li>

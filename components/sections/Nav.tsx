@@ -58,7 +58,7 @@ export function Nav() {
         <div className="hidden items-center gap-2 lg:flex">
           <SignIn className="rounded-control px-3 py-2 text-[0.9375rem] text-muted" />
           <LeadButton source="nav" size="md">
-            Get your free scorecard
+            Rank your shop
           </LeadButton>
         </div>
 
@@ -98,7 +98,7 @@ export function Nav() {
             </ul>
           </nav>
           <LeadButton source="nav-mobile" size="lg" className="mt-4 w-full" onClick={() => setMenuOpen(false)}>
-            Get your free scorecard
+            Rank your shop
           </LeadButton>
         </Container>
       </div>

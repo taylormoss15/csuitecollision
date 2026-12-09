@@ -168,7 +168,7 @@ export function Benchmarking() {
 
           <div className="mt-10 flex flex-col gap-6 border-t border-ink-3 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-md text-[0.9375rem] text-muted-dark">
-              Every metric in your scorecard is shown against the shops doing it best, so you always know what good
+              Every metric is shown against the shops doing it best, so you always know what good
               looks like.
             </p>
             <LeadButton source="benchmarks" variant="green" size="lg" arrow className="w-full sm:w-auto">

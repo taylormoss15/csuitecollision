@@ -15,10 +15,10 @@ export function FinalCTA() {
             <span className="text-muted">Let&apos;s build a better business.</span>
           </h2>
           <p className="mx-auto mt-8 max-w-md text-lede text-muted text-pretty">
-            Start with a free shop scorecard. See where you stand and where you could improve.
+            Start by ranking your shop, free. See how you stack up and where you could improve.
           </p>
           <LeadButton source="final-cta" size="lg" arrow className="mt-10 w-full sm:w-auto">
-            Get your free shop scorecard
+            See how your shop ranks
           </LeadButton>
         </Reveal>
       </Container>

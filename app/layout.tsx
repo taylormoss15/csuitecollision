@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "collision repair",
     "body shop KPIs",
     "collision repair benchmarks",
-    "shop scorecard",
+    "rank your shop",
     "parts gross profit",
     "cycle time",
   ],

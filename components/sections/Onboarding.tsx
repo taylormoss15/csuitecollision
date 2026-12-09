@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 const steps = [
   { title: "Connect your numbers.", body: "Connect a supported system or upload your reports." },
   { title: "We fix your profiles.", body: "We get your online business information in order." },
-  { title: "Get your first scorecard.", body: "See how you're doing and where to focus next." },
+  { title: "See where you rank.", body: "Your score, your targets and where to focus next." },
 ];
 
 export function Onboarding() {

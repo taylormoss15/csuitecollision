@@ -22,7 +22,7 @@ export async function sendLeadEmail(lead: LeadInput, apiKey: string): Promise<bo
   ];
 
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
-  const html = `<h2 style="font-family:sans-serif;font-weight:500">New free scorecard request</h2>
+  const html = `<h2 style="font-family:sans-serif;font-weight:500">New "Rank your shop" request</h2>
 <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">
 ${rows
   .map(
@@ -39,7 +39,7 @@ ${rows
       from,
       to: [to],
       reply_to: lead.email,
-      subject: `Scorecard request: ${oneLine(lead.shopName)}`,
+      subject: `Rank your shop: ${oneLine(lead.shopName)}`,
       text,
       html,
     }),

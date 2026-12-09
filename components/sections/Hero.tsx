@@ -17,12 +17,12 @@ export function Hero() {
             Your unfair advantage.
           </h1>
           <p className="mx-auto mt-7 max-w-xl text-lede text-muted text-pretty">
-            Win more jobs. Make more on every repair. Everything you need to run a better collision business, in one
-            place.
+            Make more money. Reduce the stress of ownership. Build a more valuable business. Your executive team, in
+            one place.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <LeadButton source="hero" size="lg" arrow className="w-full sm:w-auto">
-              Get your free shop scorecard
+              See how your shop ranks
             </LeadButton>
             <Link
               href="#platform"

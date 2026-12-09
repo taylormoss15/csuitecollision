@@ -99,44 +99,38 @@ export function HeroDashboard() {
               </div>
             </div>
 
-            {/* KPI row */}
+            {/* KPI row: each metric shows its target, status and what hitting it is worth */}
             <div className="mt-5 grid gap-3 md:grid-cols-3">
               <Card delay={0.45}>
                 <CardLabel>Parts gross profit</CardLabel>
                 <Metric value="31.0" unit="%" />
-                <ComparisonBar value={31} benchmark={38} max={50} eager delay={0.7} className="mt-4" />
-                <div className="mt-3 flex items-center justify-between text-[0.75rem]">
-                  <span className="text-muted">Top 20% peer benchmark</span>
-                  <span className="font-mono font-medium tabular">38%</span>
-                </div>
+                <ComparisonBar value={31} benchmark={34} max={45} eager delay={0.7} className="mt-4" />
+                <TargetRow target="34% by March" status="on" />
+                <WorthRow worth="$30,000/yr" note="Top 20%: 38%" />
               </Card>
 
               <Card delay={0.55}>
                 <CardLabel>Online profile accuracy</CardLabel>
                 <Metric value="7" unit="/12" />
                 <SegmentMeter value={7} total={12} eager delay={0.8} className="mt-4" />
-                <div className="mt-3 flex items-center justify-between text-[0.75rem]">
-                  <span className="flex items-center gap-1.5 text-alert">
-                    <span className="size-1.5 rounded-full bg-alert" aria-hidden="true" />
-                    Five profiles need attention
-                  </span>
-                  <ArrowUpRight className="size-3.5 text-muted" aria-hidden="true" />
-                </div>
+                <TargetRow target="12/12 by January" status="on" />
+                <p className="mt-1.5 flex items-center gap-1.5 text-[0.75rem] text-alert">
+                  <span className="size-1.5 rounded-full bg-alert" aria-hidden="true" />
+                  Five profiles need attention
+                </p>
               </Card>
 
               <Card delay={0.65}>
                 <CardLabel>Average cycle time</CardLabel>
                 <Metric value="12.4" unit=" days" />
-                <ComparisonBar value={12.4} benchmark={9.2} max={16} eager delay={0.9} className="mt-4" />
-                <div className="mt-3 flex items-center justify-between text-[0.75rem]">
-                  <span className="text-muted">Illustrative peer benchmark</span>
-                  <span className="font-mono font-medium tabular">9.2 days</span>
-                </div>
+                <ComparisonBar value={12.4} benchmark={10.5} max={16} eager delay={0.9} className="mt-4" />
+                <TargetRow target="10.5 days by April" status="behind" />
+                <WorthRow worth="$60,000/yr" note="Peers: 9.2 days" />
               </Card>
             </div>
 
-            {/* Chart row */}
-            <div className="mt-3 grid gap-3 md:grid-cols-[1.6fr_1fr]">
+            {/* Chart + value row */}
+            <div className="mt-3 grid gap-3 md:grid-cols-[1.45fr_1fr]">
               <Card delay={0.75}>
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -144,40 +138,46 @@ export function HeroDashboard() {
                     <Metric value="114" unit="%" />
                   </div>
                   <span className="mt-0.5 inline-flex items-center gap-1 rounded-[6px] bg-green-soft px-1.5 py-0.5 font-mono text-[0.6875rem] text-green-dark">
-                    +20 pts in 12 wks
+                    On track · 6 pts to go
                   </span>
                 </div>
                 <AreaLine
-                  title="Technician efficiency over the last 12 weeks, rising from 94% to 114%. Illustrative sample data."
+                  title="Technician efficiency over the last 12 weeks, rising from 94% to 114% against a target of 120%. Illustrative sample data."
                   data={efficiency}
                   min={86}
-                  max={120}
-                  reference={{ value: 100, label: "100%" }}
+                  max={124}
+                  reference={{ value: 120, label: "Target 120%" }}
                   labels={["Wk 1", "Wk 4", "Wk 8", "Wk 12"]}
                   eager
                   delay={1}
-                  className="mt-5 mb-6 h-28 sm:h-32"
+                  className="mt-6 mb-6 h-28 sm:h-32"
                 />
+                <WorthRow worth="$27,360/yr" note="+20 pts in 12 weeks" />
               </Card>
 
               <Card delay={0.85}>
-                <CardLabel>Where to focus next</CardLabel>
-                <ol className="mt-3 divide-y divide-line">
+                <CardLabel>What hitting your targets is worth</CardLabel>
+                <p className="mt-1.5 font-mono text-[1.75rem] leading-none font-medium tracking-[-0.04em] text-ink tabular">
+                  $117,360<span className="text-[0.9375rem] tracking-[-0.02em] text-muted">/yr</span>
+                </p>
+                <ul className="mt-4 divide-y divide-line text-[0.75rem]">
                   {[
-                    ["Parts gross profit", "7 pts below top 20%"],
-                    ["Online profiles", "5 need attention"],
-                    ["Cycle time", "3.2 days over benchmark"],
-                  ].map(([title, detail], i) => (
-                    <li key={title} className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-0">
-                      <span className="font-mono text-[0.6875rem] text-muted">0{i + 1}</span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[0.8125rem] font-medium">{title}</span>
-                        <span className="block text-[0.75rem] text-muted">{detail}</span>
+                    ["Parts margin 31% → 34%", "$30,000", "3 pts × $1.0M parts sales"],
+                    ["Cycle time 12.4 → 10.5 days", "$60,000", "5 more repairs/mo × $1,000 gross profit, if filled"],
+                    ["Tech efficiency 114% → 120%", "$27,360", "38 more billed hours/mo × $60"],
+                  ].map(([label, value, math]) => (
+                    <li key={label} className="py-2.5 first:pt-0 last:pb-0">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="font-medium text-ink">{label}</span>
+                        <span className="font-mono text-green-dark tabular">{value}</span>
                       </span>
-                      <ArrowUpRight className="size-3.5 text-muted" aria-hidden="true" />
+                      <span className="mt-0.5 block text-muted">{math}</span>
                     </li>
                   ))}
-                </ol>
+                </ul>
+                <p className="mt-4 border-t border-line pt-3 text-[0.6875rem] leading-snug text-muted">
+                  Sample shop: $2.5M revenue. Your numbers come from your own reports.
+                </p>
               </Card>
             </div>
           </div>
@@ -187,9 +187,10 @@ export function HeroDashboard() {
         <SampleTag />
       </figcaption>
       <figcaption className="sr-only">
-        All figures shown are illustrative sample data: parts gross profit 31.0% against a top 20% peer benchmark of
-        38%; online profile accuracy 7 of 12 with five profiles needing attention; average cycle time 12.4 days against
-        an illustrative peer benchmark of 9.2 days; technician efficiency 114%.
+        All figures shown are illustrative sample data for a sample shop with $2.5M revenue: parts gross profit 31.0%
+        against a target of 34% (top 20% of peers: 38%), worth $30,000 a year at target; online profile accuracy 7 of 12
+        against a target of 12; average cycle time 12.4 days against a target of 10.5 days, worth $60,000 a year;
+        technician efficiency 114% against a target of 120%, worth $27,360 a year. Total $117,360 a year.
       </figcaption>
     </motion.figure>
   );
@@ -205,6 +206,35 @@ function Card({ children, delay }: { children: React.ReactNode; delay: number })
     >
       {children}
     </motion.div>
+  );
+}
+
+function TargetRow({ target, status }: { target: string; status: "on" | "behind" }) {
+  return (
+    <div className="mt-3 flex items-center justify-between gap-2 text-[0.75rem]">
+      <span className="text-muted">
+        Target <span className="font-medium text-ink">{target}</span>
+      </span>
+      <span
+        className={cn(
+          "shrink-0 rounded-[4px] px-1.5 py-px font-mono text-[0.625rem]",
+          status === "on" ? "bg-green-soft text-green-dark" : "bg-[#FBEDE7] text-alert",
+        )}
+      >
+        {status === "on" ? "On track" : "Behind"}
+      </span>
+    </div>
+  );
+}
+
+function WorthRow({ worth, note }: { worth: string; note: string }) {
+  return (
+    <p className="mt-1.5 flex items-center justify-between gap-2 text-[0.75rem]">
+      <span className="text-muted">
+        Worth <span className="font-mono font-medium text-green-dark tabular">{worth}</span>
+      </span>
+      <span className="text-muted">{note}</span>
+    </p>
   );
 }
 

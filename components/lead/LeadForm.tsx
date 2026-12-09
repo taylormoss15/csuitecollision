@@ -63,7 +63,7 @@ export function LeadForm({ source, onDone }: { source: string; onDone: () => voi
           Thanks, {values.name.trim().split(" ")[0]}.
         </h2>
         <p id="lead-desc" className="mt-3 text-muted">
-          We&apos;ve got your request for {values.shopName.trim()}. We&apos;ll be in touch about your free scorecard.
+          We&apos;ve got your request for {values.shopName.trim()}. We&apos;ll be in touch with your shop&apos;s ranking.
         </p>
         <Button className="mt-8 w-full" size="lg" onClick={onDone}>
           Done
@@ -75,10 +75,10 @@ export function LeadForm({ source, onDone }: { source: string; onDone: () => voi
   return (
     <form noValidate onSubmit={onSubmit}>
       <h2 id="lead-title" className="pr-10 text-title font-medium">
-        Get your free shop scorecard
+        See how your shop ranks
       </h2>
       <p id="lead-desc" className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
-        See where your shop stands and where you could improve. It takes about a minute.
+        Free. See how you stack up against the best shops and where you could improve.
       </p>
 
       <div className="mt-7 grid gap-4">
@@ -159,7 +159,7 @@ export function LeadForm({ source, onDone }: { source: string; onDone: () => voi
       </div>
 
       <Button type="submit" size="lg" arrow className="mt-7 w-full" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending…" : "Get my free scorecard"}
+        {status === "submitting" ? "Sending…" : "Rank my shop"}
       </Button>
     </form>
   );

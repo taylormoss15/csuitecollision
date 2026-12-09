@@ -55,10 +55,10 @@ const faqs: Array<{ q: string; a: ReactNode }> = [
     ),
   },
   {
-    q: "What is included in the free scorecard?",
+    q: "What do I get when I rank my shop?",
     a: (
       <>
-        <p>The free scorecard shows how your shop is doing and where you could improve.</p>
+        <p>Your free ranking shows how your shop stacks up and where you could improve.</p>
         <Placeholder label="Answer pending" className="mt-4">
           Confirmed list of metrics included, what the shop needs to provide and how long it takes.
         </Placeholder>
