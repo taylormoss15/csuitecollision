@@ -4,7 +4,7 @@ import { ExecutiveTools } from "@/components/sections/ExecutiveTools";
 import { IndustryContext } from "@/components/sections/IndustryContext";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { Benchmarking } from "@/components/sections/Benchmarking";
-import { MikeAnderson } from "@/components/sections/MikeAnderson";
+import { Team } from "@/components/sections/Team";
 import { Pricing } from "@/components/sections/Pricing";
 import { Onboarding } from "@/components/sections/Onboarding";
 import { FAQ } from "@/components/sections/FAQ";
@@ -22,7 +22,7 @@ export default function Home() {
         <div className="border-t border-line" />
         <ProductShowcase />
         <Benchmarking />
-        <MikeAnderson />
+        <Team />
         <Pricing />
         <Onboarding />
         <FAQ />

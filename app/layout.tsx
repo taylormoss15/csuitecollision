@@ -19,8 +19,6 @@ export const metadata: Metadata = {
     "shop scorecard",
     "parts gross profit",
     "cycle time",
-    "Mike Anderson",
-    "Collision Advice",
   ],
   alternates: { canonical: "/" },
   openGraph: {

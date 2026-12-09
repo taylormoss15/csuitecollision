@@ -9,6 +9,22 @@ npm run build && npm start
 npm run typecheck
 ```
 
+## Deploy (Cloudflare Workers)
+
+The site runs on Cloudflare Workers through the OpenNext adapter
+(`wrangler.jsonc`, `open-next.config.ts`).
+
+```bash
+npx wrangler login     # once
+npm run preview        # build and run locally in the Workers runtime
+npm run deploy         # build and deploy
+```
+
+Set `NEXT_PUBLIC_SITE_URL` before building (it is baked into canonical and
+Open Graph URLs) and set `LEAD_WEBHOOK_URL` as a Worker secret:
+`npx wrangler secret put LEAD_WEBHOOK_URL`. Attach the domain under
+Workers & Pages → csuite-collision → Settings → Domains & Routes.
+
 ## Structure
 
 ```
@@ -58,7 +74,7 @@ Copy `.env.example` to `.env.local` to configure.
 
 Search for `<Placeholder` and `TODO(content)`:
 
-- Mike Anderson's approved portrait and biography (`sections/MikeAnderson.tsx`)
+- Team names, roles, one-line bios and photos (`sections/Team.tsx`)
 - FAQ answers: security, integrations, QuickBooks, contracts, scorecard
   contents, benchmark method (`sections/FAQ.tsx`)
 - Privacy policy and terms; the real sign-in URL (`lib/site.ts`)

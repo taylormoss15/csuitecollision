@@ -35,9 +35,6 @@ export function Hero() {
               />
             </Link>
           </div>
-          <p className="mt-8 text-sm text-muted">
-            Built on the expertise of <span className="text-ink">Mike Anderson</span>, Collision Advice.
-          </p>
         </div>
 
         <div className="relative mx-auto mt-16 max-w-[68rem] sm:mt-20">
