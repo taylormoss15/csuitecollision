@@ -12,18 +12,31 @@ npm run typecheck
 ## Deploy (Cloudflare Workers)
 
 The site runs on Cloudflare Workers through the OpenNext adapter
-(`wrangler.jsonc`, `open-next.config.ts`).
+(`wrangler.jsonc`, `open-next.config.ts`). No other hosting is needed.
 
-```bash
-npx wrangler login     # once
-npm run preview        # build and run locally in the Workers runtime
-npm run deploy         # build and deploy
-```
+**Connect once** (Cloudflare dashboard → Workers & Pages → Create → Import a repository):
 
-Set `NEXT_PUBLIC_SITE_URL` before building (it is baked into canonical and
-Open Graph URLs) and set `LEAD_WEBHOOK_URL` as a Worker secret:
-`npx wrangler secret put LEAD_WEBHOOK_URL`. Attach the domain under
-Workers & Pages → csuite-collision → Settings → Domains & Routes.
+| Setting | Value |
+| --- | --- |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+| Build variables | `NEXT_PUBLIC_SITE_URL=https://csuitecollision.com`, `NEXT_PUBLIC_CF_BEACON_TOKEN=<token>` |
+
+Then on the Worker → Settings:
+
+- **Variables and Secrets:** add `RESEND_API_KEY` as a secret, plus `LEAD_EMAIL_TO`
+  and `LEAD_EMAIL_FROM` if you want something other than the defaults.
+- **Domains & Routes:** add `csuitecollision.com` and `www.csuitecollision.com`.
+
+Every push to the connected branch redeploys. To deploy by hand: `npx wrangler login`, then `npm run deploy`.
+`npm run preview` runs the production build locally in the Workers runtime.
+
+**Email (Resend):** verify `csuitecollision.com` in Resend (Domains → Add) and add the DNS
+records it gives you in Cloudflare DNS. Until the domain is verified, Resend
+only sends from its test address.
+
+**Analytics:** Cloudflare → Analytics & Logs → Web Analytics → Add a site, then copy the
+token into `NEXT_PUBLIC_CF_BEACON_TOKEN`. It's cookieless, so no consent banner is needed.
 
 ## Structure
 
@@ -60,13 +73,15 @@ Use `text-green-dark` (`#306B20`) when green text sits on a light surface.
 
 Every "Get your free scorecard" button opens one dialog (`components/lead`).
 The form validates in the browser and POSTs JSON to `/api/lead`, which
-validates again and forwards to `LEAD_WEBHOOK_URL`.
+validates again and then:
 
-- `LEAD_WEBHOOK_URL` **not set**: the API returns `503 { status: "not_configured" }`
-  and the visitor is told plainly that **nothing was sent**.
-- Set: the payload `{ name, shopName, email, locations, source, submittedAt }`
-  is forwarded, and the visitor only sees a success message once the
-  destination returns a 2xx response.
+- emails the request to `LEAD_EMAIL_TO` through Resend when `RESEND_API_KEY` is set
+  (reply-to is the visitor's email, so you can answer directly), and/or
+- forwards it to `LEAD_WEBHOOK_URL` when that is set.
+
+With neither set, the API returns `503 { status: "not_configured" }` and the
+visitor is told plainly that **nothing was sent**. The visitor only sees a
+success message once every configured destination accepts the request.
 
 Copy `.env.example` to `.env.local` to configure.
 
@@ -77,7 +92,8 @@ Search for `<Placeholder` and `TODO(content)`:
 - Team names, roles, one-line bios and photos (`sections/Team.tsx`)
 - FAQ answers: security, integrations, QuickBooks, contracts, scorecard
   contents, benchmark method (`sections/FAQ.tsx`)
-- Privacy policy and terms; the real sign-in URL (`lib/site.ts`)
+- Legal review of the draft Privacy Policy and Terms of Use, plus a governing-law clause
+- The real sign-in URL (`site.signInUrl` in `lib/site.ts`); until then Sign in shows as disabled
 
 Every product figure on the site is illustrative sample data and is labelled
 that way next to the figures.

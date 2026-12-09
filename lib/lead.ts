@@ -4,10 +4,10 @@
  * BACKEND INTEGRATION POINT
  * -------------------------
  * The form posts JSON to /api/lead (app/api/lead/route.ts). That route
- * re-validates the payload and forwards it to LEAD_WEBHOOK_URL (a CRM,
- * marketing automation or form service). Until LEAD_WEBHOOK_URL is set the
- * route answers 503 { status: "not_configured" } and the form tells the
- * visitor plainly that their details were not sent.
+ * re-validates the payload, then emails it to the team through Resend
+ * (RESEND_API_KEY) and/or forwards it to LEAD_WEBHOOK_URL (a CRM or form
+ * service). With neither set the route answers 503 { status: "not_configured" }
+ * and the form tells the visitor plainly that their details were not sent.
  */
 
 export const locationOptions = ["1", "2–3", "4–10", "11+"] as const;

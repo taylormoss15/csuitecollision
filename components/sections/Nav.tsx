@@ -6,7 +6,8 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
 import { LeadButton } from "@/components/lead/LeadButton";
-import { nav, site } from "@/lib/site";
+import { SignIn } from "@/components/ui/SignIn";
+import { nav } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 export function Nav() {
@@ -55,12 +56,7 @@ export function Nav() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link
-            href={site.signInUrl}
-            className="rounded-control px-3 py-2 text-[0.9375rem] text-muted transition-colors hover:text-ink"
-          >
-            Sign in
-          </Link>
+          <SignIn className="rounded-control px-3 py-2 text-[0.9375rem] text-muted" />
           <LeadButton source="nav" size="md">
             Get your free scorecard
           </LeadButton>
@@ -94,13 +90,10 @@ export function Nav() {
                 </li>
               ))}
               <li>
-                <Link
-                  href={site.signInUrl}
+                <SignIn
                   onClick={() => setMenuOpen(false)}
                   className="flex h-12 items-center text-lg tracking-[-0.02em] text-muted"
-                >
-                  Sign in
-                </Link>
+                />
               </li>
             </ul>
           </nav>

@@ -10,9 +10,9 @@ import { Reveal } from "@/components/ui/Reveal";
 type Member = { name: string; role: string; bio: string };
 
 const team: Member[] = [
-  { name: "Team member", role: "Role", bio: "One line on their background in collision repair or software." },
-  { name: "Team member", role: "Role", bio: "One line on their background in collision repair or software." },
-  { name: "Team member", role: "Role", bio: "One line on their background in collision repair or software." },
+  { name: "First Last", role: "Title", bio: "One line on their background in collision repair or software." },
+  { name: "First Last", role: "Title", bio: "One line on their background in collision repair or software." },
+  { name: "First Last", role: "Title", bio: "One line on their background in collision repair or software." },
 ];
 
 export function Team() {
