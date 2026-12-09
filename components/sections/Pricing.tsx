@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -34,7 +34,8 @@ const plans = [
     price: "~$399",
     unit: "per location, per month",
     description: "One view across every location.",
-    features: ["Everything in C-Suite", "Multi-location reporting", "Monthly strategy call"],
+    features: ["Everything in C-Suite", "Multi-location roll-up dashboard", "Top 5 actions for each shop", "Monthly strategy call"],
+    link: { label: "See the multi-location dashboard", href: "#mso" },
     cta: "Talk to us about MSO",
     note: "Approximate pricing, shown per location.",
   },
@@ -112,7 +113,20 @@ export function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  {plan.note && <p className="mt-auto pt-8 text-xs leading-relaxed text-muted">{plan.note}</p>}
+                  {(plan.link || plan.note) && (
+                    <div className="mt-auto pt-8">
+                      {plan.link && (
+                        <a
+                          href={plan.link.href}
+                          className="group inline-flex items-center gap-1.5 text-[0.9375rem] font-medium underline-offset-4 hover:underline"
+                        >
+                          {plan.link.label}
+                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </a>
+                      )}
+                      {plan.note && <p className="mt-3 text-xs leading-relaxed text-muted">{plan.note}</p>}
+                    </div>
+                  )}
                 </article>
               </Reveal>
             </li>

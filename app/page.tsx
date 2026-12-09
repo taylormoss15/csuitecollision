@@ -5,6 +5,7 @@ import { IndustryContext } from "@/components/sections/IndustryContext";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { Benchmarking } from "@/components/sections/Benchmarking";
 import { Team } from "@/components/sections/Team";
+import { MultiLocation } from "@/components/sections/MultiLocation";
 import { Pricing } from "@/components/sections/Pricing";
 import { Onboarding } from "@/components/sections/Onboarding";
 import { FAQ } from "@/components/sections/FAQ";
@@ -22,6 +23,7 @@ export default function Home() {
         <div className="border-t border-line" />
         <ProductShowcase />
         <Benchmarking />
+        <MultiLocation />
         <Team />
         <Pricing />
         <Onboarding />

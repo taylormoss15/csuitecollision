@@ -1,9 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 import {
-  ArrowUpRight,
   Building2,
   ChartNoAxesColumn,
   ChevronDown,
@@ -66,6 +65,95 @@ function best(k: MetricKey) {
 
 const totalProfiles = locations.length * 12;
 const accurateProfiles = locations.reduce((s, l) => s + l.profiles, 0);
+
+/* ----------------------------------------------------------------------------
+ * Top 5 actions.
+ * Each location is compared with the group's best location on every metric;
+ * the group's best location is compared with the top 20% of peers instead.
+ * Gaps are ranked by a simple weighted size. TODO(product): replace WEIGHTS
+ * with real prioritization (for example, estimated dollar impact).
+ * ------------------------------------------------------------------------- */
+
+type Area = "Operations" | "Marketing";
+type Action = { title: string; detail: string; area: Area; location?: string; score: number };
+
+// How big a gap has to be to count as "1": 8 pts of parts GP ≈ 10 pts labor GP ≈ 5 days ≈ 25 pts efficiency ≈ 12 profiles.
+const WEIGHTS: Record<MetricKey | "profiles", number> = { partsGp: 8, laborGp: 10, cycle: 5, efficiency: 25, profiles: 12 };
+
+const verbs: Record<MetricKey, string> = {
+  partsGp: "Raise parts gross profit",
+  laborGp: "Raise labor gross profit",
+  cycle: "Cut cycle time",
+  efficiency: "Lift technician efficiency",
+};
+
+function gapText(k: MetricKey, gap: number) {
+  return k === "cycle" ? `${gap.toFixed(1)} days` : metrics[k].unit === "%" && metrics[k].decimals === 0 ? `${gap.toFixed(0)} pts` : `${gap.toFixed(1)} pts`;
+}
+
+function locationActions(l: Location): Action[] {
+  const gaps: Action[] = [];
+  const shares: Action[] = [];
+  for (const k of metricOrder) {
+    const m = metrics[k];
+    const { best: b } = best(k);
+    const isBest = b.name === l.name;
+    const target = isBest ? m.peer : b[k];
+    const gap = m.lowerIsBetter ? l[k] - target : target - l[k];
+    const against = isBest ? "for the top 20% of peers" : `at ${b.name}`;
+    if (gap > 0.05) {
+      gaps.push({
+        title: verbs[k],
+        detail: `${fmt(k, l[k])} vs ${fmt(k, target)} ${against} · ${gapText(k, gap)} gap`,
+        area: "Operations",
+        location: l.name,
+        score: gap / WEIGHTS[k],
+      });
+    } else if (isBest) {
+      shares.push({
+        title: `Share what's working: ${m.label.toLowerCase()}`,
+        detail: `${l.name} leads the group at ${fmt(k, l[k])}, at or above the top 20%`,
+        area: "Operations",
+        location: l.name,
+        score: 0,
+      });
+    }
+  }
+  const missing = 12 - l.profiles;
+  if (missing > 0) {
+    gaps.push({
+      title: `Fix ${missing} online profile${missing === 1 ? "" : "s"}`,
+      detail: `${l.profiles} of 12 accurate · hours, address or phone don't match`,
+      area: "Marketing",
+      location: l.name,
+      score: missing / WEIGHTS.profiles,
+    });
+  }
+  return [...gaps.sort((a, b) => b.score - a.score), ...shares].slice(0, 5);
+}
+
+const actionsByLocation = Object.fromEntries(locations.map((l) => [l.name, locationActions(l)])) as Record<string, Action[]>;
+
+const groupActions: Action[] = (() => {
+  // The biggest gap for each metric, so the group list covers different problems.
+  const seen = new Set<string>();
+  const metricGaps = locations
+    .flatMap((l) => actionsByLocation[l.name])
+    .filter((a) => a.area === "Operations" && a.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .filter((a) => (seen.has(a.title) ? false : (seen.add(a.title), true)))
+    .slice(0, 4);
+  const worstProfiles = [...locations].sort((a, b) => a.profiles - b.profiles)[0];
+  return [
+    ...metricGaps,
+    {
+      title: `Fix ${totalProfiles - accurateProfiles} online profiles across the group`,
+      detail: `${accurateProfiles} of ${totalProfiles} accurate · most at ${worstProfiles.name} (${12 - worstProfiles.profiles})`,
+      area: "Marketing" as Area,
+      score: 0,
+    },
+  ];
+})();
 
 const sidebar = [
   { icon: LayoutGrid, label: "Group overview", active: true },
@@ -188,26 +276,7 @@ export function MsoDashboard() {
                 <ComparisonChart metric={metric} onChange={setMetric} />
               </Card>
               <Card delay={0.46}>
-                <p className="text-[0.8125rem] text-muted">Biggest gaps across your group</p>
-                <ol className="mt-3 divide-y divide-line">
-                  {[
-                    ["Eastgate parts gross profit", "6.1 pts behind Northside"],
-                    ["Riverside cycle time", "4.1 days longer than Northside"],
-                    ["Online profiles", `${totalProfiles - accurateProfiles} need attention, 6 at Riverside`],
-                  ].map(([title, detail], i) => (
-                    <li key={title} className="flex items-center gap-3 py-3 first:pt-1 last:pb-0">
-                      <span className="font-mono text-[0.6875rem] text-muted">0{i + 1}</span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[0.8125rem] font-medium">{title}</span>
-                        <span className="block text-[0.75rem] text-muted">{detail}</span>
-                      </span>
-                      <ArrowUpRight className="size-3.5 shrink-0 text-muted" aria-hidden="true" />
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-4 rounded-[8px] bg-mist px-3 py-2.5 text-[0.75rem] leading-relaxed text-muted">
-                  If Eastgate matched Northside on parts, the whole group would move 1.5 pts closer to the top 20%.
-                </p>
+                <TopActions />
               </Card>
             </div>
 
@@ -309,6 +378,79 @@ export function MsoDashboard() {
 }
 
 /* -------------------------------------------------------------------------- */
+
+function TopActions() {
+  const [scope, setScope] = useState<string>("group");
+  const id = useId();
+  const list = scope === "group" ? groupActions : actionsByLocation[scope];
+
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={`${id}-scope`} className="text-[0.8125rem] text-muted">
+          Top 5 actions
+        </label>
+        <span className="relative">
+          <select
+            id={`${id}-scope`}
+            value={scope}
+            onChange={(e) => setScope(e.target.value)}
+            className="h-8 appearance-none rounded-control bg-white pr-8 pl-2.5 text-[0.75rem] font-medium shadow-[inset_0_0_0_1px_var(--color-line-strong)] outline-none hover:shadow-[inset_0_0_0_1px_var(--color-ink)]"
+          >
+            <option value="group">Whole group</option>
+            {locations.map((l) => (
+              <option key={l.name} value={l.name}>
+                {l.name}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
+        </span>
+      </div>
+
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.ol
+          key={scope}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.25, ease }}
+          aria-live="polite"
+          className="mt-3 divide-y divide-line"
+        >
+          {list.map((a, i) => (
+            <li key={a.title + (a.location ?? "")} className="flex items-start gap-3 py-2.5 first:pt-1 last:pb-0">
+              <span className="mt-0.5 font-mono text-[0.6875rem] text-muted">0{i + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.8125rem] font-medium">
+                  {a.title}
+                  {scope === "group" && a.location && (
+                    <span className="rounded-[4px] bg-mist px-1.5 py-px text-[0.6875rem] font-normal text-muted">
+                      {a.location}
+                    </span>
+                  )}
+                </span>
+                <span className="mt-0.5 block text-[0.75rem] leading-snug text-muted">{a.detail}</span>
+              </span>
+              <span
+                className={cn(
+                  "mt-0.5 shrink-0 rounded-[4px] px-1.5 py-px font-mono text-[0.625rem]",
+                  a.area === "Marketing" ? "bg-[#FBEDE7] text-alert" : "bg-green-soft text-green-dark",
+                )}
+              >
+                {a.area === "Marketing" ? "MKT" : "OPS"}
+                <span className="sr-only"> ({a.area})</span>
+              </span>
+            </li>
+          ))}
+        </motion.ol>
+      </AnimatePresence>
+    </div>
+  );
+}
 
 function ComparisonChart({ metric, onChange }: { metric: MetricKey; onChange: (k: MetricKey) => void }) {
   const m = metrics[metric];
