@@ -17,7 +17,7 @@ const team: Member[] = [
 
 export function Team() {
   return (
-    <section id="team" aria-labelledby="team-title" className="section-y">
+    <section id="team" aria-labelledby="team-title" className="section-y border-t border-line">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-10">

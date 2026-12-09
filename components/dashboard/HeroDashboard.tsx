@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
-  ChartNoAxesColumn,
+  Target,
   ChevronDown,
   Gauge,
   Inbox,
@@ -28,7 +28,7 @@ const sidebar = [
   { icon: LayoutGrid, label: "Overview", active: true },
   { icon: Gauge, label: "Operations" },
   { icon: MapPin, label: "Marketing" },
-  { icon: ChartNoAxesColumn, label: "Benchmarks" },
+  { icon: Target, label: "Targets and levels" },
   { icon: Inbox, label: "Leads", soon: true },
 ];
 
@@ -83,8 +83,14 @@ export function HeroDashboard() {
               ))}
             </ul>
             <div className="mt-6 border-t border-line px-2.5 pt-4">
-              <p className="font-mono text-[0.625rem] tracking-[0.12em] text-muted">PEER GROUP</p>
-              <p className="mt-1.5 text-[0.75rem] leading-snug">Top 20% of similar shops</p>
+              <p className="font-mono text-[0.625rem] tracking-[0.12em] text-muted">SHOP RANKING</p>
+              <p className="mt-1.5 font-mono text-[1.25rem] leading-none font-medium tracking-[-0.03em] tabular">
+                74<span className="text-[0.75rem] text-muted">/100</span>
+              </p>
+              <p className="mt-1.5 text-[0.75rem] leading-snug">
+                <span className="text-green-dark">Advanced</span>
+                <span className="text-muted"> · 6 pts to Premier</span>
+              </p>
             </div>
           </nav>
 

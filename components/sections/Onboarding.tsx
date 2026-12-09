@@ -46,11 +46,11 @@ const levers = [
 
 export function Onboarding() {
   return (
-    <section aria-labelledby="onboarding-title" className="on-ink section-y bg-ink text-white">
+    <section id="how" aria-labelledby="onboarding-title" className="on-ink section-y bg-ink text-white">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
-            <Eyebrow onInk>GETTING STARTED</Eyebrow>
+            <Eyebrow onInk>HOW IT WORKS</Eyebrow>
             <h2 id="onboarding-title" className="mt-5 text-display font-medium">
               Live in <span className="text-green">7</span> days.
             </h2>

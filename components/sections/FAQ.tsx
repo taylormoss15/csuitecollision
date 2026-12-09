@@ -81,7 +81,7 @@ export function FAQ() {
   const id = useId();
 
   return (
-    <section aria-labelledby="faq-title" className="section-y">
+    <section aria-labelledby="faq-title" className="section-y border-t border-line">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">

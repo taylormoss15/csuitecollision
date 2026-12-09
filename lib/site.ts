@@ -7,7 +7,7 @@ export const site = {
   shortName: "csuite.",
   tagline: "Your shop's C-suite, on demand.",
   description:
-    "Business intelligence for independent collision repair shops. Win more jobs and make more on every repair with the tools of a CFO, COO and CMO.",
+    "A world-class executive team for your collision shop. See how your shop ranks, set targets for every part of the business, and get a plan that keeps your team accountable.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://csuitecollision.com",
   email: "team@csuitecollision.com",
   legalName: "C Suite Collision",
@@ -18,7 +18,7 @@ export const site = {
 
 export const nav = [
   { label: "Platform", href: "/#platform" },
-  { label: "Benchmarks", href: "/#benchmarks" },
+  { label: "How it works", href: "/#how" },
+  { label: "Levels", href: "/#benchmarks" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Team", href: "/#team" },
 ] as const;
