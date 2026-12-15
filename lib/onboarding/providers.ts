@@ -28,6 +28,10 @@ export interface ProviderCategory {
   question: string;
   feeds: IntegrationId[];
   required: boolean; // required for a non-provisional score
+  /** Shop can connect more than one provider in this category. */
+  multi?: boolean;
+  /** Provider ids switched on by default. */
+  defaultOn?: string[];
   providers: Provider[];
 }
 
@@ -111,11 +115,15 @@ export const PROVIDER_CATEGORIES: ProviderCategory[] = [
   {
     id: "phones",
     name: "Phones",
-    question: "What phone system do you use?",
+    question: "What phone systems do you use? Pick all that apply.",
     feeds: ["phones"],
     required: false,
+    multi: true,
     providers: [
       { id: "csuite_front", name: "C Suite front desk (ours)", connect: "ours" },
+      { id: "goto", name: "GoTo Connect", connect: "oauth", verify: true },
+      { id: "podium_phones", name: "Podium Phones", connect: "oauth", verify: true },
+      { id: "heylily", name: "Hey Lily", connect: "approve", verify: true },
       { id: "weave", name: "Weave", connect: "approve", verify: true },
       { id: "ringcentral", name: "RingCentral", connect: "oauth" },
       { id: "nextiva", name: "Nextiva", connect: "approve", verify: true },
@@ -129,6 +137,7 @@ export const PROVIDER_CATEGORIES: ProviderCategory[] = [
     question: "How do you text customers and ask for reviews?",
     feeds: ["texting", "googleBusiness"],
     required: false,
+    multi: true,
     providers: [
       { id: "csuite_text", name: "C Suite texting (ours)", connect: "ours" },
       { id: "google", name: "Google Business Profile", connect: "oauth" },
@@ -158,8 +167,11 @@ export const PROVIDER_CATEGORIES: ProviderCategory[] = [
     question: "Where does your team's training live?",
     feeds: [],
     required: false,
+    multi: true,
+    defaultOn: ["csuite_lms"],
     providers: [
-      { id: "csuite_lms", name: "C Suite LMS with Mike's lessons (ours)", connect: "ours" },
+      { id: "csuite_lms", name: "C Suite Collision LMS (on by default)", connect: "ours" },
+      { id: "collision_advice", name: "Collision Advice", connect: "approve", verify: true },
       { id: "icar", name: "I-CAR (training records, Gold Class status)", connect: "manual", verify: true },
     ],
   },

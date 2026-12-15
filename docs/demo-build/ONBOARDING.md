@@ -1,4 +1,36 @@
-# Onboarding flow (demo screens O1–O6)
+# Onboarding flow (demo screens O1–O7)
+
+> **Round 2 (Dec 15) supersedes the details below where they differ.** Flow:
+> **Connect › Where you rank › Your team › What we found › Start free month ›
+> First targets › You're set** (step bar with › separators and "Step N of 7").
+> - **Connect first what takes longest to tabulate** (CCC estimating and
+>   management). We start crunching the moment they connect.
+> - **Phones, texting and training are multi-select.** Phones adds GoTo
+>   Connect, Podium Phones, Hey Lily. Training adds Collision Advice; the
+>   C Suite Collision LMS is on by default.
+> - **Where you rank** shows one headline metric per area with the eight level
+>   ranges as buttons (e.g. touch time Elite ≥ 4.5 hrs, Premier 4–4.5), built
+>   from the anchors with `levelThresholds()`. A sticky bar shows their guessed
+>   overall level; "What we found" opens with **You thought vs Your numbers say**.
+> - **Your team** comes before results so it can be done while we tabulate.
+>   Each invite has name, email and role; each person gets an email with their
+>   username and a one-click sign-in link (passwordless) to their role view.
+> - **What we found** shows a "We're crunching your numbers" state until
+>   tabulation finishes, with progress per source and "we'll email you when
+>   it's ready; you'll pick up right here". Instant if we already have the
+>   shop's CCC data. Then: overall guess vs data, leak list with **only the
+>   top leak visible** (the rest blurred behind "Start your free month"),
+>   per-area guess vs number, "What we can't measure correctly yet" (setup
+>   problems, each with what it blocks), and "Still coming in".
+> - **Start free month:** plan picker (Scorecard $199, C-Suite $499
+>   recommended, MSO $399/location), card captured by the payment provider,
+>   $0 today, first charge at day 30, reminder email 3 business days before,
+>   one-click cancel. "Skip" keeps the free scorecard (score + top leak).
+> - **First targets** (needs the trial): top 3 recommendations pre-checked,
+>   "View more" reveals alternates, max 3. A separate "Fix what we can't
+>   measure yet" section where each setup problem gets "Myself" or "Get help";
+>   both feed the 30/60/90 plan.
+> - Reference: `preview/onboarding-wizard.html`.
 
 Goal: in about 20 minutes an owner connects their systems, guesses where they
 rank, sees what the data really says (including what's missing or set up

@@ -105,6 +105,46 @@ ol.stepsl{padding-left:20px;margin:8px 0}
 .drop{border:2px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:600px){.vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs>div:first-child{grid-column:1/-1}.big{font-size:52px}}
+nav.steps{align-items:center}
+nav.steps .sep{flex:none;color:var(--muted);font-size:18px;padding:0 2px}
+nav.steps .count{flex:none;margin-left:auto;padding-left:12px;font-size:13px;color:var(--muted)}
+.lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:10px}
+.lvl button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 4px;min-height:52px;font-size:13px;line-height:1.25}
+.lvl button span{display:block;font-weight:600;font-size:14px}
+.lvl button[aria-pressed=true]{background:#101110;color:#fff;border-color:#101110}
+.lvl .unsure{grid-column:1/-1;min-height:44px}
+.sumbar{position:sticky;bottom:0;background:#101110;color:#f3f5f1;padding:14px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap;z-index:6}
+.sumbar strong{font-size:20px}
+.overall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:18px}
+.overall .card .big{font-size:48px}
+.blur{filter:blur(6px);user-select:none}
+.lock{margin-top:12px;padding:14px;border-radius:10px;background:#101110;color:#f3f5f1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lock span{flex:1 1 220px}
+.conns{display:grid;gap:6px;margin-top:6px}
+.progress{display:grid;gap:10px;margin:16px 0}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.prow .bar{grid-column:1/-1;background:var(--line);height:8px}
+.plans{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:16px 0}
+.plan-c{border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left;background:var(--bg);display:grid;gap:6px;align-content:start}
+.plan-c[aria-pressed=true]{border-color:#101110;box-shadow:inset 0 0 0 1px #101110;background:var(--soft)}
+.plan-c .price{font-size:30px;font-weight:700;letter-spacing:-.03em}
+.cardbox{border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--muted);margin:12px 0}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.timeline div{border-top:4px solid var(--green);padding-top:8px;font-size:14px}
+.timeline div:nth-child(2){border-color:var(--warn)}.timeline div:nth-child(3){border-color:#101110}
+.check{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;background:var(--bg);width:100%}
+.check[aria-pressed=true]{border-color:#101110;box-shadow:inset 0 0 0 1px #101110;background:var(--soft)}
+.box{width:26px;height:26px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;background:var(--bg)}
+.check[aria-pressed=true] .box{background:#101110;border-color:#101110;color:var(--green)}
+.check .money{font-size:20px;font-weight:700;white-space:nowrap}
+.check .sub{grid-column:2/-1;font-size:14px;color:var(--muted)}
+.list{display:grid;gap:10px}
+.blind{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px;border-radius:10px;background:var(--warnbg)}
+.blind .ev{grid-column:1/-1;font-size:14px}
+table.inv{width:100%;border-collapse:collapse}
+table.inv td,table.inv th{padding:6px 6px 6px 0;text-align:left;font-size:14px;vertical-align:top}
+table.inv input,table.inv select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;min-height:44px}
+@media (max-width:600px){.timeline{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -116,375 +156,407 @@ ol.stepsl{padding-left:20px;margin:8px 0}
 <nav class="steps" id="steps" aria-label="Onboarding steps"></nav>
 <main id="main"></main>
 <div class="meter" id="meter" hidden></div>
+<div class="sumbar" id="sumbar" hidden></div>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 
 <script>
 {
 const D = {"levels":[{"name":"Elite","min":90},{"name":"Premier","min":80},{"name":"Advanced","min":70},{"name":"Established","min":60},{"name":"Progressing","min":50},{"name":"Developing","min":40},{"name":"Foundational","min":30},{"name":"Emerging","min":0}],"overall":53.2,"level":"Progressing","coverage":0.744,"areas":[{"id":"financial","name":"Financial performance","weight":20,"score":52.5,"level":"Progressing","next":{"area":"financial","nextLevel":"Established","metricId":"total_gp_pct","metricName":"Total GP%","from":37,"to":42.08,"scoreGain":25}},{"id":"operations","name":"Operations","weight":15,"score":48.9,"level":"Developing","next":{"area":"operations","nextLevel":"Progressing","metricId":"touch_time","metricName":"Touch time","from":2.6,"to":2.68,"scoreGain":3.1}},{"id":"estimating","name":"Estimating","weight":15,"score":55,"level":"Progressing","next":{"area":"estimating","nextLevel":"Established","metricId":"supplement_ratio_pct","metricName":"Supplement ratio after blueprint","from":16,"to":11.83,"scoreGain":12.5}},{"id":"labor","name":"Labor","weight":12,"score":52.6,"level":"Progressing","next":{"area":"labor","nextLevel":"Established","metricId":"hours_per_tech_day","metricName":"Hours produced per tech per day","from":6.5,"to":7.85,"scoreGain":18.5}},{"id":"capture","name":"Capture","weight":12,"score":null,"level":null,"next":null},{"id":"customer","name":"Customer experience","weight":10,"score":null,"level":null,"next":null},{"id":"quality","name":"Repair quality and safety","weight":8,"score":60.1,"level":"Established","next":{"area":"quality","nextLevel":"Advanced","metricId":"calibration_capture_pct","metricName":"Calibration capture rate","from":72,"to":83.67,"scoreGain":18.2}},{"id":"marketing","name":"Marketing","weight":8,"score":54,"level":"Progressing","next":{"area":"marketing","nextLevel":"Established","metricId":"reviews_per_100","metricName":"New reviews per 100 delivered ROs","from":7,"to":12.57,"scoreGain":20}}],"metrics":[{"id":"total_gp_pct","area":"financial","name":"Total GP%","weight":30,"unit":"%","sources":["accounting","management"],"anchors":[30,38,45,50],"value":37},{"id":"net_profit_pct","area":"financial","name":"Net profit %","weight":30,"unit":"%","sources":["accounting"],"anchors":[0,8,16,20],"value":7},{"id":"parts_gp_pct","area":"financial","name":"Parts GP%","weight":15,"unit":"%","sources":["estimating","partsPlatforms","accounting"],"anchors":[18,25,32,36],"value":24},{"id":"billing_leakage_pct","area":"financial","name":"Billing leakage, % of sales","weight":15,"unit":"%","sources":["management","accounting"],"anchors":[4,1.5,0.5,0.2],"value":1.8},{"id":"dso_days","area":"financial","name":"Days sales outstanding","weight":10,"unit":"days","sources":["accounting"],"anchors":[45,25,12,7],"value":27},{"id":"hours_per_tech_day","area":"labor","name":"Hours produced per tech per day","weight":40,"unit":"hrs","sources":["management","payroll"],"anchors":[4,7,10,12],"value":6.5},{"id":"direct_labor_cost_pct","area":"labor","name":"Direct labor cost, % of sales","weight":30,"unit":"%","sources":["payroll","accounting"],"anchors":[30,22,18,16],"value":23},{"id":"labor_gp_pct","area":"labor","name":"Labor GP%","weight":30,"unit":"%","sources":["accounting","payroll","management"],"anchors":[40,55,65,70],"value":54},{"id":"touch_time","area":"operations","name":"Touch time","weight":35,"unit":"hrs","sources":["management","estimating"],"anchors":[1.5,3,4.5,5.5],"value":2.6},{"id":"key_to_key_days","area":"operations","name":"Key-to-key days (severity adjusted)","weight":25,"unit":"days","sources":["management","estimating"],"anchors":[18,10,6,4.5],"value":11},{"id":"wip_ratio","area":"operations","name":"WIP ratio","weight":15,"unit":"ratio","sources":["management"],"anchors":[16,10,6,4],"value":11.5},{"id":"parts_accuracy_pct","area":"operations","name":"Parts accuracy","weight":15,"unit":"%","sources":["partsPlatforms","estimating"],"anchors":[60,80,95,98],"value":78},{"id":"credits_over_30_pct","area":"operations","name":"Credits over 30 days, % of monthly parts buys","weight":10,"unit":"%","sources":["partsPlatforms","accounting"],"anchors":[10,4,1,0],"value":4.5},{"id":"supplement_ratio_pct","area":"estimating","name":"Supplement ratio after blueprint","weight":40,"unit":"%","sources":["estimating"],"anchors":[35,15,5,2],"value":16},{"id":"post_production_supp_pct","area":"estimating","name":"ROs supplemented after production starts","weight":25,"unit":"%","sources":["estimating","management"],"anchors":[60,30,10,5],"value":32},{"id":"leakage_capture_pct","area":"estimating","name":"Leakage capture rate","weight":35,"unit":"%","sources":["estimating","rulesEngine"],"anchors":[40,70,92,97],"value":66},{"id":"close_rate_pct","area":"capture","name":"Estimate close rate (customer-pay and walk-in)","weight":40,"unit":"%","sources":["estimating","management"],"anchors":[20,40,60,70],"value":38},{"id":"calls_answered_pct","area":"capture","name":"Inbound calls answered live (business hours)","weight":30,"unit":"%","sources":["phones"],"anchors":[60,85,97,99],"value":null},{"id":"followup_48h_pct","area":"capture","name":"Unsold estimates followed up within 48 hrs","weight":15,"unit":"%","sources":["texting","estimating"],"anchors":[0,50,95,100],"value":null},{"id":"lead_response_min","area":"capture","name":"Response time to web and text leads","weight":15,"unit":"min","sources":["texting"],"anchors":[240,60,5,2],"value":null},{"id":"reviews_per_100","area":"marketing","name":"New reviews per 100 delivered ROs","weight":30,"unit":"count","sources":["googleBusiness","management"],"anchors":[1,8,20,30],"value":7},{"id":"google_rating","area":"marketing","name":"Google rating","weight":25,"unit":"stars","sources":["googleBusiness"],"anchors":[3.8,4.5,4.8,4.9],"value":4.5},{"id":"listing_accuracy_pct","area":"marketing","name":"Listing accuracy","weight":25,"unit":"%","sources":["listings"],"anchors":[50,80,98,100],"value":78},{"id":"review_response_pct","area":"marketing","name":"Review response rate","weight":20,"unit":"%","sources":["googleBusiness"],"anchors":[0,50,95,100],"value":40},{"id":"promise_hit_pct","area":"customer","name":"Delivered by first promised date","weight":40,"unit":"%","sources":["management"],"anchors":[50,80,95,98],"value":72},{"id":"update_compliance_pct","area":"customer","name":"Status-update compliance","weight":25,"unit":"%","sources":["texting"],"anchors":[30,70,95,100],"value":null},{"id":"nps","area":"customer","name":"NPS","weight":20,"unit":"score","sources":["survey"],"anchors":[0,50,80,90],"value":null},{"id":"status_calls_per_ro","area":"customer","name":"Inbound status calls per RO","weight":15,"unit":"count","sources":["phones"],"anchors":[5,2,0.5,0.2],"value":null},{"id":"calibration_capture_pct","area":"quality","name":"Calibration capture rate","weight":30,"unit":"%","sources":["estimating","rulesEngine","scanTools"],"anchors":[40,75,95,99],"value":72},{"id":"scan_rate_pct","area":"quality","name":"Pre/post scan rate","weight":25,"unit":"%","sources":["estimating","scanTools"],"anchors":[50,85,99,100],"value":88},{"id":"comeback_rate_pct","area":"quality","name":"90-day comeback rate","weight":25,"unit":"%","sources":["manualLog","management"],"anchors":[6,2.5,1,0.5],"value":null},{"id":"rework_hours_pct","area":"quality","name":"Internal rework hours, % of hours produced","weight":20,"unit":"%","sources":["manualLog"],"anchors":[8,4,1.5,0.5],"value":null}]};
-const P = [{"id":"finance","name":"Finances","question":"What do you keep your books in?","feeds":["accounting"],"required":true,"providers":[{"id":"qbo","name":"QuickBooks Online","connect":"oauth"},{"id":"qbd","name":"QuickBooks Desktop","connect":"file","note":"Web Connector or a small desktop agent"},{"id":"xero","name":"Xero","connect":"oauth"},{"id":"sage","name":"Sage Intacct","connect":"approve","verify":true},{"id":"netsuite","name":"NetSuite","connect":"approve","verify":true,"note":"Mostly MSOs"},{"id":"cpa","name":"My bookkeeper / CPA handles it","connect":"manual","note":"We invite them to connect"}]},{"id":"management","name":"Management system","question":"What runs your shop floor and repair orders?","feeds":["management"],"required":true,"providers":[{"id":"ccc_one","name":"CCC ONE Repair Workflow","connect":"approve","note":"Approved inside CCC ONE (CCC Secure Share)"},{"id":"mitchell_rc","name":"Mitchell RepairCenter / Mitchell Manage","connect":"approve","verify":true},{"id":"rome","name":"Rome Technologies","connect":"approve","verify":true},{"id":"shopmonkey","name":"Shopmonkey","connect":"oauth","verify":true},{"id":"tekmetric","name":"Tekmetric","connect":"approve","verify":true},{"id":"shopware","name":"Shop-Ware","connect":"approve","verify":true},{"id":"booster","name":"BodyShop Booster","connect":"approve","verify":true},{"id":"other_ms","name":"Something else / whiteboard and spreadsheets","connect":"manual"}]},{"id":"estimating","name":"Estimating","question":"What do you write estimates in?","feeds":["estimating"],"required":true,"providers":[{"id":"ccc_est","name":"CCC ONE Estimating","connect":"approve","note":"CCC Secure Share"},{"id":"mitchell_est","name":"Mitchell Cloud Estimating","connect":"approve","verify":true},{"id":"qapter","name":"Solera Qapter (Audatex)","connect":"approve","verify":true},{"id":"bms","name":"Other: upload estimate files (CIECA BMS/EMS)","connect":"file"}]},{"id":"hr","name":"HR and payroll","question":"How do you pay your people?","feeds":["payroll"],"required":false,"providers":[{"id":"gusto","name":"Gusto","connect":"oauth"},{"id":"adp","name":"ADP (RUN / Workforce Now)","connect":"approve","note":"ADP Marketplace"},{"id":"paychex","name":"Paychex","connect":"approve","verify":true},{"id":"bamboo","name":"BambooHR","connect":"oauth","verify":true},{"id":"qbpayroll","name":"QuickBooks Payroll","connect":"oauth","note":"Comes with the QuickBooks connection"},{"id":"paylocity","name":"Paylocity","connect":"approve","verify":true},{"id":"paycom","name":"Paycom","connect":"approve","verify":true},{"id":"rippling","name":"Rippling","connect":"oauth","verify":true},{"id":"ukg","name":"UKG","connect":"approve","verify":true}]},{"id":"parts","name":"Parts ordering","question":"Where do you order parts?","feeds":["partsPlatforms"],"required":false,"providers":[{"id":"partstrader","name":"PartsTrader","connect":"approve","verify":true},{"id":"oec","name":"OEC CollisionLink","connect":"approve","verify":true},{"id":"ccc_parts","name":"CCC Parts","connect":"approve","verify":true},{"id":"phone_parts","name":"Phone / vendor portals","connect":"manual","note":"We use vendor statements"}]},{"id":"phones","name":"Phones","question":"What phone system do you use?","feeds":["phones"],"required":false,"providers":[{"id":"csuite_front","name":"C Suite front desk (ours)","connect":"ours"},{"id":"weave","name":"Weave","connect":"approve","verify":true},{"id":"ringcentral","name":"RingCentral","connect":"oauth"},{"id":"nextiva","name":"Nextiva","connect":"approve","verify":true},{"id":"dialpad","name":"Dialpad","connect":"oauth","verify":true},{"id":"landline","name":"Landline / basic carrier","connect":"manual"}]},{"id":"texting","name":"Customer texting and reviews","question":"How do you text customers and ask for reviews?","feeds":["texting","googleBusiness"],"required":false,"providers":[{"id":"csuite_text","name":"C Suite texting (ours)","connect":"ours"},{"id":"google","name":"Google Business Profile","connect":"oauth"},{"id":"podium","name":"Podium","connect":"oauth","verify":true},{"id":"kenect","name":"Kenect","connect":"approve","verify":true},{"id":"broadly","name":"Broadly","connect":"approve","verify":true},{"id":"ccc_engage","name":"Texting inside CCC ONE","connect":"approve","verify":true}]},{"id":"scans","name":"Scans and calibrations","question":"Who does your scans and ADAS calibrations?","feeds":["scanTools"],"required":false,"providers":[{"id":"astech","name":"asTech","connect":"approve","verify":true},{"id":"repairify","name":"Repairify","connect":"approve","verify":true},{"id":"airpro","name":"AirPro Diagnostics","connect":"approve","verify":true},{"id":"oem_tools","name":"OEM scan tools in-house","connect":"file","note":"Upload scan reports"},{"id":"sublet","name":"Sublet to a calibration shop","connect":"manual"}]},{"id":"training","name":"Training","question":"Where does your team's training live?","feeds":[],"required":false,"providers":[{"id":"csuite_lms","name":"C Suite LMS with Mike's lessons (ours)","connect":"ours"},{"id":"icar","name":"I-CAR (training records, Gold Class status)","connect":"manual","verify":true}]}];
+const P = [{"id":"finance","name":"Finances","question":"What do you keep your books in?","feeds":["accounting"],"required":true,"providers":[{"id":"qbo","name":"QuickBooks Online","connect":"oauth"},{"id":"qbd","name":"QuickBooks Desktop","connect":"file","note":"Web Connector or a small desktop agent"},{"id":"xero","name":"Xero","connect":"oauth"},{"id":"sage","name":"Sage Intacct","connect":"approve","verify":true},{"id":"netsuite","name":"NetSuite","connect":"approve","verify":true,"note":"Mostly MSOs"},{"id":"cpa","name":"My bookkeeper / CPA handles it","connect":"manual","note":"We invite them to connect"}]},{"id":"management","name":"Management system","question":"What runs your shop floor and repair orders?","feeds":["management"],"required":true,"providers":[{"id":"ccc_one","name":"CCC ONE Repair Workflow","connect":"approve","note":"Approved inside CCC ONE (CCC Secure Share)"},{"id":"mitchell_rc","name":"Mitchell RepairCenter / Mitchell Manage","connect":"approve","verify":true},{"id":"rome","name":"Rome Technologies","connect":"approve","verify":true},{"id":"shopmonkey","name":"Shopmonkey","connect":"oauth","verify":true},{"id":"tekmetric","name":"Tekmetric","connect":"approve","verify":true},{"id":"shopware","name":"Shop-Ware","connect":"approve","verify":true},{"id":"booster","name":"BodyShop Booster","connect":"approve","verify":true},{"id":"other_ms","name":"Something else / whiteboard and spreadsheets","connect":"manual"}]},{"id":"estimating","name":"Estimating","question":"What do you write estimates in?","feeds":["estimating"],"required":true,"providers":[{"id":"ccc_est","name":"CCC ONE Estimating","connect":"approve","note":"CCC Secure Share"},{"id":"mitchell_est","name":"Mitchell Cloud Estimating","connect":"approve","verify":true},{"id":"qapter","name":"Solera Qapter (Audatex)","connect":"approve","verify":true},{"id":"bms","name":"Other: upload estimate files (CIECA BMS/EMS)","connect":"file"}]},{"id":"hr","name":"HR and payroll","question":"How do you pay your people?","feeds":["payroll"],"required":false,"providers":[{"id":"gusto","name":"Gusto","connect":"oauth"},{"id":"adp","name":"ADP (RUN / Workforce Now)","connect":"approve","note":"ADP Marketplace"},{"id":"paychex","name":"Paychex","connect":"approve","verify":true},{"id":"bamboo","name":"BambooHR","connect":"oauth","verify":true},{"id":"qbpayroll","name":"QuickBooks Payroll","connect":"oauth","note":"Comes with the QuickBooks connection"},{"id":"paylocity","name":"Paylocity","connect":"approve","verify":true},{"id":"paycom","name":"Paycom","connect":"approve","verify":true},{"id":"rippling","name":"Rippling","connect":"oauth","verify":true},{"id":"ukg","name":"UKG","connect":"approve","verify":true}]},{"id":"parts","name":"Parts ordering","question":"Where do you order parts?","feeds":["partsPlatforms"],"required":false,"providers":[{"id":"partstrader","name":"PartsTrader","connect":"approve","verify":true},{"id":"oec","name":"OEC CollisionLink","connect":"approve","verify":true},{"id":"ccc_parts","name":"CCC Parts","connect":"approve","verify":true},{"id":"phone_parts","name":"Phone / vendor portals","connect":"manual","note":"We use vendor statements"}]},{"id":"phones","name":"Phones","question":"What phone systems do you use? Pick all that apply.","feeds":["phones"],"required":false,"multi":true,"providers":[{"id":"csuite_front","name":"C Suite front desk (ours)","connect":"ours"},{"id":"goto","name":"GoTo Connect","connect":"oauth","verify":true},{"id":"podium_phones","name":"Podium Phones","connect":"oauth","verify":true},{"id":"heylily","name":"Hey Lily","connect":"approve","verify":true},{"id":"weave","name":"Weave","connect":"approve","verify":true},{"id":"ringcentral","name":"RingCentral","connect":"oauth"},{"id":"nextiva","name":"Nextiva","connect":"approve","verify":true},{"id":"dialpad","name":"Dialpad","connect":"oauth","verify":true},{"id":"landline","name":"Landline / basic carrier","connect":"manual"}]},{"id":"texting","name":"Customer texting and reviews","question":"How do you text customers and ask for reviews?","feeds":["texting","googleBusiness"],"required":false,"multi":true,"providers":[{"id":"csuite_text","name":"C Suite texting (ours)","connect":"ours"},{"id":"google","name":"Google Business Profile","connect":"oauth"},{"id":"podium","name":"Podium","connect":"oauth","verify":true},{"id":"kenect","name":"Kenect","connect":"approve","verify":true},{"id":"broadly","name":"Broadly","connect":"approve","verify":true},{"id":"ccc_engage","name":"Texting inside CCC ONE","connect":"approve","verify":true}]},{"id":"scans","name":"Scans and calibrations","question":"Who does your scans and ADAS calibrations?","feeds":["scanTools"],"required":false,"providers":[{"id":"astech","name":"asTech","connect":"approve","verify":true},{"id":"repairify","name":"Repairify","connect":"approve","verify":true},{"id":"airpro","name":"AirPro Diagnostics","connect":"approve","verify":true},{"id":"oem_tools","name":"OEM scan tools in-house","connect":"file","note":"Upload scan reports"},{"id":"sublet","name":"Sublet to a calibration shop","connect":"manual"}]},{"id":"training","name":"Training","question":"Where does your team's training live?","feeds":[],"required":false,"multi":true,"defaultOn":["csuite_lms"],"providers":[{"id":"csuite_lms","name":"C Suite Collision LMS (on by default)","connect":"ours"},{"id":"collision_advice","name":"Collision Advice","connect":"approve","verify":true},{"id":"icar","name":"I-CAR (training records, Gold Class status)","connect":"manual","verify":true}]}];
 const LV = D.levels.map(l => l.name);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt$ = n => "$" + Math.round(n).toLocaleString("en-US");
 const $ = id => document.getElementById(id);
+const allProv = P.flatMap(c => c.providers);
+const prov = id => allProv.find(p => p.id === id);
+const pname = id => prov(id)?.name || "";
 
 /* ---------- state ---------- */
-const STEPS = ["Connect", "Where you rank", "What we found", "A day with C Suite", "First targets", "You're set"];
+const STEPS = [["connect", "Connect"], ["rank", "Where you rank"], ["team", "Your team"], ["found", "What we found"], ["trial", "Start free month"], ["targets", "First targets"], ["done", "You're set"]];
 const S = {
   step: 0,
   conn: {
-    estimating: { p: "ccc_est", st: "connected", note: "Synced 12 min ago · 1,684 estimates (90 days)" },
-    management: { p: "ccc_one", st: "connected", note: "Synced 12 min ago · 412 repair orders" },
-    finance: { p: "qbo", st: "reconnect", note: "Stopped syncing Dec 12. QuickBooks sign-in expired, so Financial scores are frozen at Nov 30." },
-    hr: { p: "gusto", st: "connected", note: "Synced 2 hrs ago · 14 employees" },
-    parts: { p: "partstrader", st: "waiting", note: "Approval sent to PartsTrader Dec 14. We'll email you when data arrives." },
-    phones: { p: null, st: "none" },
-    texting: { p: "google", st: "connected", note: "Google Business Profile · 186 reviews" },
-    scans: { p: null, st: "none" },
-    training: { p: "csuite_lms", st: "on", note: "Mike's lessons are ready to assign" },
+    estimating: [{ p: "ccc_est", st: "connected", note: "Pulling 90 days of estimates. This one takes longest, so we start it first." }],
+    management: [{ p: "ccc_one", st: "connected", note: "Pulling 90 days of repair orders." }],
+    finance: [{ p: "qbo", st: "reconnect", note: "Stopped syncing Dec 12. The QuickBooks sign-in expired, so Financial scores are frozen at Nov 30." }],
+    hr: [{ p: "gusto", st: "connected", note: "Synced 2 hrs ago · 14 employees" }],
+    parts: [{ p: "partstrader", st: "waiting", note: "Approval sent to PartsTrader Dec 14. We'll email you when data arrives." }],
+    phones: [{ p: "goto", st: "connected", note: "Main line · 2,140 calls (90 days)" }],
+    texting: [{ p: "google", st: "connected", note: "186 reviews" }],
+    scans: [],
+    training: [{ p: "csuite_lms", st: "on", note: "On by default. Mike's lessons are ready to assign." }],
   },
-  guess: { financial: "Established", operations: "Advanced", estimating: "Premier", labor: "Established", capture: "Advanced", customer: "Advanced", quality: "Advanced", marketing: "Progressing" },
-  sliders: {},
-  picked: ["leakage", "supps", "parts"],
-  setup: { books: true, repairStart: true, clock: false, promise: true, calib: false },
-  fixed: {},
+  tab: "running",
+  guess: { total_gp_pct: "Established", touch_time: "Advanced", supplement_ratio_pct: "Premier", hours_per_tech_day: "Established", close_rate_pct: "Advanced", promise_hit_pct: "Advanced", calibration_capture_pct: "Advanced", reviews_per_100: "Progressing" },
+  team: [
+    { name: "Dana Ortiz", email: "dana@ridgeline.example", role: "Manager" },
+    { name: "Sam Lee", email: "sam@ridgeline.example", role: "Estimator" },
+    { name: "", email: "", role: "Parts" },
+  ],
+  plan: "csuite", trial: false,
+  picked: ["leakage", "supps", "parts"], more: false,
+  fixed: { books: "help", repairStart: "self" },
 };
 
-/* ---------- coverage (same rule as lib/scoring/engine.ts) ---------- */
-const FEEDS = { finance: ["accounting"], management: ["management"], estimating: ["estimating"], hr: ["payroll"], parts: ["partsPlatforms"], phones: ["phones"], scans: ["scanTools"], training: [] };
-const ALWAYS = ["rulesEngine", "listings", "manualLog"];
+/* ---------- scoring helpers (same math as lib/scoring/engine.ts) ---------- */
+const PTS = [0, 60, 90, 100];
+function scoreOf(v, a) {
+  const hi = a[3] > a[0], b = (x, y) => hi ? x >= y : x <= y;
+  if (!b(v, a[0])) return 0; if (b(v, a[3])) return 100;
+  for (let i = 0; i < 3; i++) if (b(v, a[i]) && !b(v, a[i + 1])) return PTS[i] + (v - a[i]) / (a[i + 1] - a[i]) * (PTS[i + 1] - PTS[i]);
+  return 100;
+}
+function valueFor(score, a) {
+  for (let i = 0; i < 3; i++) if (score <= PTS[i + 1]) return a[i] + (score - PTS[i]) / (PTS[i + 1] - PTS[i]) * (a[i + 1] - a[i]);
+  return a[3];
+}
+const levelOf = s => D.levels.find(l => s >= l.min).name;
+const MID = { Elite: 95, Premier: 85, Advanced: 75, Established: 65, Progressing: 55, Developing: 45, Foundational: 35, Emerging: 15 };
+
+/* ---------- coverage ---------- */
 function available() {
-  const a = new Set(ALWAYS);
-  for (const [cat, c] of Object.entries(S.conn)) {
-    if (!(c.st === "connected" || c.st === "on")) continue;
-    if (cat === "texting") {
-      if (c.p === "google") a.add("googleBusiness");
-      else { a.add("texting"); if (c.p === "csuite_text") { a.add("googleBusiness"); a.add("survey"); } }
-    } else if (cat === "phones") { a.add("phones"); }
-    else (FEEDS[cat] || []).forEach(f => a.add(f));
-    if (cat === "hr" && c.p === "qbpayroll") a.add("accounting");
+  const a = new Set(["rulesEngine", "listings", "manualLog"]);
+  const feed = { finance: "accounting", management: "management", estimating: "estimating", hr: "payroll", parts: "partsPlatforms", phones: "phones", scans: "scanTools" };
+  for (const [cat, list] of Object.entries(S.conn)) for (const c of list) {
+    if (!["connected", "on", "uploaded"].includes(c.st)) continue;
+    if (cat === "texting") { if (c.p === "google") a.add("googleBusiness"); else { a.add("texting"); if (c.p === "csuite_text") { a.add("googleBusiness"); a.add("survey"); } } }
+    else if (feed[cat]) a.add(feed[cat]);
+    if (c.p === "qbpayroll") a.add("accounting");
   }
   return a;
 }
 function coverage(av = available()) {
   let tot = 0;
   for (const ar of D.areas) {
-    const ms = D.metrics.filter(m => m.area === ar.id);
-    const w = ms.reduce((s, m) => s + m.weight, 0);
+    const ms = D.metrics.filter(m => m.area === ar.id), w = ms.reduce((s, m) => s + m.weight, 0);
     const c = ms.filter(m => av.has(m.sources[0])).reduce((s, m) => s + m.weight, 0) / w;
     if (c >= 0.5) tot += ar.weight * c;
   }
   return tot / 100;
 }
 
-/* ---------- step 1: connect ---------- */
-const STATUS = {
-  connected: ["ok", "Connected"], on: ["ok", "On"], waiting: ["wait", "Waiting for approval"],
-  reconnect: ["bad", "Needs reconnecting"], none: ["wait", "Not set up"], manual: ["warnc", "We'll set this up with you"], uploaded: ["ok", "File received"],
-};
-const pname = id => P.flatMap(c => c.providers).find(p => p.id === id)?.name || "";
+/* ---------- step: connect ---------- */
+const STATUS = { connected: ["ok", "Connected"], on: ["ok", "On"], waiting: ["wait", "Waiting for approval"], reconnect: ["bad", "Needs reconnecting"], manual: ["warnc", "We'll set this up with you"], uploaded: ["ok", "File received"] };
 function renderConnect() {
   const order = ["estimating", "management", "finance", "hr", "parts", "phones", "texting", "scans", "training"];
-  const cards = order.map(id => {
-    const cat = P.find(c => c.id === id), c = S.conn[id], [cls, label] = STATUS[c.st];
-    const tiles = cat.providers.map(p => `<button class="tile" data-cat="${id}" data-p="${p.id}" aria-pressed="${c.p === p.id}">${esc(p.name)}</button>`).join("");
-    let action = "";
-    if (c.st === "reconnect") action = `<div class="row" style="margin-top:10px"><button class="btn alert" data-act="reconnect" data-cat="${id}">Reconnect ${esc(pname(c.p))}</button><button class="btn link" data-act="send" data-cat="${id}">Send to my bookkeeper</button></div>`;
-    else if (c.st === "waiting") action = `<div class="row" style="margin-top:10px"><button class="btn" data-act="approved" data-cat="${id}">Preview: approval comes through</button></div>`;
-    else if (c.st === "none") action = `<div class="row" style="margin-top:10px"><button class="btn link" data-act="send" data-cat="${id}">Send to someone else to connect</button></div>`;
+  const cards = order.map((id, i) => {
+    const cat = P.find(c => c.id === id), list = S.conn[id];
+    const on = p => list.some(c => c.p === p);
+    const tiles = cat.providers.map(p => `<button class="tile" data-cat="${id}" data-p="${p.id}" aria-pressed="${on(p.id)}">${on(p.id) && cat.multi ? "✓ " : ""}${esc(p.name)}</button>`).join("");
+    const rows = list.map(c => {
+      const [cls, label] = STATUS[c.st];
+      let act = "";
+      if (c.st === "reconnect") act = `<div class="row" style="margin-top:10px"><button class="btn alert" data-act="reconnect" data-cat="${id}" data-p="${c.p}">Reconnect ${esc(pname(c.p))}</button><button class="btn link" data-act="send" data-cat="${id}">Send to my bookkeeper</button></div>`;
+      if (c.st === "waiting") act = `<div class="row" style="margin-top:10px"><button class="btn" data-act="approved" data-cat="${id}" data-p="${c.p}">Preview: approval comes through</button></div>`;
+      return `<div class="status ${c.st === "reconnect" ? "badbox" : ""}"><span class="chip ${cls}">${label} · ${esc(pname(c.p))}</span>${c.note ? `<div style="margin-top:6px">${esc(c.note)}</div>` : ""}${act}</div>`;
+    }).join("");
     return `<section class="card">
-      <div class="row"><h2>${esc(cat.name)}</h2>${cat.required ? '<span class="req">Needed for your full score</span>' : ""}</div>
-      <div class="muted">${esc(cat.question)}</div>
+      <div class="row"><h2>${esc(cat.name)}</h2>${i < 2 ? '<span class="req">Start here: takes longest</span>' : cat.required ? '<span class="req">Needed for your full score</span>' : ""}</div>
+      <div class="muted">${esc(cat.question)}${cat.multi && !/all that apply/.test(cat.question) ? " Pick all that apply." : ""}</div>
       <div class="tiles">${tiles}</div>
-      <div class="status ${c.st === "reconnect" ? "badbox" : ""}">
-        <span class="chip ${cls}">${label}${c.p && c.st !== "none" ? " · " + esc(pname(c.p)) : ""}</span>
-        ${c.note ? `<div style="margin-top:6px">${esc(c.note)}</div>` : ""}
-        ${action}
-      </div></section>`;
+      <div class="conns">${rows || `<div class="status"><span class="chip wait">Not set up</span><div class="row" style="margin-top:6px"><button class="btn link" data-act="send" data-cat="${id}">Send to someone else to connect</button></div></div>`}</div></section>`;
   }).join("");
   return `<h1>What does your shop use?</h1>
-  <p class="lede">Connect each system right here. Most take one sign-in; you never give us a password. If someone else holds the login, send them the link.</p>
+  <p class="lede">Connect each system right here. You never give us a password. Start with estimating and your management system: we begin crunching 90 days of history the moment they're connected, while you finish the rest.</p>
   <div class="grid">${cards}</div>`;
 }
-
-function method(id) { return P.flatMap(c => c.providers).find(p => p.id === id); }
 function openDlg(html) { $("dlgBody").innerHTML = html; $("dlg").showModal(); }
 function closeDlg() { $("dlg").close(); }
-
+function setConn(cat, p, st, note) {
+  const multi = P.find(c => c.id === cat).multi, list = S.conn[cat], i = list.findIndex(c => c.p === p);
+  const entry = { p, st, note };
+  if (i >= 0) list[i] = entry; else if (multi) list.push(entry); else S.conn[cat] = [entry];
+}
 function pick(cat, pid) {
-  const p = method(pid), c = S.conn[cat];
-  if (c.p === pid && (c.st === "connected" || c.st === "on")) return;
+  const p = prov(pid), list = S.conn[cat], existing = list.find(c => c.p === pid);
+  const multi = P.find(c => c.id === cat).multi;
+  if (existing && multi && existing.st !== "reconnect") { S.conn[cat] = list.filter(c => c.p !== pid); return render(); }
+  if (existing && ["connected", "on"].includes(existing.st)) return;
   if (p.connect === "oauth") return signIn(cat, pid, false);
-  if (p.connect === "approve") {
-    openDlg(`<div class="dh">Approve C Suite in ${esc(p.name)}</div><div class="db">
-      <p>${esc(p.name)} connects from inside its own software. ${p.note ? esc(p.note) + "." : ""}</p>
+  if (p.connect === "approve") return openDlg(`<div class="dh">Approve C Suite in ${esc(p.name)}</div><div class="db">
+      <p>${esc(p.name)} connects from inside its own software.${p.note ? " " + esc(p.note) + "." : ""}</p>
       <ol class="stepsl"><li>Open ${esc(p.name)} and sign in as an admin.</li><li>Find the app or partner list and search "C Suite Collision".</li><li>Click Approve. Data starts flowing within a day.</li></ol>
-      <p class="muted small">We'll show "Waiting for approval" until the first data arrives, and email you when it does.</p></div>
+      <p class="muted small">We show "Waiting for approval" until data arrives, and email you when it does.</p></div>
       <div class="df"><button class="btn" data-dlg="cancel">Cancel</button><button class="btn dark" data-dlg="approve" data-cat="${cat}" data-p="${pid}">I've sent the approval</button></div>`);
-    return;
-  }
-  if (p.connect === "file") {
-    openDlg(`<div class="dh">${esc(p.name)}</div><div class="db"><div class="drop">Drop export files here, or install the desktop helper to send them automatically every night.</div>
-      <p class="muted small">${p.note ? esc(p.note) : ""}</p></div>
+  if (p.connect === "file") return openDlg(`<div class="dh">${esc(p.name)}</div><div class="db"><div class="drop">Drop export files here, or install the desktop helper to send them every night.</div><p class="muted small">${esc(p.note || "")}</p></div>
       <div class="df"><button class="btn" data-dlg="cancel">Cancel</button><button class="btn dark" data-dlg="file" data-cat="${cat}" data-p="${pid}">Use sample file</button></div>`);
-    return;
-  }
-  if (p.connect === "ours") { S.conn[cat] = { p: pid, st: "on", note: "Turned on. Nothing to connect." }; return render(); }
-  S.conn[cat] = { p: pid, st: "manual", note: "We'll set this up with you on your onboarding call." }; render();
+  if (p.connect === "ours") { setConn(cat, pid, "on", "Turned on. Nothing to connect."); return render(); }
+  setConn(cat, pid, "manual", "We'll set this up with you on your onboarding call."); render();
 }
 function signIn(cat, pid, re) {
-  const p = method(pid);
+  const p = prov(pid);
   openDlg(`<div class="dh">Sign in with ${esc(p.name)}</div><div class="db">
     <p><b>C Suite Collision</b> would like read-only access to your ${esc(p.name)} data.</p>
     <p class="muted small">In the real product this is ${esc(p.name)}'s own sign-in window. You sign in there; we only receive a revocable access key, never your password.</p></div>
     <div class="df"><button class="btn" data-dlg="cancel">Cancel</button><button class="btn primary" data-dlg="allow" data-cat="${cat}" data-p="${pid}" data-re="${re ? 1 : ""}">Allow</button></div>`);
 }
 
-/* ---------- step 2: self-rank ---------- */
+/* ---------- step: where you rank ---------- */
 const HEAD = {
-  financial: ["total_gp_pct", "Total gross profit %", 40],
-  operations: ["touch_time", "Touch time (labor hours per day in production)", 3.8],
-  estimating: ["supplement_ratio_pct", "% of the final bill that comes in after the blueprint", 8],
-  labor: ["hours_per_tech_day", "Hours produced per tech per day", 7.5],
-  capture: ["close_rate_pct", "Customer-pay estimates you close", 50],
-  customer: ["promise_hit_pct", "Cars delivered by the first promised date (%)", 88],
-  quality: ["calibration_capture_pct", "Required calibrations you bill (%)", 90],
-  marketing: ["reviews_per_100", "New Google reviews per 100 cars delivered", 8],
+  financial: ["total_gp_pct", "Total gross profit"],
+  operations: ["touch_time", "Touch time: labor hours per day a car is in production"],
+  estimating: ["supplement_ratio_pct", "Share of the final bill added after the blueprint"],
+  labor: ["hours_per_tech_day", "Hours produced per tech per day"],
+  capture: ["close_rate_pct", "Customer-pay estimates you close"],
+  customer: ["promise_hit_pct", "Cars delivered by the first promised date"],
+  quality: ["calibration_capture_pct", "Required calibrations you actually bill"],
+  marketing: ["reviews_per_100", "New Google reviews per 100 cars delivered"],
 };
-const ABOUT = {
-  financial: "Gross profit, net profit, parts margin, billing and collections.",
-  operations: "How fast cars move: touch time, cycle time, cars in progress, parts flow.",
-  estimating: "Getting the estimate right the first time and billing every required operation.",
-  labor: "Tech output, labor cost and labor margin.",
-  capture: "Turning calls and estimates into repair orders.",
-  customer: "Keeping promises and keeping customers informed.",
-  quality: "Scans, calibrations, comebacks and rework.",
-  marketing: "Reviews, rating and accurate listings.",
-};
-function scoreOf(v, a) {
-  const pts = [0, 60, 90, 100], hi = a[3] > a[0], b = (x, y) => hi ? x >= y : x <= y;
-  if (!b(v, a[0])) return 0; if (b(v, a[3])) return 100;
-  for (let i = 0; i < 3; i++) if (b(v, a[i]) && !b(v, a[i + 1])) return pts[i] + (v - a[i]) / (a[i + 1] - a[i]) * (pts[i + 1] - pts[i]);
-  return 100;
+const unit = m => ({ "%": "%", hrs: " hrs", days: " days", min: " min", stars: "★", count: "", ratio: "", score: "" })[m.unit];
+const num = v => Math.abs(v) >= 20 ? Math.round(v) : Math.round(v * 10) / 10;
+function ranges(m) {
+  const a = m.anchors, hi = a[3] > a[0], u = unit(m);
+  return D.levels.map((l, i) => {
+    const lo = valueFor(l.min, a), top = i ? valueFor(D.levels[i - 1].min, a) : null;
+    let txt;
+    if (i === 0) txt = (hi ? "≥ " : "≤ ") + num(lo) + u;
+    else if (l.min === 0) txt = (hi ? "< " : "> ") + num(top) + u;
+    else txt = hi ? `${num(lo)}–${num(top)}${u}` : `${num(top)}–${num(lo)}${u}`;
+    return { level: l.name, txt };
+  });
 }
-const levelOf = s => D.levels.find(l => s >= l.min).name;
+function guessedOverall() {
+  let s = 0, w = 0;
+  for (const a of D.areas) { const g = S.guess[HEAD[a.id][0]]; if (g) { s += MID[g] * a.weight; w += a.weight; } }
+  return w ? s / w : null;
+}
 function renderRank() {
   const cards = D.areas.map(a => {
-    const [mid, q, def] = HEAD[a.id], m = D.metrics.find(x => x.id === mid);
-    const lo = Math.min(m.anchors[0], m.anchors[3]), hi = Math.max(m.anchors[0], m.anchors[3]);
-    const v = S.sliders[mid] ?? def, step = hi - lo > 50 ? 1 : 0.1;
-    const btns = LV.map(l => `<button data-guess="${a.id}" data-l="${l}" aria-pressed="${S.guess[a.id] === l}">${l}</button>`).join("");
-    return `<section class="card"><h2>${esc(a.name)}</h2><div class="muted small">${esc(ABOUT[a.id])}</div>
-      <div class="levels" role="group" aria-label="${esc(a.name)} level">${btns}<button class="unsure" data-guess="${a.id}" data-l="" aria-pressed="${!S.guess[a.id]}">Not sure</button></div>
-      <label for="sl-${mid}" style="display:block;margin-top:14px;font-size:14px">${esc(q)}: <b id="sv-${mid}">${v}</b> <span class="muted" id="sl-l-${mid}">(${levelOf(scoreOf(v, m.anchors))})</span></label>
-      <input type="range" id="sl-${mid}" data-slider="${mid}" min="${lo}" max="${hi}" step="${step}" value="${v}">
-      </section>`;
+    const [mid, q] = HEAD[a.id], m = D.metrics.find(x => x.id === mid), g = S.guess[mid];
+    const btns = ranges(m).map(r => `<button data-guess="${mid}" data-l="${r.level}" aria-pressed="${g === r.level}"><span>${esc(r.txt)}</span>${r.level}</button>`).join("");
+    return `<section class="card"><div class="small muted">${esc(a.name)}</div><h2>${esc(q)}</h2>
+      <div class="lvl" role="group" aria-label="${esc(q)}">${btns}<button class="unsure" data-guess="${mid}" data-l="" aria-pressed="${!g}">Not sure</button></div></section>`;
   }).join("");
   return `<h1>Where do you think you rank?</h1>
-  <p class="lede">While we pull your data, take a guess for each area. There are no wrong answers; on the next screen we'll show you what the numbers say.</p>
+  <p class="lede">One number per area. Pick the range you think your shop is in; each range is a level. Your guesses stay private, and on "What we found" we put them next to your real numbers.</p>
   <div class="grid">${cards}</div>`;
 }
-
-/* ---------- step 3: what we found ---------- */
-const prof = { ROs: 140, avg: 4200, missed: 118 };
-const val = id => D.metrics.find(m => m.id === id).value;
-const sales = prof.ROs * prof.avg;
-const LEAKS = [
-  { id: "parts", name: "Parts margin below 32%", amt: (32 - val("parts_gp_pct")) / 100 * 0.45 * sales, owner: "Parts" },
-  { id: "leakage", name: "Required operations left off estimates", amt: prof.missed * prof.ROs, owner: "Estimators" },
-  { id: "supps", name: "Supplements after the blueprint stalling cars", amt: (val("supplement_ratio_pct") - 5) / 100 * sales * 0.25, owner: "Estimators" },
-  { id: "touch", name: "Low touch time (capacity you can't sell)", amt: (3.5 - val("touch_time")) / val("touch_time") * sales * 0.35 * 0.6 * 0.25, owner: "Manager" },
-  { id: "billing", name: "Short-pays and unbilled supplements", amt: (val("billing_leakage_pct") - 0.5) / 100 * sales, owner: "Owner" },
-  { id: "calib", name: "Calibrations required but not billed", amt: (95 - val("calibration_capture_pct")) / 100 * prof.ROs * 0.3 * 250, owner: "Estimators" },
-].sort((a, b) => b.amt - a.amt);
-const HEALTH = [
-  { st: "setup", area: "Financial performance", t: "Cost of sales isn't split by department", ev: "All parts, labor and paint costs sit in one QuickBooks account, so we can't see margin by department.", fix: "Chart-of-accounts setup", key: "books" },
-  { st: "setup", area: "Financial performance", t: "Owner expenses mixed into the business", ev: "23 transactions in 90 days look personal (vehicle, phone, travel). Net profit will read low until they're tagged.", fix: "Bookkeeper cleanup", key: "owner" },
-  { st: "setup", area: "Operations", t: "Repair start date missing", ev: "62% of repair orders have no repair start date, so touch time is an estimate from the other 38%.", fix: "Daily status routine", key: "repairStart" },
-  { st: "setup", area: "Customer experience", t: "First promise date gets overwritten", ev: "On 40% of repair orders the promise date changed after it had passed. We'll snapshot the first one from today on.", fix: "Nothing to do, we handle it", key: "promise" },
-  { st: "setup", area: "Labor", t: "Techs aren't clocked to repair orders", ev: "No time-clock entries in 90 days. We'll use flagged hours, which hides efficiency problems.", fix: "Turn on tech clocking", key: "clock" },
-  { st: "waiting", area: "Financial performance", t: "QuickBooks stopped syncing Dec 12", ev: "Scores are frozen at Nov 30 until you reconnect. Your level won't drop because of this.", key: "qb" },
-  { st: "waiting", area: "Operations", t: "Parts accuracy and credits", ev: "Waiting for PartsTrader to approve the connection.", key: "pt" },
-  { st: "low", area: "Repair quality and safety", t: "Comebacks and rework", ev: "Nothing logged yet. One-tap logging starts today; we need 30 delivered cars before it scores.", key: "cb" },
-  { st: "low", area: "Customer experience", t: "NPS", ev: "No survey yet. Turning on C Suite texting sends one after delivery; we need 30 responses.", key: "nps" },
-];
-function renderFound() {
-  const cov = coverage();
-  const rows = D.areas.map(a => {
-    const g = S.guess[a.id], gi = g ? LV.indexOf(g) : -1, di = a.level ? LV.indexOf(a.level) : -1;
-    const frozen = a.id === "financial" && S.conn.finance.st === "reconnect";
-    const diff = g && a.level ? di - gi : 0;
-    const nt = a.next;
-    const gapTxt = diff >= 2 ? `You guessed ${g}; your data says ${a.level}.${nt ? ` Biggest lever: ${esc(nt.metricName.toLowerCase())} at ${nt.from}${unitOf(nt.metricId)}.` : ""}` : "";
-    return `<div class="vs"><div><b>${esc(a.name)}</b>${frozen ? '<div class="small" style="color:var(--alert)">Frozen at Nov 30: reconnect QuickBooks</div>' : ""}</div>
-      <div><div class="small muted">Your guess</div><span class="pill">${g || "Not sure"}</span></div>
-      <div><div class="small muted">Your data</div>${a.level ? `<span class="pill data">${a.level} · ${a.score}</span>` : '<span class="pill dotted">Needs more data</span>'}</div>
-      ${gapTxt ? `<div class="gap">${gapTxt}</div>` : ""}</div>`;
-  }).join("");
-  const max = LEAKS[0].amt, total = LEAKS.reduce((s, l) => s + l.amt, 0);
-  const leaks = LEAKS.slice(0, 5).map(l => `<div class="leak"><span>${esc(l.name)} <span class="muted small">· ${l.owner}</span></span><span class="amt">${fmt$(l.amt)}/mo</span><span class="lb" style="width:${l.amt / max * 100}%"></span></div>`).join("");
-  const label = { setup: ["warnc", "Setup problem"], waiting: ["wait", "Waiting"], low: ["wait", "Not enough data"] };
-  const health = HEALTH.map(h => {
-    const fixed = S.fixed[h.key];
-    const acts = h.st === "setup" && h.key !== "promise"
-      ? (fixed ? `<span class="chip ok">${fixed === "help" ? "Expert help added to your plan" : "Added to your plan as a self-fix"}</span>`
-        : `<div class="acts"><button class="btn" data-fix="${h.key}" data-how="self">Fix it myself</button><button class="btn dark" data-fix="${h.key}" data-how="help">Get expert help</button></div>`)
-      : h.key === "qb" && S.conn.finance.st === "reconnect" ? `<div class="acts"><button class="btn alert" data-act="reconnect" data-cat="finance">Reconnect QuickBooks</button></div>` : "";
-    return `<div class="hrow"><div><b>${esc(h.t)}</b> <span class="muted small">· ${esc(h.area)}</span></div><span class="chip ${label[h.st][0]}">${label[h.st][1]}</span>
-      <div class="ev">${esc(h.ev)}${h.fix && h.st === "setup" ? ` <b>Fix:</b> ${esc(h.fix)}.` : ""}</div>${acts ? `<div class="acts">${acts}</div>` : ""}</div>`;
-  }).join("");
-  return `<h1>Here's what we found</h1>
-  <p class="lede">A first pass over 90 days of your estimates and repair orders. Most shops find at least one area where the data says something different from their gut, and at least one setup problem. Both are normal.</p>
-  <div class="cols">
-    <section class="card mist"><div class="small muted">Your overall score</div>
-      <div class="score"><span class="big">${D.overall}</span><div><span class="pill data">${D.level}</span><div class="small muted" style="margin-top:6px">${Math.round(cov * 100)}% of the scorecard measured${cov < 0.7 ? " · Provisional" : ""}</div></div></div>
-      <p class="small muted" style="margin:12px 0 0">Next level, Established, is at 60.</p></section>
-    <section class="card"><h2>Where the money is leaking</h2><div class="small muted">About ${fmt$(total)} a month across ${LEAKS.length} leaks · estimates from sample data</div>${leaks}</section>
-  </div>
-  <h2 style="margin-top:28px">You vs the data</h2>${rows}
-  <h2 style="margin-top:28px">Data health</h2><p class="muted" style="margin-top:0">Most shops need help with at least one of these. Pick a fix and it goes straight into your plan.</p>
-  <div class="health">${health}</div>`;
+function renderSum() {
+  const el = $("sumbar"); el.hidden = STEPS[S.step][0] !== "rank"; if (el.hidden) return;
+  const g = guessedOverall(), n = Object.values(S.guess).filter(Boolean).length;
+  el.innerHTML = `<div><div class="small" style="color:#a1a79f">Your guess overall (${n} of 8 answered)</div><strong>${g ? levelOf(g) + " · about " + Math.round(g) : "Not sure yet"}</strong></div><span style="margin-left:auto"></span><button class="btn primary" data-go="${S.step + 1}">Continue</button>`;
 }
-const unitOf = id => { const u = D.metrics.find(m => m.id === id).unit; return u === "%" ? "%" : u === "hrs" ? " hrs" : u === "days" ? " days" : ""; };
 
-/* ---------- step 4: day in the life ---------- */
+/* ---------- step: team ---------- */
 const DAY = [
-  ["6:45 AM", "Owner", "Morning email", ["GP$ this month: $187,400 · target $214,000", "Pulse: down 2 pts this week, mostly touch time", "Top leak: estimate operations, $16,520/mo", "One decision: approve overtime for the paint booth Saturday?"]],
+  ["6:45 AM", "Owner", "Morning email", ["GP$ this month: $187,400 · target $214,000", "Pulse: down 2 pts this week, mostly touch time", "Top leak: parts margin, $21,170/mo", "One decision: approve Saturday overtime in paint?"]],
   ["7:30 AM", "Manager", "Production meeting", ["11 cars stalled: 5 parts, 3 approval, 2 sublet, 1 tech", "Touch time 2.6 hrs/day · target 3.2", "3 cars at risk of missing their promise date"]],
   ["9:00 AM", "Estimator", "Estimate checker", ["2021 Silverado: 3 operations missing, $412", "Pre-repair scan, cavity wax, test-fit bumper", "Lock the blueprint once they're added"]],
   ["11:00 AM", "Parts", "Parts desk", ["$6,850 in credits over 30 days", "2 back orders will stall cars on Thursday", "1 part ordered off an unlocked estimate"]],
   ["2:00 PM", "Front desk", "Updates due today", ["9 customer updates due, 6 sent", "4 unsold estimates to follow up", "Review request queued for 3 deliveries"]],
   ["4:30 PM", "Techs", "Hours today", ["You: 8.4 hrs produced · target 8.0", "Shop: 54 hrs · target 60"]],
-  ["Weekly", "Everyone", "Mike's lessons", ["Post-production supplements turned red", "Lesson \"Full teardown and blueprinting\" assigned to both estimators", "We'll check the number again in 30 days"]],
+  ["Weekly", "Everyone", "Mike's lessons", ["Post-production supplements turned red", "\"Full teardown and blueprinting\" assigned to both estimators", "We check the number again in 30 days"]],
 ];
-function renderDay() {
+const ROLES = ["Manager", "Estimator", "Parts", "Front desk", "Tech", "Bookkeeper / office", "Owner / partner"];
+function renderTeam() {
   const cards = DAY.map(([t, who, what, lines]) => `<article><div class="t">${t} · ${who}</div><h2 style="margin-top:4px">${what}</h2><div class="phone">${lines.map(l => `<div>${esc(l)}</div>`).join("")}</div></article>`).join("");
+  const rows = S.team.map((r, i) => `<tr><td><input id="tn-${i}" data-team="${i}" data-f="name" value="${esc(r.name)}" placeholder="Name" aria-label="Name"></td>
+    <td><input id="te-${i}" data-team="${i}" data-f="email" type="email" value="${esc(r.email)}" placeholder="name@yourshop.com" aria-label="Email"></td>
+    <td><select id="tr-${i}" data-team="${i}" data-f="role" aria-label="Role">${ROLES.map(x => `<option ${x === r.role ? "selected" : ""}>${x}</option>`).join("")}</select></td></tr>`).join("");
   return `<h1>A day with C Suite</h1>
-  <p class="lede">Everyone sees only their own numbers, a few times a day. Swipe through a day at your shop, using your numbers.</p>
+  <p class="lede">Everyone sees only their own numbers, a few times a day. Swipe through a day at your shop, then add your team.</p>
   <div class="day" id="day" tabindex="0" aria-label="A day at Ridgeline Collision">${cards}</div>
   <div class="row" style="margin-top:8px"><button class="btn" id="dPrev">Previous</button><button class="btn" id="dNext">Next</button></div>
-  <section class="card" style="margin-top:24px"><h2>Invite your team</h2><p class="muted small">They'll get their own view and their first lesson.</p>
-  <div class="grid" style="margin-top:12px">${["Manager", "Estimator", "Parts", "Front desk"].map(r => `<label class="small">${r}<input id="inv-${r.replace(" ", "")}" type="text" placeholder="Name and mobile" style="display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px"></label>`).join("")}</div></section>`;
+  <section class="card" style="margin-top:24px"><h2>Add your team</h2>
+  <p class="muted small" style="margin-top:0">Each person gets an email with their username and a one-click sign-in link (no password to remember). The link opens straight to their role's view in the web app, and they can request a new link any time.</p>
+  <div class="scroll"><table class="inv stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="addRow">Add another person</button><span class="muted small">Preview only: no emails are sent.</span></div></section>`;
 }
 
-/* ---------- step 5: targets ---------- */
+/* ---------- step: what we found ---------- */
+const prof = { ROs: 140, avg: 4200, missed: 118 };
+const val = id => D.metrics.find(m => m.id === id).value;
+const sales = prof.ROs * prof.avg;
+const LEAKS = [
+  { name: "Parts margin below 32%", amt: (32 - val("parts_gp_pct")) / 100 * 0.45 * sales, owner: "Parts" },
+  { name: "Required operations left off estimates", amt: prof.missed * prof.ROs, owner: "Estimators" },
+  { name: "Supplements after the blueprint stalling cars", amt: (val("supplement_ratio_pct") - 5) / 100 * sales * 0.25, owner: "Estimators" },
+  { name: "Low touch time (capacity you can't sell)", amt: (3.5 - val("touch_time")) / val("touch_time") * sales * 0.35 * 0.6 * 0.25, owner: "Manager" },
+  { name: "Short-pays and unbilled supplements", amt: (val("billing_leakage_pct") - 0.5) / 100 * sales, owner: "Owner" },
+  { name: "Calibrations required but not billed", amt: (95 - val("calibration_capture_pct")) / 100 * prof.ROs * 0.3 * 250, owner: "Estimators" },
+].sort((a, b) => b.amt - a.amt);
+const BLIND = [
+  { key: "books", t: "Costs aren't split by department", ev: "All parts, labor and paint costs sit in one QuickBooks account.", blocks: "Total GP%, parts GP%, labor GP%", self: "Follow our chart-of-accounts guide (about 2 hours)", help: "We connect you with a collision-savvy bookkeeper" },
+  { key: "owner", t: "Owner expenses mixed into the business", ev: "23 transactions in 90 days look personal (vehicle, phone, travel).", blocks: "Net profit %", self: "Tag them in QuickBooks with our checklist", help: "Bookkeeper cleanup" },
+  { key: "repairStart", t: "Repair start date missing", ev: "62% of repair orders have no repair start date.", blocks: "Touch time, post-production supplements", self: "Set repair start at the morning meeting (Mike lesson)", help: "We train your manager on a call" },
+  { key: "clock", t: "Techs aren't clocked to repair orders", ev: "No time-clock entries in 90 days.", blocks: "Hours per tech, labor efficiency", self: "Turn on clocking in CCC ONE", help: "We set it up with your manager" },
+];
+const HEALTH = [
+  { st: "waiting", area: "Financial performance", t: "QuickBooks stopped syncing Dec 12", ev: "Scores frozen at Nov 30 until you reconnect. Your level won't drop because of this.", key: "qb" },
+  { st: "waiting", area: "Operations", t: "Parts accuracy and credits", ev: "Waiting for PartsTrader to approve the connection." },
+  { st: "low", area: "Repair quality and safety", t: "Comebacks and rework", ev: "Nothing logged yet. One-tap logging starts today; it scores after 30 delivered cars." },
+  { st: "low", area: "Customer experience", t: "NPS", ev: "No survey yet. Turning on C Suite texting sends one after delivery; it scores after 30 responses." },
+];
+const qbBroken = () => S.conn.finance.some(c => c.st === "reconnect");
+function renderFound() {
+  if (S.tab === "running") return `<h1>We're crunching your numbers</h1>
+    <p class="lede">We're reading 90 days of estimates and repair orders and checking every line against OEM procedures. For most shops this takes a few hours; a big CCC history can take up to a day. You can close this page: we'll email you when your score is ready and you'll pick up right here.</p>
+    <section class="card"><div class="progress">
+      ${[["CCC ONE estimates", "1,684 of 1,684", 100], ["CCC ONE repair orders", "412 of 412", 100], ["Checking estimate lines against OEM procedures", "9,210 of 21,440 lines", 43], ["Gusto payroll", "Done", 100], ["QuickBooks", "Needs reconnecting", 0], ["PartsTrader", "Waiting for approval", 0]].map(([n, d, p]) => `<div class="prow"><span>${n}</span><span class="small muted">${d}</span><div class="bar" aria-hidden="true"><i style="width:${p}%"></i></div></div>`).join("")}
+    </div>
+    <p class="small muted">Email goes to the owner on file when it's done. If your estimating data is already shared with us, this step is instant.</p>
+    <div class="row"><button class="btn" data-go="2">Back to your team</button><button class="btn dark" id="tabDone">Preview: tabulation finished</button></div></section>`;
+  const cov = coverage(), g = guessedOverall();
+  const rows = D.areas.map(a => {
+    const mid = HEAD[a.id][0], m = D.metrics.find(x => x.id === mid), gl = S.guess[mid];
+    const v = m.value, ml = v == null ? null : levelOf(scoreOf(v, m.anchors));
+    const frozen = a.id === "financial" && qbBroken();
+    const diff = gl && ml ? LV.indexOf(ml) - LV.indexOf(gl) : 0;
+    return `<div class="vs"><div><b>${esc(a.name)}</b><div class="small muted">${esc(HEAD[a.id][1])}</div>${frozen ? '<div class="small" style="color:var(--alert)">Frozen at Nov 30: reconnect QuickBooks</div>' : ""}</div>
+      <div><div class="small muted">Your guess</div><span class="pill">${gl || "Not sure"}</span></div>
+      <div><div class="small muted">Your number</div>${v != null ? `<span class="pill data">${num(v)}${unit(m)} · ${ml}</span>` : '<span class="pill dotted">Needs more data</span>'}</div>
+      ${diff >= 2 ? `<div class="gap">You guessed ${gl}. Your number puts you at ${ml}.</div>` : ""}</div>`;
+  }).join("");
+  const max = LEAKS[0].amt, total = LEAKS.reduce((s, l) => s + l.amt, 0);
+  const leaks = LEAKS.slice(0, 5).map((l, i) => `<div class="leak ${i && !S.trial ? "blur" : ""}" ${i && !S.trial ? 'aria-hidden="true"' : ""}><span>${esc(l.name)} <span class="muted small">· ${l.owner}</span></span><span class="amt">${fmt$(l.amt)}/mo</span><span class="lb" style="width:${l.amt / max * 100}%"></span></div>`).join("");
+  const health = HEALTH.map(h => `<div class="hrow"><div><b>${esc(h.t)}</b> <span class="muted small">· ${esc(h.area)}</span></div><span class="chip ${h.st === "waiting" ? "wait" : "wait"}">${h.st === "waiting" ? "Waiting" : "Not enough data"}</span><div class="ev">${esc(h.ev)}</div>${h.key === "qb" && qbBroken() ? `<div class="acts"><button class="btn alert" data-act="reconnect" data-cat="finance" data-p="qbo">Reconnect QuickBooks</button></div>` : ""}</div>`).join("");
+  const blind = BLIND.map(b => `<div class="blind"><b>${esc(b.t)}</b><span class="chip warnc">Can't measure yet</span><div class="ev">${esc(b.ev)} <b>Blocks:</b> ${esc(b.blocks)}.</div></div>`).join("");
+  return `<h1>Here's what we found</h1>
+  <p class="lede">90 days of your estimates and repair orders, checked line by line. Most shops find at least one area where the numbers disagree with their gut. That's normal, and it's where the money is.</p>
+  <div class="overall">
+    <section class="card mist"><div class="small muted">You thought</div><div class="score"><span class="big">${g ? Math.round(g) : "?"}</span><span class="pill">${g ? levelOf(g) : "Not sure"}</span></div></section>
+    <section class="card mist"><div class="small muted">Your numbers say</div><div class="score"><span class="big">${D.overall}</span><span class="pill data">${D.level}</span></div><div class="small muted" style="margin-top:6px">${Math.round(cov * 100)}% of the scorecard measured${cov < 0.7 ? " · Provisional" : ""}</div></section>
+  </div>
+  <section class="card"><h2>Where the money is leaking</h2><div class="small muted">About ${fmt$(total)} a month across ${LEAKS.length} leaks · estimates from sample data</div>${leaks}
+    ${S.trial ? "" : `<div class="lock"><span>See all ${LEAKS.length} leaks, who owns each one, and the plan to fix them.</span><button class="btn primary" data-go="4">Start your free month</button></div>`}</section>
+  <h2 style="margin-top:28px">You vs your numbers</h2>${rows}
+  <h2 style="margin-top:28px">What we can't measure correctly yet</h2>
+  <p class="muted" style="margin-top:0">To keep an eye on your whole business we need these set up right. Until they are, the numbers they feed are estimates. You'll choose how to fix each one in your plan.</p>
+  <div class="list">${blind}</div>
+  <h2 style="margin-top:28px">Still coming in</h2><div class="health">${health}</div>`;
+}
+
+/* ---------- step: trial ---------- */
+const PLANS = [
+  { id: "score", name: "Scorecard", price: 199, per: "/mo", lines: ["Your score and level in all 8 areas", "Full leak list in dollars", "Monthly pulse email"] },
+  { id: "csuite", name: "C-Suite", price: 499, per: "/mo", lines: ["Everything in Scorecard", "Action plan, targets and Mike's lessons for your team", "Daily role views and morning email", "Quarterly group call with Mike"], rec: true },
+  { id: "mso", name: "MSO", price: 399, per: "/location/mo", lines: ["Everything in C-Suite", "Roll-up across locations", "Location-by-location leak ranking"] },
+];
+function addBusinessDays(d, n) { const x = new Date(d); let k = 0; while (k < Math.abs(n)) { x.setDate(x.getDate() + Math.sign(n)); if (x.getDay() % 6) k++; } return x; }
+function renderTrial() {
+  const today = new Date(); const bill = new Date(today); bill.setDate(bill.getDate() + 30);
+  const remind = addBusinessDays(bill, -3), f = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const plan = PLANS.find(p => p.id === S.plan);
+  const cards = PLANS.map(p => `<button class="plan-c" data-plan="${p.id}" aria-pressed="${S.plan === p.id}">${p.rec ? '<span class="tag">Recommended</span>' : ""}<b>${p.name}</b><span class="price">$${p.price}<span class="small muted">${p.per}</span></span><ul style="padding-left:18px;margin:4px 0">${p.lines.map(l => `<li class="small">${esc(l)}</li>`).join("")}</ul></button>`).join("");
+  return `<h1>Start your free month</h1>
+  <p class="lede">You've seen your score and your biggest leak. Your plan to fix all ${LEAKS.length} leaks, ${fmt$(LEAKS.reduce((s, l) => s + l.amt, 0))} a month, is ready. $0 today, cancel any time in one click.</p>
+  <div class="plans">${cards}</div>
+  <div class="timeline"><div><b>Today</b><br>Free month starts. Full plan unlocked.</div><div><b>${f(remind)}</b><br>Reminder email: your first bill is in 3 business days.</div><div><b>${f(bill)}</b><br>First charge: $${plan.price}${plan.per}. Cancel before then and pay nothing.</div></div>
+  ${S.trial ? `<div class="status"><span class="chip ok">Free month started · ${esc(plan.name)}</span></div>` : `<div class="cardbox">Card form from the payment provider goes here (for example Stripe). Preview only: no card is collected.</div>
+  <div class="row"><button class="btn primary" id="startTrial">Use sample card and start free month</button><button class="btn link" data-go="5">Skip for now: keep the free scorecard</button></div>`}`;
+}
+
+/* ---------- step: targets ---------- */
 const TARGETS = [
   { id: "leakage", name: "Bill every required operation", metric: "Leakage capture rate", from: "66%", to: "80%", amt: prof.missed * prof.ROs * (80 - 66) / (100 - 66), owner: "Estimators", lesson: "Not-included operations and P-pages", effort: "Quick win" },
   { id: "supps", name: "Find hidden damage before parts are ordered", metric: "ROs supplemented after production starts", from: "32%", to: "20%", amt: (val("supplement_ratio_pct") - 5) / 100 * sales * 0.25 * (12 / 27), owner: "Estimators", lesson: "Full teardown and blueprinting", effort: "Process change" },
   { id: "parts", name: "Win back parts margin", metric: "Parts GP%", from: "24%", to: "27%", amt: 0.03 * 0.45 * sales, owner: "Parts", lesson: "Parts margin: discounts, credits and vendor terms", effort: "Needs QuickBooks reconnected" },
   { id: "touch", name: "Keep cars moving", metric: "Touch time", from: "2.6 hrs", to: "3.2 hrs", amt: (3.2 - 2.6) / 2.6 * sales * 0.35 * 0.6 * 0.25, owner: "Manager", lesson: "Running the daily production meeting", effort: "Process change" },
-  { id: "promise", name: "Keep the promise date", metric: "Delivered by first promised date", from: "72%", to: "85%", amt: 1800, owner: "Manager", lesson: "Setting a promise date you can keep", effort: "Process change" },
   { id: "calib", name: "Bill every calibration", metric: "Calibration capture rate", from: "72%", to: "90%", amt: (90 - 72) / 100 * prof.ROs * 0.3 * 250, owner: "Estimators", lesson: "ADAS: which repairs trigger which calibrations", effort: "Quick win" },
+  { id: "promise", name: "Keep the promise date", metric: "Delivered by first promised date", from: "72%", to: "85%", amt: 1800, owner: "Manager", lesson: "Setting a promise date you can keep", effort: "Process change" },
 ];
-const SETUP = [
-  { key: "books", t: "Get help: hire a collision-savvy bookkeeper to split costs by department", when: 30, type: "Get help" },
-  { key: "owner", t: "Get help: tag owner expenses so net profit reads true", when: 30, type: "Get help" },
-  { key: "repairStart", t: "Fix data: set repair start in CCC ONE at the morning meeting", when: 30, type: "Fix data" },
-  { key: "clock", t: "Fix data: turn on tech clocking to repair orders", when: 60, type: "Fix data" },
-  { key: "calib", t: "Get help: bring in a calibration partner for in-house ADAS", when: 90, type: "Get help" },
-  { key: "meeting", t: "Process: start a 15-minute daily production meeting", when: 30, type: "Process" },
-];
+function tcard(t) {
+  const on = S.picked.includes(t.id);
+  return `<button class="check" data-target="${t.id}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on ? "✓" : ""}</span><b>${esc(t.name)}</b><span class="money">${fmt$(t.amt)}/mo</span>
+    <span class="sub">${esc(t.metric)}: ${t.from} → ${t.to} in 90 days · ${esc(t.owner)} · ${esc(t.effort)}</span></button>`;
+}
 function renderTargets() {
-  const tg = TARGETS.map((t, i) => `<button class="target" data-target="${t.id}" aria-pressed="${S.picked.includes(t.id)}" style="text-align:left;background:${S.picked.includes(t.id) ? "" : "var(--bg)"}">
-    ${i < 3 ? '<span class="tag">Suggested</span>' : ""}<b>${esc(t.name)}</b>
-    <span class="small">${esc(t.metric)}: ${t.from} → ${t.to} in 90 days</span>
-    <span class="money">${fmt$(t.amt)}/mo</span>
-    <span class="small muted">${esc(t.owner)} · lesson: ${esc(t.lesson)}</span><span class="tag">${esc(t.effort)}</span></button>`).join("");
-  const setup = SETUP.map(s => `<label class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" id="su-${s.key}" data-setup="${s.key}" ${S.setup[s.key] ? "checked" : ""} style="width:22px;height:22px"> <span>${esc(s.t)}</span></label>`).join("");
+  if (!S.trial) return `<h1>Your plan is locked</h1><p class="lede">Targets, owners and lessons come with the free month. Your score and top leak stay free.</p><button class="btn primary" data-go="4">Start your free month</button>`;
+  const sum = S.picked.reduce((s, id) => s + TARGETS.find(t => t.id === id).amt, 0);
+  const fixRows = BLIND.map(b => {
+    const f = S.fixed[b.key];
+    return `<div class="blind"><b>${esc(b.t)}</b><span class="chip ${f ? "ok" : "warnc"}">${f === "help" ? "Expert help" : f === "self" ? "Fix it myself" : "Choose a fix"}</span>
+      <div class="ev">Blocks: ${esc(b.blocks)}.</div>
+      <div class="acts" style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${f === "self" ? "dark" : ""}" data-fix="${b.key}" data-how="self" aria-pressed="${f === "self"}">Myself: ${esc(b.self)}</button><button class="btn ${f === "help" ? "dark" : ""}" data-fix="${b.key}" data-how="help" aria-pressed="${f === "help"}">Get help: ${esc(b.help)}</button></div></div>`;
+  }).join("");
   const cols = [30, 60, 90].map(d => {
-    const items = [
-      ...SETUP.filter(s => S.setup[s.key] && s.when === d).map(s => s.t),
-      ...(d === 30 ? S.picked.map(id => { const t = TARGETS.find(x => x.id === id); return `Train: assign "${t.lesson}" to ${t.owner.toLowerCase()}`; }) : []),
-      ...(d === 60 ? S.picked.map(id => { const t = TARGETS.find(x => x.id === id); return `Check-in: ${t.metric} halfway to ${t.to}`; }) : []),
-      ...(d === 90 ? S.picked.map(id => { const t = TARGETS.find(x => x.id === id); return `Target: ${t.metric} at ${t.to}`; }) : []),
-    ];
+    const items = [];
+    if (d === 30) { BLIND.forEach(b => S.fixed[b.key] && items.push((S.fixed[b.key] === "help" ? "Get help: " + b.help : "Fix: " + b.self))); S.picked.forEach(id => { const t = TARGETS.find(x => x.id === id); items.push(`Train: "${t.lesson}" for ${t.owner.toLowerCase()}`); }); }
+    if (d === 60) S.picked.forEach(id => { const t = TARGETS.find(x => x.id === id); items.push(`Check-in: ${t.metric} halfway to ${t.to}`); });
+    if (d === 90) S.picked.forEach(id => { const t = TARGETS.find(x => x.id === id); items.push(`Target: ${t.metric} at ${t.to}`); });
     return `<section class="card plan"><h3>By day ${d}</h3><ul style="padding-left:18px;margin:0">${items.map(i => `<li>${esc(i)}</li>`).join("") || '<li class="muted">Nothing yet</li>'}</ul></section>`;
   }).join("");
-  const sum = S.picked.reduce((s, id) => s + TARGETS.find(t => t.id === id).amt, 0);
   return `<h1>Pick your first three targets</h1>
-  <p class="lede">We suggest the three worth the most money. Swap any of them; the rest wait on your "next up" list. Picked: <b>${S.picked.length} of 3</b>, worth about <b>${fmt$(sum)}/mo</b>.</p>
-  <div class="cols">${tg}</div>
-  <h2 style="margin-top:28px">Setup and help</h2><p class="muted" style="margin-top:0">Fixing the data often comes first. These came from what we found.</p>
-  <div>${setup}</div>
-  <h2 style="margin-top:28px">Your 90-day plan</h2><div class="cols">${cols}</div>`;
+  <p class="lede"><b>We've checked our top 3 recommendations for you.</b> Keep them and continue, or uncheck one and choose your own from "View more". Three at a time works best; the rest wait on your next-up list.</p>
+  <h2>Our top 3 recommendations</h2><p class="muted small" style="margin-top:0">Picked ${S.picked.length} of 3 · worth about ${fmt$(sum)}/mo</p>
+  <div class="list">${TARGETS.slice(0, 3).map(tcard).join("")}</div>
+  <div style="margin-top:12px"><button class="btn" id="more" aria-expanded="${S.more}">${S.more ? "Hide" : "View more"} targets (${TARGETS.length - 3})</button></div>
+  ${S.more ? `<div class="list" style="margin-top:12px">${TARGETS.slice(3).map(tcard).join("")}</div>` : ""}
+  <h2 style="margin-top:32px">Fix what we can't measure yet</h2>
+  <p class="muted" style="margin-top:0">These aren't targets. They're parts of your business we need to watch but can't measure correctly until they're set up right. Pick how you want each one handled.</p>
+  <div class="list">${fixRows}</div>
+  <h2 style="margin-top:32px">Your 90-day plan</h2><div class="cols">${cols}</div>`;
 }
 
-/* ---------- step 6: done ---------- */
+/* ---------- step: done ---------- */
 function renderDone() {
   const sum = S.picked.reduce((s, id) => s + TARGETS.find(t => t.id === id).amt, 0);
-  const needs = Object.entries(S.conn).filter(([, c]) => c.st === "reconnect").map(([k]) => pname(S.conn[k].p));
-  return `<h1>You're set</h1>
-  <p class="lede">Here's what happens next.</p>
+  const plan = PLANS.find(p => p.id === S.plan);
+  const invited = S.team.filter(t => t.email).length;
+  return `<h1>You're set</h1><p class="lede">Here's what happens next.</p>
   <div class="cols">
     <section class="card mist"><div class="small muted">Score</div><div class="score"><span class="big">${D.overall}</span><span class="pill data">${D.level}</span></div>
-      <p class="small muted">${Math.round(coverage() * 100)}% measured.${needs.length ? ` Reconnect ${needs.map(esc).join(", ")} to unfreeze Financial performance.` : ""}</p></section>
-    <section class="card"><h2>${S.picked.length} targets · ${fmt$(sum)}/mo</h2><ul style="padding-left:18px">${S.picked.map(id => { const t = TARGETS.find(x => x.id === id); return `<li>${esc(t.metric)} ${t.from} → ${t.to}</li>`; }).join("")}</ul></section>
+      <p class="small muted">${Math.round(coverage() * 100)}% measured.${qbBroken() ? " Reconnect QuickBooks to unfreeze Financial performance." : ""}</p></section>
+    <section class="card"><h2>${S.trial ? S.picked.length + " targets · " + fmt$(sum) + "/mo" : "Free scorecard"}</h2>${S.trial ? `<ul style="padding-left:18px">${S.picked.map(id => { const t = TARGETS.find(x => x.id === id); return `<li>${esc(t.metric)} ${t.from} → ${t.to}</li>`; }).join("")}</ul>` : '<p class="small muted">Start your free month any time to unlock the plan.</p>'}</section>
     <section class="card"><h2>Coming up</h2><ul style="padding-left:18px">
-      <li>Tomorrow 6:45 AM: your first morning email</li><li>This week: kickoff call with Mike</li><li>Day 30: first check-in on your targets</li></ul></section>
+      <li>${invited} teammates get their sign-in link now</li><li>Tomorrow 6:45 AM: your first morning email</li>${S.trial ? `<li>${esc(plan.name)} free month: reminder 3 business days before the first bill</li><li>This week: kickoff call with Mike</li>` : ""}<li>Day 30: first check-in on your targets</li></ul></section>
   </div>
   <div class="foot"><span></span><button class="btn primary" id="goBoard">Go to my scoreboard</button></div>`;
 }
 
 /* ---------- shell ---------- */
-const VIEWS = [renderConnect, renderRank, renderFound, renderDay, renderTargets, renderDone];
+const VIEWS = [renderConnect, renderRank, renderTeam, renderFound, renderTrial, renderTargets, renderDone];
 function renderMeter() {
-  const m = $("meter");
-  m.hidden = S.step !== 0;
-  if (m.hidden) return;
-  const cov = coverage();
-  const fin = S.conn.finance.st === "reconnect";
-  let withQb = cov;
-  if (fin) { const av = available(); av.add("accounting"); withQb = coverage(av); }
+  const m = $("meter"); m.hidden = S.step !== 0; if (m.hidden) return;
+  const cov = coverage(); let withQb = cov;
+  if (qbBroken()) { const av = available(); av.add("accounting"); withQb = coverage(av); }
   m.innerHTML = `<div><div class="small" style="color:#a1a79f">Your score will cover</div><strong>${Math.round(cov * 100)}%</strong> <span style="color:#a1a79f;font-size:14px">${cov >= 0.7 ? "of the scorecard" : "· provisional below 70%"}</span></div>
     <div class="bar" aria-hidden="true"><i style="width:${cov * 100}%"></i><b></b></div>
-    ${fin ? `<span class="small" style="color:#a1a79f">Reconnect QuickBooks → ${Math.round(withQb * 100)}%</span>` : ""}
+    ${qbBroken() ? `<span class="small" style="color:#a1a79f">Reconnect QuickBooks → ${Math.round(withQb * 100)}%</span>` : ""}
     <button class="btn primary" data-go="1">Continue</button>`;
 }
 function render() {
-  $("steps").innerHTML = STEPS.map((s, i) => `<button data-go="${i}" ${i === S.step ? 'aria-current="step"' : ""} class="${i < S.step ? "done" : ""}">${s}</button>`).join("");
-  $("main").innerHTML = VIEWS[S.step]() + (S.step < 5 ? `<div class="foot">${S.step ? `<button class="btn" data-go="${S.step - 1}">Back</button>` : "<span></span>"}<button class="btn dark" data-go="${S.step + 1}">${S.step === 4 ? "Finish" : "Continue"}</button></div>` : "");
-  renderMeter();
+  $("steps").innerHTML = STEPS.map(([, s], i) => `${i ? '<span class="sep" aria-hidden="true">›</span>' : ""}<button data-go="${i}" ${i === S.step ? 'aria-current="step"' : ""} class="${i < S.step ? "done" : ""}">${i < S.step ? "✓ " : ""}${s}</button>`).join("") + `<span class="count">Step ${S.step + 1} of ${STEPS.length}</span>`;
+  const hasBar = S.step === 0 || S.step === 1;
+  $("main").innerHTML = VIEWS[S.step]() + (S.step < 6 && !hasBar && !(S.step === 3 && S.tab === "running") ? `<div class="foot"><button class="btn" data-go="${S.step - 1}">Back</button><button class="btn dark" data-go="${S.step + 1}">${S.step === 5 ? "Finish" : "Continue"}</button></div>` : "");
+  renderMeter(); renderSum();
+  const cur = $("steps").querySelector("[aria-current]"); cur && cur.scrollIntoView({ block: "nearest", inline: "center" });
 }
+function go(i) { S.step = i; history.replaceState(null, "", "#" + STEPS[i][0]); render(); window.scrollTo(0, 0); }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.go !== undefined) { S.step = +d.go; render(); window.scrollTo(0, 0); return; }
-  if (d.cat && d.p && !d.dlg) return pick(d.cat, d.p);
-  if (d.act === "reconnect") return signIn(d.cat, S.conn[d.cat].p, true);
-  if (d.act === "approved") { S.conn[d.cat] = { p: S.conn[d.cat].p, st: "connected", note: "Approved. First sync just finished." }; return render(); }
-  if (d.act === "send") {
-    openDlg(`<div class="dh">Send this to someone else</div><div class="db"><label for="sendTo" class="small">Their email or mobile</label>
-      <input id="sendTo" type="text" placeholder="bookkeeper@example.com" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px">
-      <p class="muted small">They get a one-card link to connect just this system. Preview only: nothing is sent.</p></div>
-      <div class="df"><button class="btn" data-dlg="cancel">Close</button></div>`);
-    return;
-  }
+  if (d.go !== undefined) return go(+d.go);
   if (d.dlg === "cancel") return closeDlg();
-  if (d.dlg === "allow") { S.conn[d.cat] = { p: d.p, st: "connected", note: d.re ? "Reconnected. Catching up on Dec 12 to today; Financial scores unfreeze after the sync." : "Connected. First sync running now." }; closeDlg(); return render(); }
-  if (d.dlg === "approve") { S.conn[d.cat] = { p: d.p, st: "waiting", note: "Approval sent. We'll email you when data arrives." }; closeDlg(); return render(); }
-  if (d.dlg === "file") { S.conn[d.cat] = { p: d.p, st: "uploaded", note: "Sample file received. Install the desktop helper to keep it current." }; closeDlg(); return render(); }
-  if (d.guess) { S.guess[d.guess] = d.l || null; return render(); }
-  if (d.fix) { S.fixed[d.fix] = d.how; if (d.fix in S.setup || ["books", "owner", "repairStart", "clock"].includes(d.fix)) S.setup[d.fix] = true; return render(); }
+  if (d.dlg === "allow") { setConn(d.cat, d.p, "connected", d.re ? "Reconnected. Catching up from Dec 12; Financial scores unfreeze after this sync." : "Connected. First sync running now."); closeDlg(); return render(); }
+  if (d.dlg === "approve") { setConn(d.cat, d.p, "waiting", "Approval sent. We'll email you when data arrives."); closeDlg(); return render(); }
+  if (d.dlg === "file") { setConn(d.cat, d.p, "uploaded", "Sample file received. Install the desktop helper to keep it current."); closeDlg(); return render(); }
+  if (d.act === "reconnect") return signIn(d.cat, d.p, true);
+  if (d.act === "approved") { setConn(d.cat, d.p, "connected", "Approved. First sync just finished."); return render(); }
+  if (d.act === "send") return openDlg(`<div class="dh">Send this to someone else</div><div class="db"><label for="sendTo" class="small">Their email</label>
+      <input id="sendTo" type="email" placeholder="bookkeeper@example.com" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px">
+      <p class="muted small">They get a link to connect just this system. Preview only: nothing is sent.</p></div><div class="df"><button class="btn" data-dlg="cancel">Close</button></div>`);
+  if (d.cat && d.p) return pick(d.cat, d.p);
+  if (d.guess) { S.guess[d.guess] = d.l || null; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (d.plan) { S.plan = d.plan; return render(); }
+  if (d.fix) { S.fixed[d.fix] = d.how; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if (d.target) {
     const i = S.picked.indexOf(d.target);
     if (i >= 0) S.picked.splice(i, 1); else { if (S.picked.length >= 3) S.picked.shift(); S.picked.push(d.target); }
-    return render();
+    const y = window.scrollY; render(); window.scrollTo(0, y); return;
   }
+  if (b.id === "more") { S.more = !S.more; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (b.id === "tabDone") { S.tab = "done"; return render(); }
+  if (b.id === "startTrial") { S.trial = true; return render(); }
+  if (b.id === "addRow") { S.team.push({ name: "", email: "", role: "Tech" }); return render(); }
   if (b.id === "dPrev" || b.id === "dNext") { const el = $("day"); el.scrollBy({ left: (b.id === "dNext" ? 1 : -1) * el.firstElementChild.offsetWidth, behavior: "smooth" }); return; }
-  if (b.id === "goBoard") { b.textContent = "The scoreboard is the next screen in the full demo build"; }
+  if (b.id === "goBoard") b.textContent = "The scoreboard is the next screen in the full demo build";
 });
-document.addEventListener("input", e => {
-  const t = e.target;
-  if (t.dataset.slider) {
-    const m = D.metrics.find(x => x.id === t.dataset.slider), v = +t.value;
-    S.sliders[m.id] = v; $("sv-" + m.id).textContent = v; $("sl-l-" + m.id).textContent = "(" + levelOf(scoreOf(v, m.anchors)) + ")";
-  }
-  if (t.dataset.setup) S.setup[t.dataset.setup] = t.checked, render();
-});
+document.addEventListener("input", e => { const t = e.target; if (t.dataset.team) S.team[+t.dataset.team][t.dataset.f] = t.value; });
 document.addEventListener("keydown", e => {
   if (e.target.id === "day" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); $(e.key === "ArrowRight" ? "dNext" : "dPrev").click(); }
 });
-const hs = { connect: 0, rank: 1, found: 2, day: 3, targets: 4, done: 5 };
-const fromHash = () => { const h = location.hash.slice(1); if (h in hs) { S.step = hs[h]; } };
+const fromHash = () => { const i = STEPS.findIndex(s => s[0] === location.hash.slice(1)); if (i >= 0) S.step = i; };
 fromHash(); render();
 window.addEventListener("hashchange", () => { fromHash(); render(); });
 }

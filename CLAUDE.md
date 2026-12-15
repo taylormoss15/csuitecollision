@@ -9,7 +9,8 @@ money in dollars, and assigns training to the person who owns each problem.
 Start with `docs/demo-build/BRIEF.md`. It lists the screens, the acceptance
 checklist and the open decisions. Then read, in order:
 `docs/demo-build/PRODUCT.md`, `docs/demo-build/SCORING.md`,
-`docs/demo-build/INTEGRATIONS.md`, `docs/demo-build/ONBOARDING.md`.
+`docs/demo-build/INTEGRATIONS.md`, `docs/demo-build/ONBOARDING.md`, `docs/demo-build/PLATFORM.md`.
+Clickable references live in `docs/demo-build/preview/`.
 
 ## Ground rules
 
