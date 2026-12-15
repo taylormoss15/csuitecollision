@@ -172,7 +172,8 @@ const prov = id => allProv.find(p => p.id === id);
 const pname = id => prov(id)?.name || "";
 
 /* ---------- state ---------- */
-const STEPS = [["connect", "Connect"], ["rank", "Where you rank"], ["team", "Your team"], ["found", "What we found"], ["trial", "Start free month"], ["targets", "First targets"], ["done", "You're set"]];
+const STEPS = [["business", "Your business"], ["connect", "Connect"], ["rank", "Where you rank"], ["team", "Your team"], ["found", "What we found"], ["trial", "Start free month"], ["targets", "First targets"], ["done", "You're set"]];
+const cur = () => STEPS[S.step][0];
 const S = {
   step: 0,
   conn: {
@@ -187,11 +188,12 @@ const S = {
     training: [{ p: "csuite_lms", st: "on", note: "On by default. Mike's lessons are ready to assign." }],
   },
   tab: "running",
+  kind: "single",
   guess: { total_gp_pct: "Established", touch_time: "Advanced", supplement_ratio_pct: "Premier", hours_per_tech_day: "Established", close_rate_pct: "Advanced", promise_hit_pct: "Advanced", calibration_capture_pct: "Advanced", reviews_per_100: "Progressing" },
   team: [
     { name: "Dana Ortiz", email: "dana@ridgeline.example", role: "Manager" },
     { name: "Sam Lee", email: "sam@ridgeline.example", role: "Estimator" },
-    { name: "", email: "", role: "Parts" },
+    ...["Estimator", "Parts", "Front desk", "Painter", "Tech", "Tech", "Tech", "Bookkeeper / office"].map(role => ({ name: "", email: "", role })),
   ],
   plan: "csuite", trial: false,
   picked: ["leakage", "supps", "parts"], more: false,
@@ -233,6 +235,35 @@ function coverage(av = available()) {
     if (c >= 0.5) tot += ar.weight * c;
   }
   return tot / 100;
+}
+
+/* ---------- step: your business ---------- */
+const LOCS = [
+  ["Ridgeline Collision, North", "CCC ONE", "dana@ridgeline.example", "Connected"],
+  ["Ridgeline Collision, South", "CCC ONE", "kim@ridgeline.example", "Connected"],
+  ["Ridgeline Collision, Westside", "CCC ONE", "luis@ridgeline.example", "Invite sent"],
+  ["Ridgeline Collision, Airport", "Mitchell", "ana@ridgeline.example", "Invite sent"],
+  ["Ridgeline Collision, Lakeview", "CCC ONE", "", "Needs a manager"],
+];
+function renderBusiness() {
+  const opt = (k, t, d) => `<button class="plan-c" data-kind="${k}" aria-pressed="${S.kind === k}"><b>${t}</b><span class="small muted">${d}</span></button>`;
+  const mso = S.kind === "mso" ? `
+  <section class="card" style="margin-top:20px"><h2>Bulk onboarding</h2>
+    <p class="muted small" style="margin-top:0">Set up every location at once. You connect the systems you run centrally; each location manager gets an invite to finish the rest and add their team.</p>
+    <div class="cols" style="margin:14px 0">
+      <div class="card mist"><b>1. Add your locations</b><p class="small muted">Upload a spreadsheet (name, address, management system, manager email), or we pull the list from your CCC ONE enterprise account.</p><button class="btn">Upload locations spreadsheet</button></div>
+      <div class="card mist"><b>2. Connect once for the group</b><p class="small muted">CCC ONE enterprise covers every location. Connect group accounting (QuickBooks per entity, NetSuite or Sage Intacct) and payroll once.</p><button class="btn">Connect group systems</button></div>
+      <div class="card mist"><b>3. Invite location managers</b><p class="small muted">Each manager finishes their location's setup: local phones, team invites and their own "where you rank".</p><button class="btn">Send all invites</button></div>
+    </div>
+    <div class="scroll"><table class="inv stack"><thead><tr><th>Location</th><th>System</th><th>Location manager</th><th>Status</th></tr></thead><tbody>
+      ${LOCS.map(([n, sys, e, st]) => `<tr><td>${esc(n)}</td><td>${esc(sys)}</td><td>${e ? esc(e) : '<span class="muted">Add a manager</span>'}</td><td><span class="chip ${st === "Connected" ? "ok" : st === "Invite sent" ? "wait" : "warnc"}">${st}</span></td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="small muted">Sample locations. MSO pricing is per location; the group gets a roll-up scoreboard ranking every location and its leaks in dollars. Continue to see the setup one location manager would do.</p>
+  </section>` : "";
+  return `<h1>Tell us about your business</h1>
+  <p class="lede">This decides how we set you up. Multi-location groups get bulk onboarding and a group scoreboard.</p>
+  <div class="plans">${opt("single", "One shop", "I run a single location.")}${opt("mso", "Multiple locations", "I run 2 or more shops (MSO).")}${opt("partner", "I'm with a partner", "Paint company, insurer, consultant or vendor helping shops.")}</div>
+  ${S.kind === "partner" ? '<section class="card"><p style="margin:0">Partners get a separate setup: we\'ll set up your account and send your shops a branded invite. <b>Book a call</b> and we\'ll walk you through it.</p></section>' : ""}${mso}`;
 }
 
 /* ---------- step: connect ---------- */
@@ -332,7 +363,7 @@ function renderRank() {
   <div class="grid">${cards}</div>`;
 }
 function renderSum() {
-  const el = $("sumbar"); el.hidden = STEPS[S.step][0] !== "rank"; if (el.hidden) return;
+  const el = $("sumbar"); el.hidden = cur() !== "rank"; if (el.hidden) return;
   const g = guessedOverall(), n = Object.values(S.guess).filter(Boolean).length;
   el.innerHTML = `<div><div class="small" style="color:#a1a79f">Your guess overall (${n} of 8 answered)</div><strong>${g ? levelOf(g) + " · about " + Math.round(g) : "Not sure yet"}</strong></div><span style="margin-left:auto"></span><button class="btn primary" data-go="${S.step + 1}">Continue</button>`;
 }
@@ -347,18 +378,18 @@ const DAY = [
   ["4:30 PM", "Techs", "Hours today", ["You: 8.4 hrs produced · target 8.0", "Shop: 54 hrs · target 60"]],
   ["Weekly", "Everyone", "Mike's lessons", ["Post-production supplements turned red", "\"Full teardown and blueprinting\" assigned to both estimators", "We check the number again in 30 days"]],
 ];
-const ROLES = ["Manager", "Estimator", "Parts", "Front desk", "Tech", "Bookkeeper / office", "Owner / partner"];
+const ROLES = ["Manager", "Estimator", "Parts", "Front desk", "Painter", "Tech", "Bookkeeper / office", "Owner / partner"];
 function renderTeam() {
   const cards = DAY.map(([t, who, what, lines]) => `<article><div class="t">${t} · ${who}</div><h2 style="margin-top:4px">${what}</h2><div class="phone">${lines.map(l => `<div>${esc(l)}</div>`).join("")}</div></article>`).join("");
   const rows = S.team.map((r, i) => `<tr><td><input id="tn-${i}" data-team="${i}" data-f="name" value="${esc(r.name)}" placeholder="Name" aria-label="Name"></td>
-    <td><input id="te-${i}" data-team="${i}" data-f="email" type="email" value="${esc(r.email)}" placeholder="name@yourshop.com" aria-label="Email"></td>
+    <td><input id="te-${i}" data-team="${i}" data-f="email" type="text" inputmode="email" autocomplete="off" value="${esc(r.email)}" placeholder="name@ridgeline.example" aria-label="Email"></td>
     <td><select id="tr-${i}" data-team="${i}" data-f="role" aria-label="Role">${ROLES.map(x => `<option ${x === r.role ? "selected" : ""}>${x}</option>`).join("")}</select></td></tr>`).join("");
   return `<h1>A day with C Suite</h1>
   <p class="lede">Everyone sees only their own numbers, a few times a day. Swipe through a day at your shop, then add your team.</p>
   <div class="day" id="day" tabindex="0" aria-label="A day at Ridgeline Collision">${cards}</div>
   <div class="row" style="margin-top:8px"><button class="btn" id="dPrev">Previous</button><button class="btn" id="dNext">Next</button></div>
   <section class="card" style="margin-top:24px"><h2>Add your team</h2>
-  <p class="muted small" style="margin-top:0">Each person gets an email with their username and a one-click sign-in link (no password to remember). The link opens straight to their role's view in the web app, and they can request a new link any time.</p>
+  <p class="muted small" style="margin-top:0">We've filled in your business email domain; just add the first part. Each person gets an email with their username and a one-click sign-in link (no password to remember). The link opens straight to their role's view in the web app, and they can request a new link any time.</p>
   <div class="scroll"><table class="inv stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>${rows}</tbody></table></div>
   <div class="row" style="margin-top:8px"><button class="btn" id="addRow">Add another person</button><span class="muted small">Preview only: no emails are sent.</span></div></section>`;
 }
@@ -395,17 +426,18 @@ function renderFound() {
       ${[["CCC ONE estimates", "1,684 of 1,684", 100], ["CCC ONE repair orders", "412 of 412", 100], ["Checking estimate lines against OEM procedures", "9,210 of 21,440 lines", 43], ["Gusto payroll", "Done", 100], ["QuickBooks", "Needs reconnecting", 0], ["PartsTrader", "Waiting for approval", 0]].map(([n, d, p]) => `<div class="prow"><span>${n}</span><span class="small muted">${d}</span><div class="bar" aria-hidden="true"><i style="width:${p}%"></i></div></div>`).join("")}
     </div>
     <p class="small muted">Email goes to the owner on file when it's done. If your estimating data is already shared with us, this step is instant.</p>
-    <div class="row"><button class="btn" data-go="2">Back to your team</button><button class="btn dark" id="tabDone">Preview: tabulation finished</button></div></section>`;
+    <div class="row"><button class="btn" data-go="team">Back to your team</button><button class="btn dark" id="tabDone">Preview: tabulation finished</button></div></section>`;
   const cov = coverage(), g = guessedOverall();
   const rows = D.areas.map(a => {
     const mid = HEAD[a.id][0], m = D.metrics.find(x => x.id === mid), gl = S.guess[mid];
     const v = m.value, ml = v == null ? null : levelOf(scoreOf(v, m.anchors));
     const frozen = a.id === "financial" && qbBroken();
     const diff = gl && ml ? LV.indexOf(ml) - LV.indexOf(gl) : 0;
+    const gr = gl ? ranges(m).find(r => r.level === gl).txt : "";
     return `<div class="vs"><div><b>${esc(a.name)}</b><div class="small muted">${esc(HEAD[a.id][1])}</div>${frozen ? '<div class="small" style="color:var(--alert)">Frozen at Nov 30: reconnect QuickBooks</div>' : ""}</div>
-      <div><div class="small muted">Your guess</div><span class="pill">${gl || "Not sure"}</span></div>
-      <div><div class="small muted">Your number</div>${v != null ? `<span class="pill data">${num(v)}${unit(m)} · ${ml}</span>` : '<span class="pill dotted">Needs more data</span>'}</div>
-      ${diff >= 2 ? `<div class="gap">You guessed ${gl}. Your number puts you at ${ml}.</div>` : ""}</div>`;
+      <div><div class="small muted">You guessed</div><span class="pill">${gl ? esc(gr) + " · " + gl : "Not sure"}</span></div>
+      <div><div class="small muted">Your 90-day average</div>${v != null ? `<span class="pill data">${num(v)}${unit(m)} · ${ml}</span>` : '<span class="pill dotted">Needs more data</span>'}</div>
+      ${gl && v != null ? `<div class="gap" style="color:${diff >= 2 ? "var(--alert)" : diff <= 0 ? "var(--gtext)" : "var(--muted)"}">${diff <= 0 ? "Spot on or better than you thought." : diff === 1 ? "Close: one level below your guess." : `${diff} levels below your guess.`}</div>` : ""}</div>`;
   }).join("");
   const max = LEAKS[0].amt, total = LEAKS.reduce((s, l) => s + l.amt, 0);
   const leaks = LEAKS.slice(0, 5).map((l, i) => `<div class="leak ${i && !S.trial ? "blur" : ""}" ${i && !S.trial ? 'aria-hidden="true"' : ""}><span>${esc(l.name)} <span class="muted small">· ${l.owner}</span></span><span class="amt">${fmt$(l.amt)}/mo</span><span class="lb" style="width:${l.amt / max * 100}%"></span></div>`).join("");
@@ -418,7 +450,7 @@ function renderFound() {
     <section class="card mist"><div class="small muted">Your numbers say</div><div class="score"><span class="big">${D.overall}</span><span class="pill data">${D.level}</span></div><div class="small muted" style="margin-top:6px">${Math.round(cov * 100)}% of the scorecard measured${cov < 0.7 ? " · Provisional" : ""}</div></section>
   </div>
   <section class="card"><h2>Where the money is leaking</h2><div class="small muted">About ${fmt$(total)} a month across ${LEAKS.length} leaks · estimates from sample data</div>${leaks}
-    ${S.trial ? "" : `<div class="lock"><span>See all ${LEAKS.length} leaks, who owns each one, and the plan to fix them.</span><button class="btn primary" data-go="4">Start your free month</button></div>`}</section>
+    ${S.trial ? "" : `<div class="lock"><span>See all ${LEAKS.length} leaks, who owns each one, and the plan to fix them.</span><button class="btn primary" data-go="trial">Start your free month</button></div>`}</section>
   <h2 style="margin-top:28px">You vs your numbers</h2>${rows}
   <h2 style="margin-top:28px">What we can't measure correctly yet</h2>
   <p class="muted" style="margin-top:0">To keep an eye on your whole business we need these set up right. Until they are, the numbers they feed are estimates. You'll choose how to fix each one in your plan.</p>
@@ -428,8 +460,8 @@ function renderFound() {
 
 /* ---------- step: trial ---------- */
 const PLANS = [
-  { id: "score", name: "Scorecard", price: 199, per: "/mo", lines: ["Your score and level in all 8 areas", "Full leak list in dollars", "Monthly pulse email"] },
-  { id: "csuite", name: "C-Suite", price: 499, per: "/mo", lines: ["Everything in Scorecard", "Action plan, targets and Mike's lessons for your team", "Daily role views and morning email", "Quarterly group call with Mike"], rec: true },
+  { id: "score", name: "Scorecard", price: 0, per: " free forever", lines: ["Your score and level in all 8 areas", "Your guesses vs your 90-day numbers", "Shop TV scoreboard", "Your #1 leak in dollars"] },
+  { id: "csuite", name: "C-Suite", price: 499, per: "/mo", lines: ["Everything in Scorecard", "Full leak list, who owns each leak and why", "Action plan, targets and Mike's lessons for your team", "Daily role views, morning email and follow-up", "Quarterly group call with Mike"], rec: true },
   { id: "mso", name: "MSO", price: 399, per: "/location/mo", lines: ["Everything in C-Suite", "Roll-up across locations", "Location-by-location leak ranking"] },
 ];
 function addBusinessDays(d, n) { const x = new Date(d); let k = 0; while (k < Math.abs(n)) { x.setDate(x.getDate() + Math.sign(n)); if (x.getDay() % 6) k++; } return x; }
@@ -439,11 +471,11 @@ function renderTrial() {
   const plan = PLANS.find(p => p.id === S.plan);
   const cards = PLANS.map(p => `<button class="plan-c" data-plan="${p.id}" aria-pressed="${S.plan === p.id}">${p.rec ? '<span class="tag">Recommended</span>' : ""}<b>${p.name}</b><span class="price">$${p.price}<span class="small muted">${p.per}</span></span><ul style="padding-left:18px;margin:4px 0">${p.lines.map(l => `<li class="small">${esc(l)}</li>`).join("")}</ul></button>`).join("");
   return `<h1>Start your free month</h1>
-  <p class="lede">You've seen your score and your biggest leak. Your plan to fix all ${LEAKS.length} leaks, ${fmt$(LEAKS.reduce((s, l) => s + l.amt, 0))} a month, is ready. $0 today, cancel any time in one click.</p>
+  <p class="lede">Your scorecard is free, for good. The intelligence is what fixes the leaks: all ${LEAKS.length} leaks (${fmt$(LEAKS.reduce((s, l) => s + l.amt, 0))} a month), who owns each one, the plan, the lessons and the follow-up. Try it free for a month; cancel any time in one click.</p>
   <div class="plans">${cards}</div>
-  <div class="timeline"><div><b>Today</b><br>Free month starts. Full plan unlocked.</div><div><b>${f(remind)}</b><br>Reminder email: your first bill is in 3 business days.</div><div><b>${f(bill)}</b><br>First charge: $${plan.price}${plan.per}. Cancel before then and pay nothing.</div></div>
-  ${S.trial ? `<div class="status"><span class="chip ok">Free month started · ${esc(plan.name)}</span></div>` : `<div class="cardbox">Card form from the payment provider goes here (for example Stripe). Preview only: no card is collected.</div>
-  <div class="row"><button class="btn primary" id="startTrial">Use sample card and start free month</button><button class="btn link" data-go="5">Skip for now: keep the free scorecard</button></div>`}`;
+  ${plan.price ? `<div class="timeline"><div><b>Today</b><br>Free month starts. Full plan unlocked.</div><div><b>${f(remind)}</b><br>Reminder email: your first bill is in 3 business days.</div><div><b>${f(bill)}</b><br>First charge: $${plan.price}${plan.per}. Cancel before then and pay nothing.</div></div>` : `<p class="muted">The free scorecard needs no card.</p>`}
+  ${S.trial || !plan.price ? `<div class="status"><span class="chip ok">Free month started · ${esc(plan.name)}</span></div>` : `<div class="cardbox">Card form from the payment provider goes here (for example Stripe). Preview only: no card is collected.</div>
+  <div class="row"><button class="btn primary" id="startTrial">Use sample card and start free month</button><button class="btn link" data-go="done">Not now: stay on the free scorecard</button></div>`}`;
 }
 
 /* ---------- step: targets ---------- */
@@ -461,7 +493,7 @@ function tcard(t) {
     <span class="sub">${esc(t.metric)}: ${t.from} → ${t.to} in 90 days · ${esc(t.owner)} · ${esc(t.effort)}</span></button>`;
 }
 function renderTargets() {
-  if (!S.trial) return `<h1>Your plan is locked</h1><p class="lede">Targets, owners and lessons come with the free month. Your score and top leak stay free.</p><button class="btn primary" data-go="4">Start your free month</button>`;
+  if (!S.trial) return `<h1>Your plan is locked</h1><p class="lede">Targets, owners and lessons come with the free month. Your score and top leak stay free.</p><button class="btn primary" data-go="trial">Start your free month</button>`;
   const sum = S.picked.reduce((s, id) => s + TARGETS.find(t => t.id === id).amt, 0);
   const fixRows = BLIND.map(b => {
     const f = S.fixed[b.key];
@@ -505,28 +537,30 @@ function renderDone() {
 }
 
 /* ---------- shell ---------- */
-const VIEWS = [renderConnect, renderRank, renderTeam, renderFound, renderTrial, renderTargets, renderDone];
+const VIEWS = [renderBusiness, renderConnect, renderRank, renderTeam, renderFound, renderTrial, renderTargets, renderDone];
 function renderMeter() {
-  const m = $("meter"); m.hidden = S.step !== 0; if (m.hidden) return;
+  const m = $("meter"); m.hidden = cur() !== "connect"; if (m.hidden) return;
   const cov = coverage(); let withQb = cov;
   if (qbBroken()) { const av = available(); av.add("accounting"); withQb = coverage(av); }
-  m.innerHTML = `<div><div class="small" style="color:#a1a79f">Your score will cover</div><strong>${Math.round(cov * 100)}%</strong> <span style="color:#a1a79f;font-size:14px">${cov >= 0.7 ? "of the scorecard" : "· provisional below 70%"}</span></div>
-    <div class="bar" aria-hidden="true"><i style="width:${cov * 100}%"></i><b></b></div>
-    ${qbBroken() ? `<span class="small" style="color:#a1a79f">Reconnect QuickBooks → ${Math.round(withQb * 100)}%</span>` : ""}
-    <button class="btn primary" data-go="1">Continue</button>`;
+  const pct = Math.round(cov * 100);
+  m.innerHTML = `<div style="flex:1 1 320px"><strong>We can measure ${pct}% of your scorecard</strong>
+      <div class="small" style="color:#a1a79f;margin-top:2px">${cov >= 0.7 ? "That's enough for an official score. Each system you add makes it more complete." : "Your score is official once we can measure 70%. Until then it's marked provisional."}${qbBroken() ? ` Reconnect QuickBooks to reach ${Math.round(withQb * 100)}%.` : ""}</div>
+      <div class="bar" aria-hidden="true" style="margin-top:8px"><i style="width:${pct}%"></i><b></b></div>
+      <div class="small" style="color:#a1a79f;display:flex;justify-content:space-between;margin-top:4px"><span>0%</span><span style="margin-left:auto;margin-right:calc(30% - 4em)">70%: official score</span><span>100%</span></div></div>
+    <button class="btn primary" data-go="rank">Continue</button>`;
 }
 function render() {
   $("steps").innerHTML = STEPS.map(([, s], i) => `${i ? '<span class="sep" aria-hidden="true">›</span>' : ""}<button data-go="${i}" ${i === S.step ? 'aria-current="step"' : ""} class="${i < S.step ? "done" : ""}">${i < S.step ? "✓ " : ""}${s}</button>`).join("") + `<span class="count">Step ${S.step + 1} of ${STEPS.length}</span>`;
-  const hasBar = S.step === 0 || S.step === 1;
-  $("main").innerHTML = VIEWS[S.step]() + (S.step < 6 && !hasBar && !(S.step === 3 && S.tab === "running") ? `<div class="foot"><button class="btn" data-go="${S.step - 1}">Back</button><button class="btn dark" data-go="${S.step + 1}">${S.step === 5 ? "Finish" : "Continue"}</button></div>` : "");
+  const hasBar = ["connect", "rank"].includes(cur());
+  $("main").innerHTML = VIEWS[S.step]() + (cur() !== "done" && !hasBar && !(cur() === "found" && S.tab === "running") ? `<div class="foot">${S.step ? `<button class="btn" data-go="${S.step - 1}">Back</button>` : "<span></span>"}<button class="btn dark" data-go="${S.step + 1}">${cur() === "targets" ? "Finish" : "Continue"}</button></div>` : "");
   renderMeter(); renderSum();
-  const cur = $("steps").querySelector("[aria-current]"); cur && cur.scrollIntoView({ block: "nearest", inline: "center" });
+  const curBtn = $("steps").querySelector("[aria-current]"); curBtn && curBtn.scrollIntoView({ block: "nearest", inline: "center" });
 }
-function go(i) { S.step = i; history.replaceState(null, "", "#" + STEPS[i][0]); render(); window.scrollTo(0, 0); }
+function go(i) { if (isNaN(i)) i = STEPS.findIndex(s => s[0] === i); S.step = i; history.replaceState(null, "", "#" + STEPS[i][0]); render(); window.scrollTo(0, 0); }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.go !== undefined) return go(+d.go);
+  if (d.go !== undefined) return go(isNaN(+d.go) ? d.go : +d.go);
   if (d.dlg === "cancel") return closeDlg();
   if (d.dlg === "allow") { setConn(d.cat, d.p, "connected", d.re ? "Reconnected. Catching up from Dec 12; Financial scores unfreeze after this sync." : "Connected. First sync running now."); closeDlg(); return render(); }
   if (d.dlg === "approve") { setConn(d.cat, d.p, "waiting", "Approval sent. We'll email you when data arrives."); closeDlg(); return render(); }
@@ -538,6 +572,7 @@ document.addEventListener("click", e => {
       <p class="muted small">They get a link to connect just this system. Preview only: nothing is sent.</p></div><div class="df"><button class="btn" data-dlg="cancel">Close</button></div>`);
   if (d.cat && d.p) return pick(d.cat, d.p);
   if (d.guess) { S.guess[d.guess] = d.l || null; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (d.kind) { S.kind = d.kind; return render(); }
   if (d.plan) { S.plan = d.plan; return render(); }
   if (d.fix) { S.fixed[d.fix] = d.how; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if (d.target) {
@@ -551,6 +586,19 @@ document.addEventListener("click", e => {
   if (b.id === "addRow") { S.team.push({ name: "", email: "", role: "Tech" }); return render(); }
   if (b.id === "dPrev" || b.id === "dNext") { const el = $("day"); el.scrollBy({ left: (b.id === "dNext" ? 1 : -1) * el.firstElementChild.offsetWidth, behavior: "smooth" }); return; }
   if (b.id === "goBoard") b.textContent = "The scoreboard is the next screen in the full demo build";
+});
+const DOMAIN = "@ridgeline.example";
+document.addEventListener("focusin", e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.f === "email" && !t.value) { t.value = DOMAIN; S.team[+t.dataset.team].email = DOMAIN; t.setSelectionRange(0, 0); }
+});
+document.addEventListener("mouseup", e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.f === "email" && t.value.endsWith(DOMAIN)) { const end = t.value.length - DOMAIN.length; if (t.selectionStart > end) t.setSelectionRange(end, end); }
+});
+document.addEventListener("focusout", e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.f === "email" && t.value === DOMAIN) { t.value = ""; S.team[+t.dataset.team].email = ""; }
 });
 document.addEventListener("input", e => { const t = e.target; if (t.dataset.team) S.team[+t.dataset.team][t.dataset.f] = t.value; });
 document.addEventListener("keydown", e => {

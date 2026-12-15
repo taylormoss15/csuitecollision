@@ -31,6 +31,23 @@
 >   measure yet" section where each setup problem gets "Myself" or "Get help";
 >   both feed the 30/60/90 plan.
 > - Reference: `preview/onboarding-wizard.html`.
+>
+> **Round 3 (Dec 15):** step 0 **Your business**: one shop, multiple locations
+> (MSO) or partner (paint company, insurer, consultant). MSO path shows **bulk
+> onboarding**: upload a locations spreadsheet or pull locations from CCC ONE
+> enterprise, connect group systems once (CCC enterprise, group accounting and
+> payroll), invite each location manager to finish their location (phones,
+> team, their own "where you rank"), with a status per location. Partners
+> book a call and get a branded invite for their shops.
+> The connect bar reads "We can measure N% of your scorecard" with "70%:
+> official score" marked. Team step has 10 rows with the business email
+> domain filled in (caret before the @). "What we found" shows the range they
+> guessed next to their 90-day average and how many levels apart.
+> **Pricing direction (Taylor, not final):** scorecard free for good (score,
+> levels, guesses vs numbers, TV scoreboard, #1 leak); paid C-Suite plan holds
+> the intelligence (full leak list, plan, lessons, role views, morning email,
+> follow-up), free for the first month with a card. The marketing site still
+> shows Scorecard at $199: change it if this is final.
 
 Goal: in about 20 minutes an owner connects their systems, guesses where they
 rank, sees what the data really says (including what's missing or set up

@@ -9,6 +9,13 @@ working toward it together." Reference: `preview/shop-tv.html`.
   ("6.8 points to Established").
 - Pulse ("▲ 1.2 pts this week").
 - The three team targets with progress bars and owners.
+- Date and time in the header.
+- **Monthly production vs target:** dollars delivered vs the month's target,
+  a bar with a marker for where the shop should be today (work days elapsed),
+  cars delivered vs car target, a pace projection ("on pace for $537,800,
+  $50,200 short"), and **cars that close the gap**: open repair orders ranked
+  to cover the shortfall, each with value, stage, blocker and due date
+  (blockers in amber). Source: CCC repair orders and production status.
 - Today's numbers: cars delivered, hours produced, touch time, calls answered.
 - Money won back this month from the targets.
 - A wins wall fed by the activity log (checker catches, best days, reviews,
