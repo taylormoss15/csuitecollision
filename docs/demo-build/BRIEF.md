@@ -13,6 +13,8 @@ Companion docs in this folder:
 | `PRODUCT.md` | The pitch, who uses it, what each role does every day, the LMS loop |
 | `SCORING.md` | Every scoring rule in plain English, plus sources for the anchors |
 | `INTEGRATIONS.md` | Every system we hook into, what it unlocks, what's hard, launch phase |
+| `ONBOARDING.md` | Onboarding screens O1–O6: connect systems, self-rank, first-pass data check, day in the life, first targets and action plan |
+| `../../lib/onboarding/providers.ts` | Editable list of providers per category and how each one connects |
 | `../../lib/scoring/config.ts` | **Source of truth**: 8 levels, 8 areas, 32 metrics with formula, window, anchors, weights, owner, lesson |
 | `../../lib/scoring/engine.ts` | Reference engine: metric score, area and overall roll-up, gates, next target, earned level vs pulse |
 | `../../lib/scoring/sample-shops.ts` | Four fictional shops, each built to show one story |
@@ -103,6 +105,13 @@ can review all 32 quickly and stay engaged.
 - Area weights editable on a summary card at the end, with a live re-score of
   all four sample shops.
 
+### Screens O1–O6: Onboarding (`/demo/onboarding/[step]`)
+Follow `ONBOARDING.md`: connector page with in-place sign-in, "where do you
+think you rank", "here's what we found" (you vs the data, data health, setup
+problems with expert-help paths), a day in the life, pick your first targets
+and action plan, and done. Build this right after the owner scoreboard: it is
+the second most important part of the demo.
+
 ## Leak dollars (for the leak list)
 
 Scores rank and motivate; **dollars prioritise**. For the demo, estimate each
@@ -133,6 +142,9 @@ place so Taylor and Mike can tune them. These are demo estimates, not claims.
       scores live, and Export JSON round-trips.
 - [ ] Every figure carries the sample-data label. No real shop names.
 - [ ] Works at phone width (owners will open it on a phone) and passes axe.
+- [ ] Onboarding: connecting a provider raises the coverage meter; O3 shows
+      Ridgeline's guesses vs measured levels and at least four setup problems;
+      O5 builds a plan with three targets and two setup/help items.
 - [ ] Add a small test file for `lib/scoring/engine.ts` covering the four
       shops above, monotonic scoring for both directions, `valueForScore`
       inverting `scoreMetric`, and the earned-level rules.
