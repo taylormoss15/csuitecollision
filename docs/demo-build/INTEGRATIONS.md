@@ -39,6 +39,24 @@ The ids below match `IntegrationId` in `lib/scoring/config.ts`.
 
 Don't hold launch for Labor clocking or comebacks: hardest data, slowest to sell.
 
+## Do connections keep pulling data long term?
+
+Yes, with monitoring. None of these needs the shop to log in again day to day.
+
+- **Sign-in connections (OAuth: QuickBooks Online, Xero, Gusto, Google):** we
+  hold a refresh key and renew access in the background (QuickBooks access
+  lasts about an hour and renews automatically). They break if the shop
+  revokes access, the person who connected loses access, or the key goes
+  unused too long or hits the vendor's maximum lifetime (Intuit tightened its
+  refresh-token policy recently: check current terms). Daily syncs keep keys fresh.
+- **Approved-in-vendor connections (CCC Secure Share, Mitchell, ADP
+  Marketplace):** stay on until the shop turns them off in that software.
+- **Files and desktop helper:** keep working while the shop PC is on and the
+  helper is installed; alert when no file arrives for 2 days.
+
+Design rule: every connection reports health, a break freezes the affected
+scores and alerts the owner, and reconnecting is one click (see ONBOARDING.md).
+
 ## For the demo
 
 No real integrations. Each sample shop has a `connected` list; show connected

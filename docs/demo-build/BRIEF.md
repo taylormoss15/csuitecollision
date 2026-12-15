@@ -106,7 +106,8 @@ can review all 32 quickly and stay engaged.
   all four sample shops.
 
 ### Screens O1–O6: Onboarding (`/demo/onboarding/[step]`)
-Follow `ONBOARDING.md`: connector page with in-place sign-in, "where do you
+Follow `ONBOARDING.md` and the clickable reference in
+`preview/onboarding-wizard.html`: connector page with in-place sign-in, "where do you
 think you rank", "here's what we found" (you vs the data, data health, setup
 problems with expert-help paths), a day in the life, pick your first targets
 and action plan, and done. Build this right after the owner scoreboard: it is
@@ -122,7 +123,7 @@ formulas (put them in `lib/scoring/leaks.ts`, label them "estimate"):
 |---|---|
 | Estimate leakage | `missedPerRO × monthlyROs` |
 | Supplements after blueprint | `(supplement_ratio − 5%) × avgRO × monthlyROs × 0.25` (capacity lost to stalled cars, conservative) |
-| Touch time | `(4.5 − touch_time) ÷ touch_time × monthlyROs × avgRO × labor share 0.35 × GP 0.6 × 0.5` (half the extra capacity is sellable) |
+| Touch time | `(3.5 − touch_time) ÷ touch_time × monthlyROs × avgRO × labor share 0.35 × GP 0.6 × 0.25` (a quarter of the extra capacity is sellable) |
 | Billing leakage | `(billing_leakage% − 0.5%) × monthlyROs × avgRO` |
 | Parts GP | `(32% − parts_gp%) × parts share 0.45 × monthlyROs × avgRO` |
 | Calibrations missed | `(95% − calibration_capture%) × monthlyROs × 0.3 calibrations/RO × $250` |
@@ -134,7 +135,8 @@ place so Taylor and Mike can tune them. These are demo estimates, not claims.
 ## Acceptance checklist
 
 - [ ] `npm run typecheck` and `npm run build` pass.
-- [ ] Ridgeline: overall ≈ 53.2, Progressing; biggest leak is estimate leakage.
+- [ ] Ridgeline: overall ≈ 53.2, Progressing; leak list leads with parts margin
+      (~$21.2k/mo), estimate leakage (~$16.5k) and supplements (~$16.2k).
 - [ ] Summit: ≈ 86.8, Premier; weekly chart shows the promotion.
 - [ ] Canyon: scores ≈ 85.3 but the badge says **Advanced**, with the gate banner.
 - [ ] Mesa: Provisional, with connect-your-systems calls to action.

@@ -32,6 +32,19 @@ place, by `connect` method:
 | `ours` | Toggle on. Nothing to connect. | C Suite front desk, texting, LMS |
 | `manual` | "We'll set this up with you" → books an onboarding call or invites their bookkeeper | Bookkeeper/CPA handles the books, whiteboard production |
 
+**Clickable preview:** `docs/demo-build/preview/onboarding-wizard.html` is a
+single-file prototype of O1–O6 with Ridgeline's data. Open it in a browser.
+Treat it as the reference for flow and copy; build the real screens in the app.
+
+**Connection health (connections are long-lived, but they do break).** Every
+connection shows one of: Connected (last sync time), Waiting for approval,
+**Needs reconnecting**, File received, Not set up. Needs reconnecting happens
+when a sign-in expires or is revoked, the person who connected it leaves, or a
+desktop helper stops sending. When it happens: freeze the affected scores (no
+demotion), show a red card with a one-click Reconnect and "Send to my
+bookkeeper", alert the owner by email/text, and say what is frozen ("Financial
+scores frozen at Nov 30"). The preview shows this on QuickBooks.
+
 Rules:
 - The three **required** categories (Estimating, Management, Finances) show a
   "needed for your full score" tag. Everything else says which areas it
@@ -114,8 +127,9 @@ End with **Invite your team**: name + phone/email per role, pre-filled roles.
 
 - We **suggest three targets**, ranked by dollars per month with an effort
   tag (quick win / process change / needs help). For Ridgeline: estimate
-  leakage capture 66% → 80%, post-production supplements 32% → 20%, touch
-  time 2.6 → 3.2 hrs/day. Use `nextTarget()` and the leak model.
+  leakage capture 66% → 80%, post-production supplements 32% → 20%, parts
+  GP 24% → 27% (flagged "needs QuickBooks reconnected"). Touch time, promise
+  date and calibrations are the alternates. Use `nextTarget()` and the leak model.
 - The owner can swap any suggestion for another red metric. Max three at a
   time; the rest go on a "next up" list.
 - Each target gets: from → to value, a 90-day date, an owner (role/person),
