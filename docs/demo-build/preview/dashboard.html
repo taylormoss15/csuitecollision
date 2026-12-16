@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop dashboard mockups</title>
-<meta name="claude:search" content="Clickable mockups of the signed-in dashboard for a collision repair shop analytics product: home, scores by area, action plan, insights, team, connections and a multi-location roll-up. A switch shows what the free scorecard and the paid plan each unlock. Black and electric green product UI filled with sample shop data.">
+<meta name="claude:search" content="Clickable mockups of the signed-in dashboard for a collision repair shop analytics product: home, scores by area, action plan, insights, team, connections and a multi-location roll-up. A role picker shows each person's own screen, and a switch shows what the free scorecard and the paid plan each unlock. Black and electric green product UI filled with sample shop data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -135,11 +135,16 @@ main{padding-top:20px}
       <option value="mso">All 4 locations (MSO)</option>
     </select>
   </label>
+  <label class="small" style="display:flex;gap:8px;align-items:center;color:#a1a79f">Signed in as
+    <select id="role" aria-label="Role">
+      <option value="owner">Owner / partner</option><option value="regional">MSO regional manager</option><option value="manager">Manager</option><option value="bookkeeper">Bookkeeper / office</option><option value="estimator">Estimator</option><option value="parts">Parts</option><option value="front_desk">Front desk</option><option value="tech">Tech or painter</option>
+    </select>
+  </label>
   <div class="seg" role="group" aria-label="Plan to preview">
     <button id="pFree" aria-pressed="false">Free scorecard</button>
     <button id="pPaid" aria-pressed="true">C-Suite</button>
   </div>
-  <div class="note">Mockup for review. All shops, people and numbers are sample data. Switch the plan to see what the free scorecard locks.</div>
+  <div class="note">Mockup for review. All shops, people and numbers are sample data. Pick a role to see each person's screen, and switch the plan to see what the free scorecard locks.</div>
 </header>
 <div class="shell">
   <nav class="side" id="nav" aria-label="Dashboard"></nav>
@@ -207,12 +212,126 @@ const CONN = [
   ['Scan tools','Pre and post scan reports','off','Not connected (using RO lines for now)']
 ];
 
+const ROLES = {
+  owner:{label:'Owner / partner', who:'Dana R.', pages:['home','scores','plan','insights','team','connections','locations']},
+  manager:{label:'Manager', who:'Chris M.', pages:['home','scores','plan','insights','team']},
+  estimator:{label:'Estimator', who:'Sam T.', pages:['home','scores']},
+  parts:{label:'Parts', who:'Alex B.', pages:['home','scores']},
+  front_desk:{label:'Front desk', who:'Morgan L.', pages:['home','scores']},
+  tech:{label:'Tech or painter', who:'Jamie V.', pages:['home']},
+  bookkeeper:{label:'Bookkeeper / office', who:'Pat N.', pages:['home','scores','connections']},
+  regional:{label:'MSO regional manager', who:'Casey W.', pages:['locations','home','scores','plan','insights']}
+};
+const RV = {
+  manager:{
+    title:'Morning production meeting', sub:'Run the 15-minute meeting from this screen: what is stalled, why, and who moves it today.',
+    kpis:[['Touch time','2.6 hrs','Target 3.0 by Mar 15','warn'],['WIP ratio','11.5','Top shops run 6','warn'],['Key-to-key','11 days','Top shops 6','warn'],['Delivered on first promise','72%','Top shops 95%','bad'],['Hours produced today','41.5 of 56','8 techs, 2:00 PM','ok']],
+    list:{title:'Stalled cars (5)', cols:['RO','Vehicle','Stage','Stalled','Why','Who moves it'], rows:[
+      ['24088','2021 Silverado','Body','4 days','Supplement waiting on approval','Sam'],
+      ['24102','2019 RAV4','Parts hold','3 days','Back-ordered headlamp','Alex'],
+      ['24095','2022 Model 3','Paint done','2 days','Calibration not scheduled','Chris'],
+      ['24110','2020 F-150','Teardown','2 days','Blueprint not signed off','Jordan'],
+      ['24071','2018 Camry','Reassembly','1 day','Missing clips','Alex']]},
+    target:['Touch time: 2.6 → 3.0 hrs','Now 2.7 · due Mar 15','Lesson: Running a production meeting that moves cars (2 of 3 done)'],
+    sees:'Every metric and every person\'s numbers, targets, lessons and the activity log. Production dollars, not profit.',
+    hidden:'Net profit, payroll detail, billing and plan settings, connections.'},
+  estimator:{
+    title:'Your estimates today', sub:'Every estimate goes through the checker before you lock it. Here is what it found.',
+    kpis:[['Your supplement ratio','22%','Shop 16% · target 12%','bad'],['Your leakage capture','63%','Shop 66% · top shops 92%','warn'],['Calibration capture','70%','Top shops 95%','warn'],['Pre/post scans','86%','Elite needs 95%+','warn'],['Close rate','41%','Customer pay and walk-in','ok']],
+    list:{title:'Waiting for the checker (4)', cols:['RO','Vehicle','Estimate','Checker found','Missing'], rows:[
+      ['24127','2022 Tacoma','$9,950','+$1,080','Pre and post scan, front radar calibration'],
+      ['24131','2023 CR-V','$6,840','+$412','Corrosion protection, seam sealer, test fit'],
+      ['24125','2020 Equinox','$2,480','+$96','Clean and retape'],
+      ['24129','2021 Altima','$3,210','$0','Nothing missing']]},
+    target:['Supplement ratio: 22% → 12%','Shop target 16% → 12% · due Feb 28','Lesson: Blueprinting: find it all before the first wrench turns (done). Next: two weeks of teardown ride-alongs with Chris'],
+    sees:'Their own numbers next to the shop average and top shops, their estimates, their lessons and the shop\'s overall level.',
+    hidden:'Other estimators\' names and numbers, dollars leaked by the shop, financials, other roles.'},
+  parts:{
+    title:'Parts today', sub:'Credits to chase, cars waiting on parts, and how accurate this week\'s orders were.',
+    kpis:[['Credits over 30 days','$8,400','14 returns, 3 vendors','bad'],['Parts accuracy','78%','Target 90% · top shops 95%','warn'],['Parts GP%','25.1%','Target 27% by Mar 31','warn'],['Cars on parts hold','3','Oldest 3 days','warn']],
+    list:{title:'Open credits, oldest first', cols:['Vendor','Part','RO','Age','Amount'], rows:[
+      ['Vendor A (sample)','Front bumper cover, wrong trim','23961','58 days','$1,240'],
+      ['Vendor A (sample)','Headlamp assembly, damaged','23988','51 days','$860'],
+      ['Vendor B (sample)','Fender, wrong side','24012','44 days','$410'],
+      ['Vendor C (sample)','Radar bracket, not needed','24030','37 days','$185'],
+      ['…10 more','','','','$5,705']]},
+    target:['Parts GP%: 24% → 27%','Now 25.1% · due Mar 31','Lesson: Parts margin: discounts, credits and vendor terms (2 of 3 done)'],
+    sees:'Parts metrics, credits, parts holds, their target and lessons, and the shop level.',
+    hidden:'Other people\'s numbers, net profit, payroll, billing and settings.'},
+  front_desk:{
+    title:'Updates due today', sub:'Every customer hears from us before they have to call. Tap to send a text update.',
+    kpis:[['Updates due today','9','4 done so far','warn'],['Unsold estimates to follow up','6','Within 48 hrs','warn'],['Reviews to reply to','7','11 new this month','warn'],['Calls answered live','Not measured','Connect phones to score this','off']],
+    list:{title:'Customers to update', cols:['Customer','Vehicle','Stage','Promised','Last update'], rows:[
+      ['Maria G.','2021 Silverado','Waiting on approval','Dec 19','3 days ago'],
+      ['Tom H.','2019 RAV4','Parts hold','Dec 18','2 days ago'],
+      ['Lena P.','2022 Model 3','Calibration','Dec 17','Yesterday'],
+      ['Ray S.','2020 F-150','Teardown','Dec 23','2 days ago'],
+      ['Ana K.','2018 Camry','Reassembly','Today','Yesterday']]},
+    target:null,
+    sees:'Customer update list, follow-ups, reviews and their own response numbers.',
+    hidden:'Dollars, margins, other people\'s numbers, scores other than the shop level.'},
+  tech:{
+    title:'Your hours', sub:'Hours produced against your target. That\'s it.',
+    kpis:[['Today','6.2 hrs','Target 8.0','warn'],['This week','31.4 hrs','Target 40 by Friday','ok'],['Best day this month','9.1 hrs','Tuesday, Dec 9','ok']],
+    list:{title:'This week', cols:['Day','Hours','Target'], rows:[['Monday','8.4','8.0'],['Tuesday','9.1','8.0'],['Wednesday','7.7','8.0'],['Thursday','6.2 so far','8.0']]},
+    target:null,
+    sees:'Their own flagged hours, their week, and the shop\'s wins on the TV.',
+    hidden:'Everything else: no other techs\' hours, no dollars, no scores beyond the shop level.'},
+  bookkeeper:{
+    title:'Books and billing', sub:'Clean books make the Financial score real. This is what needs doing this month.',
+    kpis:[['QuickBooks','Needs reconnecting','Since Dec 14','bad'],['Short-pays not chased','$6,120','9 repair orders','bad'],['A/R over 60 days','$18,400','DSO 27 days','warn'],['Cost of sales by profit center','Not set up','Parts, labor and paint lumped together','warn']],
+    list:{title:'Short-pays to chase', cols:['Payer','RO','Billed','Paid','Short','Age'], rows:[
+      ['Carrier A (sample)','23944','$7,820','$7,105','$715','41 days'],
+      ['Carrier B (sample)','23970','$4,410','$3,690','$720','33 days'],
+      ['Carrier A (sample)','24005','$12,300','$11,240','$1,060','26 days'],
+      ['Carrier C (sample)','24019','$3,980','$3,610','$370','21 days'],
+      ['…5 more','','','','$3,255','']]},
+    target:['Billing leakage: 1.8% → 1.0% of sales','Suggested next target · worth about $4,700/mo','Checklist: reconnect QuickBooks · map cost of sales to parts, labor, paint · flag owner expenses'],
+    sees:'Financial metrics, A/R, short-pays, billing leakage and the QuickBooks connection.',
+    hidden:'People\'s performance numbers and lessons, production detail, plan settings.'}
+};
+const MATRIX = [
+  ['Owner / partner','Everything, every location they own','Plan, billing, connections, invites'],
+  ['MSO regional manager','Their locations ranked, each shop\'s dashboard','Group targets for their region'],
+  ['Manager','All metrics and people, production board, targets','Run the morning meeting, set targets'],
+  ['Bookkeeper / office','Financials, A/R, short-pays, QuickBooks','Fix the books and billing'],
+  ['Estimator','Own numbers vs shop and top shops, checker','Fix estimates before lock'],
+  ['Parts','Parts metrics, credits, holds','Chase credits, cut holds'],
+  ['Front desk','Updates due, follow-ups, reviews','Text updates, reply to reviews'],
+  ['Tech or painter','Own hours vs target, shop wins','Nothing to manage']
+];
+
+function roleHome(r){
+  const v = RV[r], me = ROLES[r];
+  const tone = s => s==='bad'?'bad':s==='warn'?'warn':s==='off'?'':'ok';
+  const inner = `
+  <section class="grid g3">${v.kpis.map(([l,x,n,s])=>`<div class="card"><div class="spread"><span class="small muted">${l}</span><span class="pill ${tone(s)}">${s==='ok'?'On track':s==='off'?'No data':s==='bad'?'Act today':'Watch'}</span></div><div class="kpi" style="margin-top:6px">${x}</div><div class="small muted">${n}</div></div>`).join('')}</section>
+  <section class="card"><h2>${v.list.title}</h2><div class="scroll"><table class="stack"><thead><tr>${v.list.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>
+  ${v.list.rows.map(row=>`<tr>${row.map((c,i)=>`<td>${i===0?`<b>${c}</b>`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${r==='front_desk'?'<button class="btn pri" data-add style="margin-top:12px">Send text updates (5)</button>':''}</section>
+  ${v.target?`<section class="card mist"><h2>${r==='bookkeeper'?'Up next':'Your target'}</h2><h3>${v.target[0]}</h3><p class="small muted">${v.target[1]}</p><p class="small">${v.target[2]}</p></section>`:''}
+  <section class="grid g2">
+    <div class="card"><h3>What this role sees</h3><p class="small">${v.sees}</p></div>
+    <div class="card"><h3>What stays hidden</h3><p class="small">${v.hidden}</p></div>
+  </section>`;
+  return `<h1>${v.title}</h1><p class="sub">${me.who.split(' ')[0]}, ${v.sub.charAt(0).toLowerCase()+v.sub.slice(1)} <span class="pill ok" style="margin-left:4px">Ridgeline is ${S.level} · ${S.overall}</span></p>
+  ${gate('Team views come with C-Suite','On the free scorecard only the owner signs in. Paid plans give every role their own screen.',inner)}`;
+}
+function roles(){
+  return `<h1>Who sees what</h1><p class="sub">Each person signs in to a screen built for their job. Use the role picker at the top to step through them.</p>
+  <section class="card"><div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Sees</th><th>Does here</th></tr></thead><tbody>
+  ${MATRIX.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted" style="margin-top:12px">Rules for every role: people see their own numbers, never a teammate's (managers and owners excepted). Misses never go on the shop TV. Only the owner sees net profit, billing and the plan.</p></section>`;
+}
+
+let role='owner';
 const pages = [
   ['home','Home'],['scores','Scores'],['plan','Action plan','Paid'],['insights','Insights','Paid'],['team','Team'],['connections','Connections'],['locations','Locations','MSO']
 ];
 
 function nav(cur){
-  $('#nav').innerHTML = pages.map(([id,l,t]) => (id==='locations'?'<hr>':'') + `<a href="#${id}" ${cur===id?'aria-current="page"':''}>${l}${t&&!paid&&t==='Paid'?'<span class="tag">Locked</span>':t==='MSO'?'<span class="tag">MSO</span>':''}</a>`).join('') + '<hr><a href="#scorecard-link">Full scorecard ↗</a><a href="#tv-link">Shop TV ↗</a>';
+  const allow = ROLES[role].pages;
+  $('#nav').innerHTML = pages.filter(([id])=>allow.includes(id)).map(([id,l,t]) => id!=='home'||role==='owner'||role==='manager'?[id,l,t]:role==='regional'?['home','Shop view: Ridgeline']:['home','My day']).sort((a,b)=>role==='regional'?(b[0]==='locations')-(a[0]==='locations'):0).map(([id,l,t]) => (id==='locations'?'<hr>':'') + `<a href="#${id}" ${cur===id?'aria-current="page"':''}>${l}${t&&!paid&&t==='Paid'?'<span class="tag">Locked</span>':t==='MSO'?'<span class="tag">MSO</span>':''}</a>`).join('') + '<hr>' + (role==='owner'||role==='manager'||role==='regional'?'<a href="#scorecard-link">Full scorecard ↗</a>':'') + '<a href="#tv-link">Shop TV ↗</a><a href="#roles" '+(cur==='roles'?'aria-current="page"':'')+'>Who sees what</a>';
 }
 
 function ladder(){
@@ -234,7 +353,7 @@ function home(){
   }).join('');
   const prodT = 588000, prodMTD = 284600, dayPct = 11/21*100, should = prodT*11/21, pace = prodMTD/11*21;
   return `
-  <h1>Good morning, Dana</h1>
+  <h1>Good morning, ${ROLES[role].who.split(" ")[0]}</h1>
   <p class="sub">Wednesday, December 16. Here is where Ridgeline stands and what to work on today.</p>
   <section class="hero">
     <div>
@@ -448,13 +567,18 @@ function drawTrend(){
   ro.observe(svg);
 }
 
-const R = {home,scores,plan,insights,team,connections,locations};
+const R = {home,scores,plan,insights,team,connections,locations,roles};
 function render(){
   let id = location.hash.slice(1) || 'home';
   if (!R[id] && !/-link$/.test(id)) id = 'home';
+  const allow = ROLES[role].pages;
+  if (R[id] && id!=='roles' && !allow.includes(id)) id = allow[0];
+  if (id==='scorecard-link' && !['owner','manager','regional'].includes(role)) id = allow[0];
   nav(id);
   mso = id==='locations' ? true : (id==='home' ? false : mso); $('#loc').value = mso?'mso':'one';
-  $('#main').innerHTML = R[id] ? R[id]() : linkPage(id);
+  $('#loc').disabled = !['owner','regional'].includes(role);
+  $('#role').value = role;
+  $('#main').innerHTML = (id==='home' && RV[role]) ? roleHome(role) : R[id] ? R[id]() : linkPage(id);
   $('#pFree').setAttribute('aria-pressed', !paid); $('#pPaid').setAttribute('aria-pressed', paid);
   $('#pPaid').textContent = mso ? 'MSO' : 'C-Suite';
   if (id === 'insights' && paid) drawTrend();
@@ -464,6 +588,7 @@ function setPlan(p){ paid = p; try{localStorage.setItem('cs-plan', p?'paid':'fre
 $('#pFree').addEventListener('click',()=>setPlan(false));
 $('#pPaid').addEventListener('click',()=>setPlan(true));
 $('#loc').addEventListener('change',e=>{ mso = e.target.value==='mso'; if(mso){paid=true} location.hash = mso?'locations':'home'; render(); });
+$('#role').addEventListener('change',e=>{ role = e.target.value; const h = ROLES[role].pages[0]; if (location.hash.slice(1)===h) render(); else location.hash = h; });
 addEventListener('hashchange',render);
 document.addEventListener('click',e=>{
   const t = e.target.closest('button'); if(!t) return;
