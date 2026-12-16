@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop dashboard mockups</title>
+<meta name="claude:search" content="Clickable mockups of the signed-in dashboard for a collision repair shop analytics product: home, scores by area, action plan, insights, team, connections and a multi-location roll-up. A switch shows what the free scorecard and the paid plan each unlock. Black and electric green product UI filled with sample shop data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101110);--ink:light-dark(#101110,#f3f5f1);--mist:light-dark(#f3f5f1,#1b1d1b);
+--line:light-dark(#e4e7e1,#2a2d2a);--muted:light-dark(#5c625b,#a1a79f);--green:#a3f550;
+--gtext:light-dark(#306b20,#a3f550);--soft:light-dark(#edfcdc,#1f2a16);--alert:light-dark(#b4421f,#ff8a65);
+--warn:light-dark(#8a5a00,#ffc857);--warnbg:light-dark(#fff4d6,#2b2410);--alertbg:light-dark(#fdeae3,#2e1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--gtext)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+header{background:#101110;color:#f3f5f1;padding:12px max(3vw,16px);display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.03em}.logo b{color:var(--green)}
+header select{background:#1b1d1b;border:1px solid #2a2d2a;border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px;color:#f3f5f1}
+.seg{display:inline-flex;border:1px solid #2a2d2a;border-radius:999px;padding:3px;margin-left:auto}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;min-height:38px;color:#a1a79f;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--green);color:#101110;font-weight:600}
+.note{font-size:13px;color:#a1a79f;width:100%}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav.side{border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;align-self:start;height:100vh}
+nav.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;min-height:44px}
+nav.side a[aria-current=page]{background:var(--soft);color:var(--gtext)}
+nav.side a .tag{margin-left:auto;font-size:12px;color:var(--muted);font-weight:400}
+nav.side hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+main{padding:28px max(3vw,16px) 100px}
+h1{font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em;margin:0 0 6px}
+h2{font-size:22px;letter-spacing:-.02em;margin:0 0 12px;line-height:1.2}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:22px;max-width:70ch}
+.muted{color:var(--muted)}.small{font-size:14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.mist{background:var(--mist);border-color:transparent}
+section+section{margin-top:28px}
+.hero{background:#101110;color:#f3f5f1;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.hero .muted{color:#a1a79f}
+.big{font-size:clamp(56px,8vw,88px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.lvl{display:inline-block;background:var(--green);color:#101110;border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.lvl.out{background:none;border:1px solid currentColor;color:inherit}
+.ladder{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:18px 0 6px;position:relative}
+.ladder span{height:10px;border-radius:3px;background:#2a2d2a}
+.ladder span.on{background:var(--green)}
+.ladder i{position:absolute;top:-6px;width:3px;height:22px;background:#fff;border-radius:2px}
+.lad-l{display:flex;justify-content:space-between;font-size:13px;color:#a1a79f}
+.pulse{color:var(--green);font-weight:600}
+.leak{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid #2a2d2a;align-items:baseline}
+.leak b{font-variant-numeric:tabular-nums}
+.blur{filter:blur(6px);user-select:none}
+.bar{height:12px;border-radius:999px;background:var(--mist);position:relative;overflow:visible}
+.bar>span{display:block;height:100%;border-radius:999px;background:var(--green)}
+.bar>i{position:absolute;top:-5px;width:3px;height:22px;background:var(--ink);border-radius:2px}
+.bar.dark{background:#2a2d2a}
+.row{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.kpi{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.pill{display:inline-block;font-size:13px;border-radius:999px;padding:3px 10px;background:var(--mist);color:var(--muted)}
+.pill.ok{background:var(--soft);color:var(--gtext)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--alertbg);color:var(--alert)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:10px 18px;min-height:44px;border:1px solid var(--line);background:var(--bg);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.pri{background:#101110;color:#fff;border-color:#101110}
+:root[data-theme=dark] .btn.pri{background:var(--green);color:#101110;border-color:var(--green)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--green);color:#101110;border-color:var(--green)}}
+.btn.g{background:var(--green);color:#101110;border-color:var(--green)}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--warnbg);color:var(--warn)}
+.alert.bad{background:var(--alertbg);color:var(--alert)}
+.alert p{color:var(--ink);margin:2px 0 8px}
+.area{border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.area summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:6px 14px;align-items:center}
+.area summary::-webkit-details-marker{display:none}
+.area[open] summary{border-bottom:1px solid var(--line)}
+.area .sc{font-size:26px;font-weight:700;text-align:right;letter-spacing:-.03em}
+.area .in{padding:8px 18px 18px}
+.met{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.met:last-child{border-bottom:0}
+.anch{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--muted);gap:4px}
+.anch span{border-top:3px solid var(--line);padding-top:4px}
+.anch span.hit{border-color:var(--green);color:var(--ink)}
+.next{background:var(--soft);border-radius:12px;padding:12px 14px;margin:6px 0 10px}
+.tgt h3{font-size:18px}
+.steps{list-style:none;padding:0;margin:12px 0 0}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.steps input{width:22px;height:22px;margin:1px 0 0;accent-color:#306b20;flex:none}
+.lock{position:relative}
+.lock{min-height:300px}.lock .gate{position:absolute;inset:0;display:grid;place-items:start center;padding:40px 16px;z-index:2}
+.gate .card{max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.18);text-align:center}
+.lock.on>.content{filter:blur(7px);pointer-events:none;user-select:none;max-height:900px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+.feed li{padding:10px 0;border-bottom:1px solid var(--line)}
+.feed{list-style:none;margin:0;padding:0}
+svg text{fill:var(--muted);font-size:12px}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;flex:none}
+.dot.warn{background:#ffc857}.dot.off{background:var(--line)}
+form.inv{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end;margin-top:12px}
+form.inv label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+form.inv input,form.inv select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+@media(max-width:860px){
+.shell{grid-template-columns:minmax(0,1fr)}
+nav.side{position:sticky;top:0;z-index:5;height:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.side a{flex:none;padding:8px 12px}
+nav.side a .tag,nav.side hr{display:none}
+main{padding-top:20px}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}td.r{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.bar>span{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <span class="logo">C Suite <b>Collision</b></span>
+  <label class="small" style="display:flex;gap:8px;align-items:center;color:#a1a79f">Viewing
+    <select id="loc" aria-label="Location">
+      <option value="one">Ridgeline Collision</option>
+      <option value="mso">All 4 locations (MSO)</option>
+    </select>
+  </label>
+  <div class="seg" role="group" aria-label="Plan to preview">
+    <button id="pFree" aria-pressed="false">Free scorecard</button>
+    <button id="pPaid" aria-pressed="true">C-Suite</button>
+  </div>
+  <div class="note">Mockup for review. All shops, people and numbers are sample data. Switch the plan to see what the free scorecard locks.</div>
+</header>
+<div class="shell">
+  <nav class="side" id="nav" aria-label="Dashboard"></nav>
+  <main id="main"></main>
+</div>
+<script>
+{
+const D = {"shop":{"name":"Ridgeline Collision","city":"Sample City, CO","overall":53.2,"level":"Progressing","weekly":[51.2,51.8,52.4,52.9,53.1,52.8,53.4,53,46.4,45.9,46.6,50.8,52.1,52.9,53.3,53.2],"profile":{"monthlyROs":140,"avgRO":4200,"techs":8,"missedPerRO":118}},"areas":[{"id":"financial","name":"Financial performance","weight":20,"score":52.5,"level":"Progressing","missing":[],"next":{"area":"financial","nextLevel":"Established","metricId":"total_gp_pct","metricName":"Total GP%","from":37,"to":42.08,"scoreGain":25},"metrics":[{"id":"total_gp_pct","name":"Total GP%","unit":"%","value":37,"score":53,"level":"Progressing","anchors":[30,38,45,50],"owner":"owner","lesson":"Reading your P&L by profit center"},{"id":"net_profit_pct","name":"Net profit %","unit":"%","value":7,"score":53,"level":"Progressing","anchors":[0,8,16,20],"owner":"owner","lesson":"Overhead control and owner add-backs"},{"id":"parts_gp_pct","name":"Parts GP%","unit":"%","value":24,"score":51,"level":"Progressing","anchors":[18,25,32,36],"owner":"parts","lesson":"Parts margin: discounts, credits and vendor terms"},{"id":"billing_leakage_pct","name":"Billing leakage, % of sales","unit":"%","value":1.8,"score":53,"level":"Progressing","anchors":[4,1.5,0.5,0.2],"owner":"owner","lesson":"Closing the billing gap: short-pays and unbilled supplements"},{"id":"dso_days","name":"Days sales outstanding","unit":"days","value":27,"score":54,"level":"Progressing","anchors":[45,25,12,7],"owner":"owner","lesson":"Collections rhythm"}]},{"id":"operations","name":"Operations","weight":15,"score":48.9,"level":"Developing","missing":[],"next":{"area":"operations","nextLevel":"Progressing","metricId":"touch_time","metricName":"Touch time","from":2.6,"to":2.68,"scoreGain":3.1},"metrics":[{"id":"touch_time","name":"Touch time","unit":"hrs","value":2.6,"score":44,"level":"Developing","anchors":[1.5,3,4.5,5.5],"owner":"manager","lesson":"Running the daily production meeting"},{"id":"key_to_key_days","name":"Key-to-key days (severity adjusted)","unit":"days","value":11,"score":53,"level":"Progressing","anchors":[18,10,6,4.5],"owner":"manager","lesson":"Scheduling by labor hours, not drop-off"},{"id":"wip_ratio","name":"WIP ratio","unit":"ratio","value":11.5,"score":45,"level":"Developing","anchors":[16,10,6,4],"owner":"manager","lesson":"Limiting cars in progress"},{"id":"parts_accuracy_pct","name":"Parts accuracy","unit":"%","value":78,"score":54,"level":"Progressing","anchors":[60,80,95,98],"owner":"parts","lesson":"Blueprint-driven parts ordering"},{"id":"credits_over_30_pct","name":"Credits over 30 days, % of monthly parts buys","unit":"%","value":4.5,"score":55,"level":"Progressing","anchors":[10,4,1,0],"owner":"parts","lesson":"Weekly credit reconciliation"}]},{"id":"estimating","name":"Estimating","weight":15,"score":55,"level":"Progressing","missing":[],"next":{"area":"estimating","nextLevel":"Established","metricId":"supplement_ratio_pct","metricName":"Supplement ratio after blueprint","from":16,"to":11.83,"scoreGain":12.5},"metrics":[{"id":"supplement_ratio_pct","name":"Supplement ratio after blueprint","unit":"%","value":16,"score":57,"level":"Progressing","anchors":[35,15,5,2],"owner":"estimator","lesson":"Full teardown and blueprinting"},{"id":"post_production_supp_pct","name":"ROs supplemented after production starts","unit":"%","value":32,"score":56,"level":"Progressing","anchors":[60,30,10,5],"owner":"estimator","lesson":"Finding hidden damage before parts are ordered"},{"id":"leakage_capture_pct","name":"Leakage capture rate","unit":"%","value":66,"score":52,"level":"Progressing","anchors":[40,70,92,97],"owner":"estimator","lesson":"Not-included operations and P-pages"}]},{"id":"labor","name":"Labor","weight":12,"score":52.6,"level":"Progressing","missing":[],"next":{"area":"labor","nextLevel":"Established","metricId":"hours_per_tech_day","metricName":"Hours produced per tech per day","from":6.5,"to":7.85,"scoreGain":18.5},"metrics":[{"id":"hours_per_tech_day","name":"Hours produced per tech per day","unit":"hrs","value":6.5,"score":50,"level":"Progressing","anchors":[4,7,10,12],"owner":"manager","lesson":"Tech capacity and dispatching"},{"id":"direct_labor_cost_pct","name":"Direct labor cost, % of sales","unit":"%","value":23,"score":53,"level":"Progressing","anchors":[30,22,18,16],"owner":"owner","lesson":"Pay plans that reward the right work"},{"id":"labor_gp_pct","name":"Labor GP%","unit":"%","value":54,"score":56,"level":"Progressing","anchors":[40,55,65,70],"owner":"owner","lesson":"Labor margin and effective labor rate"}]},{"id":"capture","name":"Capture","weight":12,"score":null,"level":null,"missing":["phones","texting","estimating"],"next":null,"metrics":[{"id":"close_rate_pct","name":"Estimate close rate (customer-pay and walk-in)","unit":"%","value":38,"score":54,"level":"Progressing","anchors":[20,40,60,70],"owner":"estimator","lesson":"Selling the estimate"},{"id":"calls_answered_pct","name":"Inbound calls answered live (business hours)","unit":"%","value":null,"score":null,"level":null,"anchors":[60,85,97,99],"owner":"frontdesk","lesson":"Answering every call"},{"id":"followup_48h_pct","name":"Unsold estimates followed up within 48 hrs","unit":"%","value":null,"score":null,"level":null,"anchors":[0,50,95,100],"owner":"estimator","lesson":"Estimate follow-up cadence"},{"id":"lead_response_min","name":"Response time to web and text leads","unit":"min","value":null,"score":null,"level":null,"anchors":[240,60,5,2],"owner":"frontdesk","lesson":"Speed to lead"}]},{"id":"customer","name":"Customer experience","weight":10,"score":null,"level":null,"missing":["texting","survey","phones"],"next":null,"metrics":[{"id":"promise_hit_pct","name":"Delivered by first promised date","unit":"%","value":72,"score":44,"level":"Developing","anchors":[50,80,95,98],"owner":"manager","lesson":"Setting a promise date you can keep"},{"id":"update_compliance_pct","name":"Status-update compliance","unit":"%","value":null,"score":null,"level":null,"anchors":[30,70,95,100],"owner":"frontdesk","lesson":"Proactive status updates"},{"id":"nps","name":"NPS","unit":"score","value":null,"score":null,"level":null,"anchors":[0,50,80,90],"owner":"owner","lesson":"Delivery experience"},{"id":"status_calls_per_ro","name":"Inbound status calls per RO","unit":"count","value":null,"score":null,"level":null,"anchors":[5,2,0.5,0.2],"owner":"frontdesk","lesson":"Getting ahead of status calls"}]},{"id":"quality","name":"Repair quality and safety","weight":8,"score":60.1,"level":"Established","missing":["manualLog","management"],"next":{"area":"quality","nextLevel":"Advanced","metricId":"calibration_capture_pct","metricName":"Calibration capture rate","from":72,"to":83.67,"scoreGain":18.2},"metrics":[{"id":"calibration_capture_pct","name":"Calibration capture rate","unit":"%","value":72,"score":55,"level":"Progressing","anchors":[40,75,95,99],"owner":"estimator","lesson":"ADAS: which repairs trigger which calibrations"},{"id":"scan_rate_pct","name":"Pre/post scan rate","unit":"%","value":88,"score":66,"level":"Established","anchors":[50,85,99,100],"owner":"estimator","lesson":"Scanning every car"},{"id":"comeback_rate_pct","name":"90-day comeback rate","unit":"%","value":null,"score":null,"level":null,"anchors":[6,2.5,1,0.5],"owner":"manager","lesson":"Quality checks between departments"},{"id":"rework_hours_pct","name":"Internal rework hours, % of hours produced","unit":"%","value":null,"score":null,"level":null,"anchors":[8,4,1.5,0.5],"owner":"manager","lesson":"Catching it before delivery"}]},{"id":"marketing","name":"Marketing","weight":8,"score":54,"level":"Progressing","missing":[],"next":{"area":"marketing","nextLevel":"Established","metricId":"reviews_per_100","metricName":"New reviews per 100 delivered ROs","from":7,"to":12.57,"scoreGain":20},"metrics":[{"id":"reviews_per_100","name":"New reviews per 100 delivered ROs","unit":"count","value":7,"score":51,"level":"Progressing","anchors":[1,8,20,30],"owner":"marketing","lesson":"Asking for the review at delivery"},{"id":"google_rating","name":"Google rating","unit":"stars","value":4.5,"score":60,"level":"Established","anchors":[3.8,4.5,4.8,4.9],"owner":"marketing","lesson":"Turning service recovery into reviews"},{"id":"listing_accuracy_pct","name":"Listing accuracy","unit":"%","value":78,"score":56,"level":"Progressing","anchors":[50,80,98,100],"owner":"marketing","lesson":"Cleaning up your listings"},{"id":"review_response_pct","name":"Review response rate","unit":"%","value":40,"score":48,"level":"Developing","anchors":[0,50,95,100],"owner":"marketing","lesson":"Responding to reviews"}]}],"leaks":[{"id":"parts_margin","metricId":"parts_gp_pct","name":"Parts margin below 32%","ownerLabel":"Parts","monthly":21168},{"id":"missed_operations","metricId":"leakage_capture_pct","name":"Required operations left off estimates","ownerLabel":"Estimators","monthly":16520},{"id":"late_supplements","metricId":"supplement_ratio_pct","name":"Supplements after the blueprint stalling cars","ownerLabel":"Estimators","monthly":16170},{"id":"touch_time","metricId":"touch_time","name":"Low touch time (capacity you can't sell)","ownerLabel":"Manager","monthly":10686},{"id":"billing","metricId":"billing_leakage_pct","name":"Short-pays and unbilled supplements","ownerLabel":"Owner","monthly":7644},{"id":"promise_date","metricId":"promise_hit_pct","name":"Missed promise dates (rentals, storage, referrals)","ownerLabel":"Manager","monthly":4830},{"id":"post_production_supplements","metricId":"post_production_supp_pct","name":"Cars stalled by supplements after production starts","ownerLabel":"Estimators","monthly":3696},{"id":"calibrations","metricId":"calibration_capture_pct","name":"Calibrations required but not billed","ownerLabel":"Estimators","monthly":2415}],"locs":[{"name":"Ridgeline Collision","overall":53.2,"level":"Progressing","gates":[],"prov":false,"weekly":[51.2,51.8,52.4,52.9,53.1,52.8,53.4,53,46.4,45.9,46.6,50.8,52.1,52.9,53.3,53.2],"ros":140,"avg":4200,"leak":{"id":"parts_margin","metricId":"parts_gp_pct","name":"Parts margin below 32%","ownerLabel":"Parts","monthly":21168},"leakTotal":83129},{"name":"Summit Auto Body","overall":86.8,"level":"Premier","gates":[],"prov":false,"weekly":[78.4,78.9,79.5,79.8,80.4,81.1,81.9,82.6,83.2,83.9,84.5,85,85.6,86,86.5,86.8],"ros":210,"avg":4600,"leak":{"id":"missed_operations","metricId":"leakage_capture_pct","name":"Required operations left off estimates","ownerLabel":"Estimators","monthly":4620},"leakTotal":13230},{"name":"Canyon Creek Collision","overall":85.3,"level":"Advanced","gates":["Repair quality and safety is below 60"],"prov":false,"weekly":[83.6,83.9,83.7,84.2,84,84.5,84.6,84.3,84.5,84.8,84.7,85,84.9,85.2,85.1,85.3],"ros":175,"avg":4400,"leak":{"id":"missed_operations","metricId":"leakage_capture_pct","name":"Required operations left off estimates","ownerLabel":"Estimators","monthly":11200},"leakTotal":17238},{"name":"Mesa Verde Auto Body","overall":42.9,"level":"Developing","gates":[],"prov":true,"weekly":[],"ros":95,"avg":3900,"leak":{"id":"missed_operations","metricId":"leakage_capture_pct","name":"Required operations left off estimates","ownerLabel":"Estimators","monthly":13395},"leakTotal":44527}]};
+const $ = s => document.querySelector(s);
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const fmt = (v, u) => v == null ? 'No data' : u === '%' ? v + '%' : u === 'days' ? v + ' days' : u === 'hrs' ? v + ' hrs' : u === 'min' ? v + ' min' : u === 'stars' ? v + ' stars' : String(v);
+const LEVELS = ['Emerging','Foundational','Developing','Progressing','Established','Advanced','Premier','Elite'];
+const MINS = [0,30,40,50,60,70,80,90];
+const ROLE = {owner:'Owner',manager:'Manager',estimator:'Estimators',parts:'Parts',frontdesk:'Front desk',tech:'Techs',marketing:'Marketing'};
+let paid = true, mso = false;
+try { paid = localStorage.getItem('cs-plan') !== 'free'; } catch(e) {}
+
+const S = D.shop, W = S.weekly, pulse30 = +(W[W.length-1] - W[W.length-5]).toFixed(1);
+const nextLvl = MINS.find(m => m > S.overall), toNext = +(nextLvl - S.overall).toFixed(1);
+const lvlIdx = LEVELS.indexOf(S.level);
+const leakTotal = Math.round(D.leaks.reduce((t, l) => t + l.monthly, 0)/100)*100;
+
+const TARGETS = [
+  {metric:'Supplement ratio after blueprint', area:'Estimating', from:'16%', to:'12%', now:'14.5%', pct:38, worth:5880, owner:'Sam (estimator lead)', due:'Feb 28', lesson:'Blueprinting: find it all before the first wrench turns',
+   steps:[['Watch the blueprinting lesson (18 min)',true],['Full teardown on every RO over $2,500, starting Monday',true],['Blueprint sign-off photo in CCC before parts are ordered',false],['30 days under 12% closes the target',false]]},
+  {metric:'Parts GP%', area:'Financial', from:'24%', to:'27%', now:'25.1%', pct:37, worth:7938, owner:'Alex (parts manager)', due:'Mar 31', lesson:'Parts margin: discounts, credits and vendor terms',
+   steps:[['Watch the parts margin lesson (22 min)',true],['Review top 3 vendor discount schedules',false],['Stop giving away list-price discounts on customer pay',false],['Three closed months at 27% closes the target',false]]},
+  {metric:'Leakage capture rate', area:'Estimating', from:'66%', to:'75%', now:'69%', pct:33, worth:4373, owner:'All estimators', due:'Feb 15', lesson:'Required operations: what the P-pages say you can bill',
+   steps:[['Run every estimate through the checker before lock',true],['Weekly 15-minute review of the top 5 misses',false],['30 days at 75% closes the target',false]]}
+];
+const HELP = [
+  {t:'Get your books corrected', why:'Total GP% and net profit are only as good as the books. Yours mix owner expenses into overhead and don\'t split cost of sales by profit center, so two Financial metrics are estimates.', who:'Collision-savvy bookkeeper', cost:'About $1,500 one-time cleanup, then about $600/mo', unlock:'Trustworthy Financial score; usually finds 2 to 4 points of hidden margin'},
+  {t:'Add an ADAS calibration partner', why:'72% calibration capture means about 12 required calibrations a month go unbilled or unperformed. That is lost margin and liability.', who:'Mobile calibration provider', cost:'Per-job, billed to the RO', unlock:'Calibration capture toward 95%; removes a safety-gate risk'},
+  {t:'Cover the phones at lunch and after 5', why:'Capture can\'t be scored until phones are connected, and shops that miss calls lose estimates they never see.', who:'Front-desk answering service or AI receptionist', cost:'About $300 to $800/mo', unlock:'Scores your Capture area; calls answered live toward 97%'}
+];
+const UPNEXT = [['Touch time','2.6 → 3.0 hrs','Manager',5541],['Billing leakage','1.8% → 1.0% of sales','Owner',4704],['Delivered by first promised date','72% → 85%','Manager',2730],['Calibration capture','72% → 85%','Estimators',1365]];
+const TEAM = [
+  ['Dana R.','Owner','GP$ month to date, net profit','2 of 2 lessons','Today 6:52 AM'],
+  ['Chris M.','Manager','Touch time 2.6 hrs, WIP 11.5','1 of 3 lessons','Today 7:30 AM'],
+  ['Sam T.','Estimator lead','Supplement ratio 22%, capture 63%','3 of 3 lessons','Yesterday'],
+  ['Jordan P.','Estimator','Supplement ratio 14%, capture 70%','1 of 2 lessons','Yesterday'],
+  ['Riley K.','Estimator','Supplement ratio 11%, capture 68%','Lesson assigned 14 days ago, not opened','Dec 2'],
+  ['Alex B.','Parts manager','Parts accuracy 78%, credits 4.5%','2 of 3 lessons','Today 8:05 AM'],
+  ['Morgan L.','Front desk','Updates due today: 9','Invited, not signed in yet','Never']
+];
+const FEED = [
+  ['Today 8:14 AM','Estimate checker caught $1,240 in missed operations on RO 24117 (Jordan)'],
+  ['Today 7:00 AM','Morning email sent to Dana and Chris; opened by both'],
+  ['Yesterday','Sam completed "Blueprinting: find it all before the first wrench turns"'],
+  ['Dec 14','QuickBooks stopped syncing; reconnect email sent to Dana'],
+  ['Dec 12','Target set: Leakage capture 66% → 75% by Feb 15'],
+  ['Dec 9','Reminder sent to Riley: lesson not opened after 7 days']
+];
+const CONN = [
+  ['CCC ONE','Estimates, supplements, repair orders, parts lines','ok','Synced 12 min ago'],
+  ['Shop management','RO status, production dates, tech clocking','ok','Synced 12 min ago'],
+  ['Estimate Audit','Missed operations on every estimate','ok','Live'],
+  ['QuickBooks Online','P&L, A/R, cost of sales','warn','Needs reconnecting since Dec 14'],
+  ['Gusto','Payroll, tech pay','ok','Synced yesterday'],
+  ['PartsTrader','Parts orders, returns, credits','ok','Synced 1 hr ago'],
+  ['Google Business Profile','Reviews, rating, review replies','ok','Synced 3 hrs ago'],
+  ['Phones','Calls answered, missed calls','off','Not connected: scores Capture'],
+  ['Texting','Status updates, lead response','off','Not connected: scores Customer experience'],
+  ['Customer survey','NPS','off','Not connected'],
+  ['Scan tools','Pre and post scan reports','off','Not connected (using RO lines for now)']
+];
+
+const pages = [
+  ['home','Home'],['scores','Scores'],['plan','Action plan','Paid'],['insights','Insights','Paid'],['team','Team'],['connections','Connections'],['locations','Locations','MSO']
+];
+
+function nav(cur){
+  $('#nav').innerHTML = pages.map(([id,l,t]) => (id==='locations'?'<hr>':'') + `<a href="#${id}" ${cur===id?'aria-current="page"':''}>${l}${t&&!paid&&t==='Paid'?'<span class="tag">Locked</span>':t==='MSO'?'<span class="tag">MSO</span>':''}</a>`).join('') + '<hr><a href="#scorecard-link">Full scorecard ↗</a><a href="#tv-link">Shop TV ↗</a>';
+}
+
+function ladder(){
+  const pos = (lvlIdx + (S.overall - MINS[lvlIdx]) / ((MINS[lvlIdx+1]??100) - MINS[lvlIdx])) / 8 * 100;
+  return `<div class="ladder">${LEVELS.map((l,i)=>`<span class="${i<=lvlIdx?'on':''}" title="${l}"></span>`).join('')}<i style="left:calc(${pos}% - 1px)"></i></div>
+  <div class="lad-l"><span>Emerging</span><span>Elite</span></div>`;
+}
+
+function gate(title, body, inner){
+  if (paid) return inner;
+  return `<div class="lock on"><div class="gate"><div class="card"><h2>${title}</h2><p class="muted">${body}</p>
+  <p class="small muted">C-Suite $499/mo per shop. MSO $399 per location. First month free.</p><button class="btn g" data-upgrade>Start free month</button></div></div><div class="content">${inner}</div></div>`;
+}
+
+function home(){
+  const leaks = D.leaks.slice(0,5).map((l,i) => {
+    const hide = !paid && i !== 4;
+    return `<div class="leak"><span class="${hide?'blur':''}">${i+1}. ${l.name}<br><span class="muted small">${l.ownerLabel}</span></span><b class="${hide?'blur':''}">${money(l.monthly)}/mo</b></div>`;
+  }).join('');
+  const prodT = 588000, prodMTD = 284600, dayPct = 11/21*100, should = prodT*11/21, pace = prodMTD/11*21;
+  return `
+  <h1>Good morning, Dana</h1>
+  <p class="sub">Wednesday, December 16. Here is where Ridgeline stands and what to work on today.</p>
+  <section class="hero">
+    <div>
+      <div class="muted small">Overall score</div>
+      <div class="row" style="align-items:flex-end"><span class="big">${S.overall}</span><span class="lvl">${S.level}</span></div>
+      ${ladder()}
+      <p style="margin-top:14px"><b>${toNext} points to ${LEVELS[lvlIdx+1]}.</b> <span class="pulse">▲ ${pulse30} pts</span> <span class="muted">in the last 30 days.</span></p>
+      <p class="muted small">Your level is earned and sticky: it takes 2 weeks above the line to move up and 4 weeks well below it to drop.</p>
+    </div>
+    <div>
+      <div class="spread"><span class="muted small">Leaking about (estimate)</span><a href="#insights" style="color:var(--green)" class="small">See all leaks</a></div>
+      <div class="kpi" style="font-size:40px">${money(leakTotal)}<span class="muted" style="font-size:18px;font-weight:500"> a month</span></div>
+      <div style="margin-top:10px">${leaks}</div>
+      ${paid?'':'<p class="small" style="color:var(--green);margin-top:10px">Free scorecard shows leak #5. Upgrade to see all of them and get a plan for each.</p>'}
+    </div>
+  </section>
+
+  <section class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <div class="spread"><h2>December production</h2><span class="muted small">Day 11 of 21 work days</span></div>
+      <div class="row" style="gap:28px"><div><div class="kpi">${money(prodMTD)}</div><div class="muted small">delivered of ${money(prodT)}</div></div>
+      <div><div class="kpi">68</div><div class="muted small">cars of 140</div></div></div>
+      <div class="bar" style="margin:16px 0 8px"><span style="width:${prodMTD/prodT*100}%"></span><i style="left:${dayPct}%" title="Where you should be today"></i></div>
+      <p class="small"><b>On pace for ${money(pace)}</b>, ${money(prodT-pace)} short. The marker shows where you should be today (${money(should)}).</p>
+      <p class="small muted">4 open repair orders worth $31,900 can close the gap. Two are waiting on parts.</p>
+    </div>
+    <div class="card">
+      <div class="spread"><h2>This quarter's targets</h2><a href="#plan" class="small">Action plan</a></div>
+      ${gate('Targets come with C-Suite','Each target gets an owner, a lesson and a dollar value.',TARGETS.map(t=>`<div style="margin:12px 0 16px"><div class="spread"><span><b>${t.metric}</b> <span class="muted small">${t.from} → ${t.to}</span></span><span class="num small">${t.now}</span></div>
+      <div class="bar" style="margin:8px 0 4px"><span style="width:${t.pct}%"></span></div><div class="muted small">${t.owner} · worth ${money(t.worth)}/mo · due ${t.due}</div></div>`).join(''))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Needs attention</h2>
+    <div class="grid g3">
+      <div class="alert"><span class="dot warn" style="margin-top:7px"></span><div><b>QuickBooks needs reconnecting</b><p>Financial scores are frozen at Dec 13 until it syncs again.</p><a class="btn" href="#connections">Reconnect</a></div></div>
+      <div class="alert" style="background:var(--mist);color:var(--ink)"><span class="dot off" style="margin-top:7px"></span><div><b>2 areas not scored yet</b><p>Connect phones and texting to score Capture and Customer experience. Your overall score uses the 6 areas we can see.</p><a class="btn" href="#connections">Connect</a></div></div>
+      <div class="alert bad"><span class="dot" style="background:var(--alert);margin-top:7px"></span><div><b>Riley hasn't opened a lesson</b><p>"Required operations" was assigned 14 days ago. Riley's capture rate is still 68%.</p><a class="btn" href="#team">See team</a></div></div>
+    </div>
+  </section>
+
+  <section class="grid g2">
+    <a class="card mist" href="#scorecard-link" style="text-decoration:none;color:inherit"><h3>Full scorecard</h3><p class="muted small">All 32 metrics against Elite shops, with the level each one earns. Free on every plan.</p></a>
+    <a class="card mist" href="#tv-link" style="text-decoration:none;color:inherit"><h3>Shop TV</h3><p class="muted small">Put the scoreboard on the shop-floor TV: score, targets, production pace and wins. No sign-in needed.</p></a>
+  </section>`;
+}
+
+function scores(){
+  return `<h1>Scores by area</h1>
+  <p class="sub">Eight areas make up your overall score of ${S.overall}. Tap an area to see each metric, where it lands, and the one move that lifts the area to its next level. Scores are free on every plan.</p>
+  ${D.areas.map(a => {
+    const nxt = a.next ? `<div class="next small"><b>Fastest way up:</b> move ${a.next.metricName} from ${a.next.from} to ${+(+a.next.to).toFixed(1)} to reach ${a.next.nextLevel} in this area (+${a.next.scoreGain} area points). ${paid?'<a href="#plan">Make it a target</a>':''}</div>` : '';
+    const missing = a.score == null ? `<div class="next small" style="background:var(--mist)"><b>Not scored yet.</b> Connect ${a.missing.filter(m=>m!=='estimating').join(' and ')} to score this area. <a href="#connections">Connect</a></div>` : '';
+    return `<details class="area"><summary>
+      <div><div class="spread"><b>${a.name}</b><span class="small muted">${a.weight}% of score</span></div>
+      <div class="bar" style="margin:10px 0 6px"><span style="width:${a.score??0}%"></span><i style="left:60%;background:var(--muted)" title="Established"></i></div>
+      <span class="small ${a.score==null?'muted':''}">${a.level??'Not scored'}</span></div>
+      <div class="sc">${a.score==null?'–':Math.round(a.score)}</div></summary>
+      <div class="in">${missing}${nxt}${a.metrics.map(m=>{
+        const hit = m.score==null?-1:m.score>=100?3:m.score>=90?2:m.score>=60?1:0;
+        return `<div class="met"><div><b>${m.name}</b><div class="muted small">${ROLE[m.owner]}${m.level?' · '+m.level:''}</div></div>
+        <div style="text-align:right"><div class="num">${fmt(m.value,m.unit)}</div><div class="muted small">${m.score==null?'':m.score+' pts'}</div></div>
+        <div class="anch">${['Emerging','Established','Elite line','Best'].map((l,i)=>`<span class="${i<=hit?'hit':''}">${l}<br><b>${fmt(m.anchors[i],m.unit)}</b></span>`).join('')}</div></div>`;}).join('')}</div></details>`;
+  }).join('')}
+  <p class="small muted">Thresholds are absolute, not curved. Proposed anchors are still being tuned.</p>`;
+}
+
+function plan(){
+  const inner = `
+  <section class="grid g3">${TARGETS.map((t,ti)=>`<div class="card tgt">
+    <div class="spread"><span class="pill ok">${t.area}</span><span class="small muted">Due ${t.due}</span></div>
+    <h3 style="margin-top:10px">${t.metric}: ${t.from} → ${t.to}</h3>
+    <p class="small muted">${t.owner}. Worth about <b style="color:var(--ink)">${money(t.worth)} a month</b>.</p>
+    <div class="spread small"><span>Now ${t.now}</span><span class="muted">${t.pct}% of the way</span></div>
+    <div class="bar" style="margin:6px 0 4px"><span style="width:${t.pct}%"></span></div>
+    <ul class="steps">${t.steps.map(([s,d],si)=>`<li><input type="checkbox" id="s${ti}-${si}" ${d?'checked':''}><label for="s${ti}-${si}" class="small">${s}</label></li>`).join('')}</ul>
+    <p class="small muted" style="margin-top:8px">Lesson: ${t.lesson}</p></div>`).join('')}</section>
+
+  <section>
+    <h2>Outside help we recommend</h2>
+    <p class="sub">Some fixes need a specialist. We tell you who, what it costs and what it unlocks; you decide.</p>
+    <div class="grid g3">${HELP.map(h=>`<div class="card mist"><h3>${h.t}</h3><p class="small">${h.why}</p>
+      <p class="small"><b>Who:</b> ${h.who}<br><b>Typical cost:</b> ${h.cost}<br><b>What it unlocks:</b> ${h.unlock}</p>
+      <button class="btn" data-intro>Get an introduction</button></div>`).join('')}</div>
+  </section>
+
+  <section class="grid g2">
+    <div class="card"><h2>Up next</h2><p class="small muted">Ranked by dollars. Add one when a target closes.</p>
+      ${UPNEXT.map(([m,r,o,w])=>`<div class="leak" style="border-color:var(--line)"><span><b>${m}</b><br><span class="small muted">${r} · ${o}</span></span><span class="num">${money(w)}/mo <button class="btn" style="margin-left:8px;min-height:36px;padding:6px 12px" data-add>Add</button></span></div>`).join('')}
+    </div>
+    <div class="card"><h2>Won back</h2><p class="small muted">Targets closed and verified for 30 days.</p>
+      <div class="kpi" style="margin:10px 0">${money(3150)}<span class="muted" style="font-size:16px;font-weight:500"> a month</span></div>
+      <div class="leak" style="border-color:var(--line)"><span><b>Credits over 30 days</b><br><span class="small muted">7.2% → 4.5% · Alex · closed Nov 22</span></span><span class="pill ok">Verified</span></div>
+      <p class="small muted" style="margin-top:12px">How it works: a metric turns red, the right lesson goes to the person who owns it, we watch the number for 30 days, and green closes it. Still red after 30 days goes to you.</p>
+    </div>
+  </section>`;
+  return `<h1>Action plan</h1><p class="sub">Three targets at a time, each with an owner, a lesson, a due date and a dollar value. We check the numbers every day so you don't have to.</p>
+  ${gate('Your action plan is ready','We found 3 targets worth about $18,200 a month for Ridgeline, with lessons and owners for each.',inner)}`;
+}
+
+function insights(){
+  const w = W, min = 40, max = 70;
+  const ests = [['Sam T.',22],['Jordan P.',14],['Riley K.',11]];
+  const inner = `
+  <section class="card">
+    <div class="spread"><h2>Score over 16 weeks</h2><span class="small muted">Weekly pulse; dashed line = Established (60)</span></div>
+    <svg id="trend" width="100%" height="220" role="img" aria-label="Weekly overall score, from 51.2 sixteen weeks ago to ${S.overall} now, with a dip to 45.9 in week 10"></svg>
+    <p class="small">The dip in weeks 9 to 11 came from a slow month while two techs were out. Your earned level held at Progressing because the drop lasted under 4 weeks.</p>
+  </section>
+  <section>
+    <h2>This week's findings</h2>
+    <div class="grid g2">
+      <div class="card"><span class="pill warn">Estimating</span><h3 style="margin-top:8px">One estimator writes most of the late supplements</h3>
+        <p class="small">Supplement ratio after blueprint, last 90 days. Top shops run under 5%.</p>
+        ${ests.map(([n,v])=>`<div class="spread small" style="margin-top:8px"><span>${n}</span><span class="num">${v}%</span></div><div class="bar"><span style="width:${v/25*100}%;background:${v>15?'var(--alert)':'var(--green)'}"></span></div>`).join('')}
+        <p class="small muted" style="margin-top:10px">Pairing Sam with Riley on teardown for two weeks is the cheapest fix.</p></div>
+      <div class="card"><span class="pill warn">Parts</span><h3 style="margin-top:8px">$8,400 in parts credits are over 30 days old</h3>
+        <p class="small">14 returns across 3 vendors. Two vendors stop honoring credits after 60 days; $2,100 of these pass that line on Jan 6.</p>
+        <a class="btn" href="#plan">Assign to Alex</a></div>
+      <div class="card"><span class="pill ok">Marketing</span><h3 style="margin-top:8px">Reviews are up, replies are not</h3>
+        <p class="small">11 new Google reviews this month (best month this year), but only 4 got a reply. Replying to all of them is the quickest Marketing point.</p></div>
+      <div class="card"><span class="pill bad">Customer</span><h3 style="margin-top:8px">28% of cars miss the first promise date</h3>
+        <p class="small">Most misses are parts-related and start with a supplement after production. That's about $4,800 a month in rentals, storage and lost referrals.</p></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Every leak, ranked</h2><p class="small muted">Estimates from your data. Each one maps to a metric and an owner.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Leak</th><th>Owner</th><th class="r">A month</th></tr></thead><tbody>
+    ${D.leaks.map(l=>`<tr><td>${l.name}</td><td>${l.ownerLabel}</td><td class="r num">${money(l.monthly)}</td></tr>`).join('')}
+    <tr><td><b>Total</b></td><td></td><td class="r num">${money(leakTotal)}</td></tr></tbody></table></div>
+  </section>`;
+  return `<h1>Insights</h1><p class="sub">What changed, why, and who should act. A new set every Monday, plus a 2-minute morning email.</p>${gate('See why your numbers move','Weekly findings by person and vendor, your score trend, and every leak ranked in dollars.',inner)}`;
+}
+
+function team(){
+  return `<h1>Team</h1><p class="sub">Everyone sees only their own numbers and lessons. You see everyone's. Celebrations go on the shop TV; misses never do.</p>
+  <section class="card">
+    <div class="spread"><h2>People</h2><button class="btn pri" id="invBtn">Invite someone</button></div>
+    <form class="inv" id="inv" hidden>
+      <label>Name<input id="iName" autocomplete="off"></label>
+      <label>Email<input id="iEmail" type="email" autocomplete="off"></label>
+      <label>Role<select id="iRole"><option>Manager</option><option>Estimator</option><option>Parts</option><option>Front desk</option><option>Tech</option></select></label>
+      <button class="btn g" type="submit">Send sign-in link</button>
+    </form>
+    <p id="invMsg" class="small" style="color:var(--gtext)" hidden></p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Their numbers</th><th>Lessons</th><th>Last seen</th></tr></thead><tbody id="tb">
+    ${TEAM.map(r=>`<tr>${r.map((c,i)=>`<td>${i===3&&/not/.test(c)?`<span class="pill ${/14 days/.test(c)?'bad':'warn'}">${c}</span>`:i===0?`<b>${c}</b>`:c}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+  </section>
+  <section class="card"><h2>Activity</h2><p class="small muted">Every email, text, lesson and sign-in is logged.</p>
+    <ul class="feed">${FEED.map(([t,x])=>`<li><span class="small muted">${t}</span><br>${x}</li>`).join('')}</ul></section>`;
+}
+
+function connections(){
+  return `<h1>Connections and settings</h1><p class="sub">The more you connect, the more of your score we can measure. Paid plans sync every 15 minutes; the free scorecard syncs hourly.</p>
+  <section class="card"><h2>Data sources</h2>
+  ${CONN.map(([n,w,s,st],i)=>`<div class="leak" style="border-color:var(--line);align-items:center"><span><span class="chip"><span class="dot ${s==='ok'?'':s}"></span><b>${n}</b></span><br><span class="small muted">${w}</span><br><span class="small" id="st${i}" style="color:${s==='warn'?'var(--warn)':'var(--muted)'}">${st}</span></span>
+  <button class="btn ${s==='warn'?'pri':''}" data-conn="${i}">${s==='ok'?'Manage':s==='warn'?'Reconnect':'Connect'}</button></div>`).join('')}
+  </section>
+  <section class="grid g3">
+    <div class="card"><h3>Plan and billing</h3><p class="small">${paid?'C-Suite, $499/mo. Free month ends Jan 12; we email you Jan 7.':'Free scorecard. Upgrade any time; the first month is free.'}</p><button class="btn">${paid?'Manage billing':'See plans'}</button></div>
+    <div class="card"><h3>Shop TV link</h3><p class="small">A read-only link for the shop-floor TV. Turn it off any time.</p><button class="btn" id="tvBtn">Copy TV link</button></div>
+    <div class="card"><h3>Morning email</h3><p class="small">Sent at 7:00 AM to Dana and Chris: GP$ to date, top leak and your pulse.</p><button class="btn">Change time</button></div>
+  </section>`;
+}
+
+function locations(){
+  const L = D.locs.map(l=>({...l, p: l.weekly.length>4 ? +(l.weekly.at(-1)-l.weekly.at(-5)).toFixed(1) : null})).sort((a,b)=>b.overall-a.overall);
+  const avg = L.reduce((t,l)=>t+l.overall*l.ros,0)/L.reduce((t,l)=>t+l.ros,0);
+  L.forEach(l=>l.leakTotal=Math.round(l.leakTotal/100)*100); const tot = L.reduce((t,l)=>t+l.leakTotal,0);
+  return `<h1>All locations</h1><p class="sub">Four shops on one screen, ranked by score. Compare like for like and see which leaks the whole group shares.</p>
+  <section class="hero">
+    <div><div class="muted small">Group score (weighted by repair orders)</div><div class="row" style="align-items:flex-end"><span class="big">${avg.toFixed(1)}</span><span class="lvl">${LEVELS[MINS.findLastIndex(m=>avg>=m)]}</span></div>
+    <p class="muted small" style="margin-top:12px">${L.reduce((t,l)=>t+l.ros,0)} repair orders a month across 4 locations</p></div>
+    <div><div class="muted small">Group leak</div><div class="kpi" style="font-size:40px">${money(tot)}<span class="muted" style="font-size:18px;font-weight:500"> a month</span></div>
+    <p class="small" style="margin-top:10px"><b style="color:var(--green)">Shared leak:</b> required operations left off estimates shows up in all 4 shops. One estimating program for the group is the biggest single move.</p></div>
+  </section>
+  <section class="card" style="margin-top:16px">
+    <div class="scroll"><table class="stack"><thead><tr><th>Location</th><th class="r">Score</th><th>Level</th><th class="r">30 days</th><th>Top leak</th><th class="r">Leak a month</th></tr></thead><tbody>
+    ${L.map(l=>`<tr><td><b>${l.name}</b>${l.prov?'<br><span class="pill">Provisional: estimates only</span>':''}${l.gates.length?`<br><span class="pill bad">Capped: ${l.gates[0]}</span>`:''}</td>
+    <td class="r num">${l.overall}</td><td>${l.level}</td><td class="r">${l.p==null?'<span class="muted">New</span>':`<span style="color:${l.p>=0?'var(--gtext)':'var(--alert)'}">${l.p>=0?'▲':'▼'} ${Math.abs(l.p)}</span>`}</td>
+    <td>${l.leak.name}</td><td class="r num">${money(l.leakTotal)}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="small muted" style="margin-top:12px">Canyon Creek has great margins but skips scans, so the safety gate caps it at Advanced. MSO plan: $399 per location a month.</p>
+  </section>
+  <section class="grid g3">
+    <div class="card mist"><h3>Bulk onboarding</h3><p class="small">Add locations from a spreadsheet and invite each shop's manager in one step.</p><button class="btn">Add locations</button></div>
+    <div class="card mist"><h3>Group targets</h3><p class="small">Set one target for every location, such as leakage capture at 80% by March, and track each shop against it.</p><button class="btn">Set a group target</button></div>
+    <div class="card mist"><h3>Engagement</h3><p class="small">Who opens the morning email and finishes lessons, by location. 3 of 4 managers active this week.</p><button class="btn">See report</button></div>
+  </section>`;
+}
+
+function linkPage(kind){
+  return kind==='scorecard-link'
+    ? `<h1>Full scorecard</h1><p class="sub">This screen is being built in a separate piece of work (the onboarding wizard app). In the product, this link opens it. It stays free on every plan.</p><a class="btn" href="#scores">Back to scores</a>`
+    : `<h1>Shop TV</h1><p class="sub">The TV scoreboard was mocked up earlier. In the product, this opens the full-screen display for the shop floor.</p><a class="btn" href="https://claude.ai/artifact/WzY6vBVNnyTSATLaycxoEQ">Open the TV mockup</a>`;
+}
+
+function drawTrend(){
+  const svg = $('#trend'); if(!svg) return;
+  const ro = new ResizeObserver(()=>{
+    const w = svg.clientWidth, h = 220, pl = 34, pr = 12, pt = 10, pb = 26, lo = 40, hi = 70;
+    const x = i => pl + i*(w-pl-pr)/(W.length-1), y = v => pt + (hi-v)/(hi-lo)*(h-pt-pb);
+    const pts = W.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+    svg.innerHTML = [40,50,60,70].map(v=>`<line x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v===60?'stroke-dasharray="5 4" stroke="var(--muted)"':''}/><text x="0" y="${y(v)+4}">${v}</text>`).join('')
+      + `<polyline points="${pts}" fill="none" stroke="var(--gtext)" stroke-width="3" stroke-linejoin="round"/>`
+      + `<circle cx="${x(W.length-1)}" cy="${y(W.at(-1))}" r="5" fill="var(--gtext)"/>`
+      + `<text x="${pl}" y="${h-6}">16 weeks ago</text><text x="${w-pr}" y="${h-6}" text-anchor="end">This week ${W.at(-1)}</text>`;
+  });
+  ro.observe(svg);
+}
+
+const R = {home,scores,plan,insights,team,connections,locations};
+function render(){
+  let id = location.hash.slice(1) || 'home';
+  if (!R[id] && !/-link$/.test(id)) id = 'home';
+  nav(id);
+  mso = id==='locations' ? true : (id==='home' ? false : mso); $('#loc').value = mso?'mso':'one';
+  $('#main').innerHTML = R[id] ? R[id]() : linkPage(id);
+  $('#pFree').setAttribute('aria-pressed', !paid); $('#pPaid').setAttribute('aria-pressed', paid);
+  $('#pPaid').textContent = mso ? 'MSO' : 'C-Suite';
+  if (id === 'insights' && paid) drawTrend();
+  window.scrollTo(0,0);
+}
+function setPlan(p){ paid = p; try{localStorage.setItem('cs-plan', p?'paid':'free')}catch(e){} render(); }
+$('#pFree').addEventListener('click',()=>setPlan(false));
+$('#pPaid').addEventListener('click',()=>setPlan(true));
+$('#loc').addEventListener('change',e=>{ mso = e.target.value==='mso'; if(mso){paid=true} location.hash = mso?'locations':'home'; render(); });
+addEventListener('hashchange',render);
+document.addEventListener('click',e=>{
+  const t = e.target.closest('button'); if(!t) return;
+  if (t.matches('[data-upgrade]')) setPlan(true);
+  else if (t.matches('[data-conn]')) { const i=+t.dataset.conn, el=$('#st'+i); el.textContent = 'Connecting… (in the product this opens the sign-in for '+CONN[i][0]+')'; el.style.color='var(--gtext)'; }
+  else if (t.matches('[data-intro]')) { t.textContent='Request sent (mockup)'; t.disabled=true; }
+  else if (t.matches('[data-add]')) { t.textContent='Added'; t.disabled=true; }
+  else if (t.id==='invBtn') { $('#inv').hidden = !$('#inv').hidden; }
+  else if (t.id==='tvBtn') { navigator.clipboard?.writeText('https://example.com/tv/ridgeline-sample').then(()=>t.textContent='Copied',()=>t.textContent='Copy not allowed here'); }
+});
+document.addEventListener('submit',e=>{
+  if (e.target.id!=='inv') return; e.preventDefault();
+  const n = $('#iName').value.trim()||'New teammate', em = $('#iEmail').value.trim();
+  const m = $('#invMsg'); m.hidden=false; m.textContent = `Sign-in link would go to ${n}${em?' at '+em:''}. Nothing is sent from this mockup.`;
+  e.target.reset(); e.target.hidden = true;
+});
+render();
+}
+</script>
+</body>
+</html>
