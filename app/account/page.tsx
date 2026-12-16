@@ -45,8 +45,11 @@ export default async function Account() {
           )}
         </Card>
         <Card>
-          <Link href="/onboarding" className="underline underline-offset-2">
-            Back to setup
+          <Link href="/scorecard" className="underline underline-offset-2">
+            My scorecard
+          </Link>
+          <Link href="/onboarding" className="ml-4 underline underline-offset-2">
+            Setup
           </Link>
           <form action={signOut} className="mt-3">
             <button className="text-sm underline underline-offset-2">Sign out</button>
