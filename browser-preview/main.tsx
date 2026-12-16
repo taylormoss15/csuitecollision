@@ -200,7 +200,7 @@ document.addEventListener(
 );
 
 async function fetchAll(files: string[], onProgress: (pct: number) => void) {
-  const sizes: Record<string, number> = { "pglite.wasm": 9465583, "initdb.wasm": 299102, "pglite-data.bin": 6298042 };
+  const sizes: Record<string, number> = { "pglite.wasm": 9465583, "initdb.wasm": 299102, "pglite-data.b64.txt": 8397392 };
   const total = files.reduce((s, f) => s + (sizes[f] ?? 1), 0);
   let got = 0;
   return Promise.all(
@@ -228,12 +228,12 @@ const root = createRoot(document.getElementById("root")!, {
   },
 });
 root.render(<Loading text="Loading the app (16 MB, first visit only)…" pct={0} />);
-fetchAll(["pglite.wasm", "initdb.wasm", "pglite-data.bin"], (pct) => root.render(<Loading text="Loading the app (16 MB, first visit only)…" pct={pct} />))
+fetchAll(["pglite.wasm", "initdb.wasm", "pglite-data.b64.txt"], (pct) => root.render(<Loading text="Loading the app (16 MB, first visit only)…" pct={pct} />))
   .then(async ([wasm, initdb, data]) => {
     provideAssets({
       wasm: await WebAssembly.compile(await wasm.arrayBuffer()),
       initdb: await WebAssembly.compile(await initdb.arrayBuffer()),
-      data,
+      data: new Blob([Uint8Array.from(atob(await data.text()), (c) => c.charCodeAt(0))]),
     });
     root.render(<App />);
   })

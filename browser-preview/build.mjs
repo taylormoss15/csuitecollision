@@ -68,7 +68,8 @@ writeFileSync(join(out, "app.css"), result.css);
 const pg = join(root, "node_modules/@electric-sql/pglite/dist");
 cpSync(join(pg, "pglite.wasm"), join(out, "pglite.wasm"));
 cpSync(join(pg, "initdb.wasm"), join(out, "initdb.wasm"));
-cpSync(join(pg, "pglite.data"), join(out, "pglite-data.bin"));
+// Static hosts that only serve known file types get the data bundle as base64 text.
+writeFileSync(join(out, "pglite-data.b64.txt"), readFileSync(join(pg, "pglite.data")).toString("base64"));
 
 writeFileSync(
   join(out, "index.html"),
