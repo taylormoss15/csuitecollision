@@ -83,10 +83,25 @@ create table connection (
   provider text not null,                     -- ids from lib/onboarding/providers.ts
   method text not null check (method in ('oauth','approve','file','ours','manual')),
   status text not null check (status in ('connected','waiting','needs_reconnect','uploaded','manual','off')),
-  secret_ref text,                            -- vault key; never store tokens here
+  secret_ref text,                            -- points at connection_secret; never store tokens here
   connected_by uuid references person(id),
   last_sync_at timestamptz,
+  next_sync_at timestamptz,                   -- scheduler picks rows that are due (ARCHITECTURE.md)
+  sync_every interval not null default '1 hour', -- free hourly, paid 15 min, dormant daily
   created_at timestamptz not null default now()
+);
+create index connection_due_idx on connection (next_sync_at) where status = 'connected';
+
+-- Encrypted OAuth tokens. Ciphertext only (AES-GCM, key is a Worker secret).
+-- Refresh under SELECT ... FOR UPDATE and save the rotated refresh token in the same transaction.
+create table connection_secret (
+  connection_id uuid primary key references connection(id),
+  key_version int not null,
+  refresh_token_enc bytea not null,
+  access_token_enc bytea,
+  access_expires_at timestamptz,
+  refresh_expires_at timestamptz,             -- vendor's max lifetime, if it reports one
+  rotated_at timestamptz not null default now()
 );
 
 create table sync_run (
