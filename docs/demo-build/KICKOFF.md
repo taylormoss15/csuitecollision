@@ -3,8 +3,9 @@
 Paste this into a new Claude Code session on this repo:
 
 > Build the C Suite Collision product demo described in
-> `docs/demo-build/BRIEF.md`. Read `CLAUDE.md` and the four docs in
-> `docs/demo-build/` first. Use `lib/scoring/` as the source of truth for all
+> `docs/demo-build/BRIEF.md`. Read `CLAUDE.md` and every doc in
+> `docs/demo-build/` first, including `DATA-MODEL.md`; shape all sample data
+> to that model (organization → locations) so the backend can be swapped in later. Use `lib/scoring/` as the source of truth for all
 > scoring; don't duplicate its math. Build under `app/demo/`. Start with the
 > owner scoreboard for the Ridgeline sample shop and the leak model
 > (`lib/scoring/leaks.ts`), then the onboarding flow (`docs/demo-build/ONBOARDING.md`), the area drill-down, Metric Studio, MSO

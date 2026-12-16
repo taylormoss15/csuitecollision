@@ -10,7 +10,9 @@ Start with `docs/demo-build/BRIEF.md`. It lists the screens, the acceptance
 checklist and the open decisions. Then read, in order:
 `docs/demo-build/PRODUCT.md`, `docs/demo-build/SCORING.md`,
 `docs/demo-build/INTEGRATIONS.md`, `docs/demo-build/ONBOARDING.md`, `docs/demo-build/PLATFORM.md`.
-Clickable references live in `docs/demo-build/preview/`.
+Clickable references live in `docs/demo-build/preview/`. Before writing any
+sample data or backend code, read `docs/demo-build/DATA-MODEL.md` and
+`docs/demo-build/schema.sql`: demo data must already use those shapes.
 
 ## Ground rules
 
@@ -26,6 +28,8 @@ Clickable references live in `docs/demo-build/preview/`.
   a link to the demo.
 - Design: reuse tokens in `app/globals.css` and `components/ui/*`. Electric
   Green `#A3F550` is for fills only, never for text on white.
+- Model every shop as an organization with locations (even a single shop),
+  keep raw data and derive scores, and version scores by config version.
 - Keep it accessible (the site passes axe) and phone-friendly.
 
 ## Commands

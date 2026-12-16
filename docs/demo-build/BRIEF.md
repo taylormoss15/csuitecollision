@@ -13,6 +13,7 @@ Companion docs in this folder:
 | `PRODUCT.md` | The pitch, who uses it, what each role does every day, the LMS loop |
 | `SCORING.md` | Every scoring rule in plain English, plus sources for the anchors |
 | `INTEGRATIONS.md` | Every system we hook into, what it unlocks, what's hard, launch phase |
+| `DATA-MODEL.md`, `schema.sql` | How every piece of data is stored (orgs, locations, raw source data, snapshots, versioned scores, events). Shape demo sample data this way |
 | `PLATFORM.md` | Shop TV scoreboard, activity log of every email and interaction, Estimate Audit tool, optional production board, billing trial |
 | `ONBOARDING.md` | Onboarding screens O1–O6: connect systems, self-rank, first-pass data check, day in the life, first targets and action plan |
 | `../../lib/onboarding/providers.ts` | Editable list of providers per category and how each one connects |
