@@ -4,7 +4,29 @@ C Suite Collision: an "executive team on demand" for collision repair shops.
 It ranks a shop across eight areas (Emerging → Elite), shows where it leaks
 money in dollars, and assigns training to the person who owns each problem.
 
-## Current task: build the product demo
+## Product app (real build, Dec 2026)
+
+The onboarding wizard is real app code under `app/onboarding/**`, with
+sign-in (`app/signin`, `app/auth/verify`), `app/account`, `app/welcome`,
+`app/connect/**`, `app/api/cron` and `app/api/hooks/stripe`. Read
+`docs/SETUP.md` first: it says what runs for real and what is a stand-in.
+
+- All database access goes through `lib/db` (`query`, `tx`), plain
+  parameterised SQL. Pass jsonb as `json(x)` with `$n::text::jsonb`.
+  Schema changes are new files in `db/migrations/` (never edit an applied one);
+  `npm run db:migrate` applies them to `DATABASE_URL`, and local PGlite applies
+  them on start.
+- Wizard reads and writes live in `lib/onboarding/service.ts`; every action
+  that a person or the system takes logs to `activity_event` via
+  `lib/activity.ts`. Emails only go through `lib/email` (which logs them).
+- Outside services (email, billing, vendor connectors) have stub modes chosen
+  in `lib/app-env.ts`. Stub data comes from `lib/connectors/sample.ts` and
+  must be labelled with `SampleNotice` / `SampleTag`.
+- Editable lists: `lib/onboarding/providers.ts` (systems),
+  `lib/onboarding/plan-catalog.ts` (targets and data problems),
+  `lib/billing/plans.ts` (plans), `lib/email/templates.ts` (email copy).
+
+## Earlier task: the product demo
 
 Start with `docs/demo-build/BRIEF.md`. It lists the screens, the acceptance
 checklist and the open decisions. Then read, in order:
@@ -39,7 +61,10 @@ npm install
 npm run dev        # http://localhost:3000
 npm run typecheck
 npm run build
+npm run db:migrate # apply db/migrations to DATABASE_URL
 ```
+
+Check the wizard end to end at http://localhost:3000/onboarding (dev outbox at /dev/outbox).
 
 Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, Motion,
 Lucide; deployed to Cloudflare Workers via OpenNext (see README.md).

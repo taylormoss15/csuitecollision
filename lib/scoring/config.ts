@@ -8,6 +8,12 @@
  * Change numbers here, never in components.
  */
 
+/**
+ * Bump whenever an anchor, weight, gate or rule below changes. Every stored
+ * score and self-rating records the version it was computed with (DATA-MODEL rule 3).
+ */
+export const CONFIG_VERSION = 1;
+
 export type Direction = "higher" | "lower";
 export type AreaId =
   | "financial"
