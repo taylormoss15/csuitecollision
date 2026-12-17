@@ -120,4 +120,5 @@ Postgres. The app runs on Cloudflare Workers; connect with Cloudflare
 Hyperdrive to a managed Postgres (Neon or Supabase are common choices). Keep
 raw-data sync jobs in a separate worker or queue so a slow CCC pull never
 blocks the app. Secrets (OAuth refresh keys) go in a secrets vault, referenced
-from `connection.secret_ref`.
+from `connection.secret_ref`. The full system design, sync schedule,
+retention tiers and cost per shop are in `ARCHITECTURE.md`.
