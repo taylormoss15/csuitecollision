@@ -22,9 +22,13 @@ sign-in (`app/signin`, `app/auth/verify`), `app/account`, `app/welcome`,
 - Outside services (email, billing, vendor connectors) have stub modes chosen
   in `lib/app-env.ts`. Stub data comes from `lib/connectors/sample.ts` and
   must be labelled with `SampleNotice` / `SampleTag`.
+- The dashboard lives under `app/dashboard/**` (reads and writes in
+  `lib/dashboard/service.ts`). Who sees what is `lib/access.ts`: pages and
+  actions check capabilities with `requireMember(cap)` / `m.caps`, never role names.
 - Editable lists: `lib/onboarding/providers.ts` (systems),
   `lib/onboarding/plan-catalog.ts` (targets and data problems),
-  `lib/billing/plans.ts` (plans), `lib/email/templates.ts` (email copy).
+  `lib/billing/plans.ts` (plans), `lib/email/templates.ts` (email copy),
+  `lib/dashboard/help-catalog.ts` (outside help in the action plan).
 
 ## Earlier task: the product demo
 

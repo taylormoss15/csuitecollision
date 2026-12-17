@@ -5,6 +5,7 @@ import { getDb } from "@/lib/db";
 import { currentPerson, membershipsOf } from "@/lib/auth";
 import { roleLabel } from "@/lib/onboarding/roles";
 import { signOut } from "@/app/signin/actions";
+import { loadMember } from "@/lib/dashboard/context";
 
 export const metadata: Metadata = { title: "Welcome", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ export default async function Welcome() {
   const db = await getDb();
   const ms = await membershipsOf(db, person.id);
   if (ms.some((m) => m.role === "owner")) redirect("/onboarding");
+  if (await loadMember(db, person)) redirect("/dashboard");
   const locs = await db.query<{ id: string; name: string }>("select id, name from location where id = any(array(select jsonb_array_elements_text($1::text::jsonb))::uuid[])", [JSON.stringify(ms.map((m) => m.location_id).filter(Boolean))]);
   return (
     <div className="min-h-dvh bg-mist">
@@ -31,8 +33,7 @@ export default async function Welcome() {
             ))}
           </ul>
           <p className="mt-4 text-muted">
-            Your own view, with just the numbers your role owns, is being built now. We&apos;ll email you when it&apos;s ready. Any time you
-            need to sign in, ask for a new link on the sign-in page.
+            We couldn&apos;t find a location on your account yet. Ask the owner to check your invite, or sign in again from the link in your email.
           </p>
           <form action={signOut} className="mt-6">
             <button className="text-sm underline underline-offset-2">Sign out</button>

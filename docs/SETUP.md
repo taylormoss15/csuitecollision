@@ -19,6 +19,8 @@ With no `DATABASE_URL`, it uses a built-in Postgres (PGlite) saved in
 - **Dev outbox** (`/dev/outbox`): every email the app "sent", with its sign-in
   links, plus the activity log. Open an invite link here to see what a
   teammate sees.
+- **View as role** (`/dev/team`): "Finish setup with sample data" skips the
+  wizard, and "View as" signs you in as each sample teammate to see their screen.
 - **Simulate buttons**: "approval comes through" (CCC, Mitchell, PartsTrader),
   "sign-in expires" (to see the reconnect card), "finish crunching now".
 
@@ -58,7 +60,8 @@ there by default.
 | File uploads (BMS/EMS, QuickBooks Desktop) | **Stand-in.** We record the upload; parsing and R2 storage come with the connector |
 | MSO "pull locations from CCC enterprise" | Not built (needs CCC access). Spreadsheet upload works |
 | Owner scorecard (`/scorecard`, sample shops at `/demo/[shop]`) | Real: score, earned level, pulse, gates, leaks, eight areas with next targets, weekly trend |
-| Role views, TV | Next build |
+| Dashboard (`/dashboard`): owner home, a screen per role, scores, action plan, insights, team, lessons, connections, all-locations roll-up, "who sees what" | Real: role access (`lib/access.ts`) plus per-person extras the owner switches on, targets and tickable steps, adding targets, outside-help requests, lesson status, activity. **Stand-in:** the work lists on role screens (stalled cars, checker queue, credits, customers to update, short-pays, tech hours), month-to-date production and weekly findings come from `lib/connectors/sample-worklists.ts` and are labelled until the connectors land |
+| Shop TV | Next build |
 
 ## Browser preview (no accounts needed)
 
