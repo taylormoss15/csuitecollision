@@ -9,4 +9,6 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true }
+  // Product database (docs/SETUP.md): uncomment once the Hyperdrive config exists.
+  // ,"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive id>" }]
 }

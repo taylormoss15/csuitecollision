@@ -138,11 +138,22 @@ formulas (put them in `lib/scoring/leaks.ts`, label them "estimate"):
 Only show a leak when the metric is below its 90 anchor. Constants live in one
 place so Taylor and Mike can tune them. These are demo estimates, not claims.
 
+Each leak also shows **steps**: the value for each level above today, next
+level first, with the dollars a month that step recovers versus today
+(`metricSteps` in `lib/scoring/leaks.ts`). Owners see that 24% → 25% parts
+margin is worth about $1.6k/mo, not only the full gap to Elite. Every metric
+in "Metrics that matter" shows its next step the same way.
+
+Sample shops are sized like real ones (Taylor, Dec 17): an average shop does
+about $350k a month, many do more, lots of small shops do less. Ridgeline
+~$352k, Summit ~$644k, Canyon ~$483k, Mesa ~$187k.
+
 ## Acceptance checklist
 
 - [ ] `npm run typecheck` and `npm run build` pass.
 - [ ] Ridgeline: overall ≈ 53.2, Progressing; leak list leads with parts margin
-      (~$21.2k/mo), estimate leakage (~$16.5k) and supplements (~$16.2k).
+      (~$12.7k/mo), estimate leakage (~$11.2k) and supplements (~$9.7k) at
+      ~$352k/month in sales.
 - [ ] Summit: ≈ 86.8, Premier; weekly chart shows the promotion.
 - [ ] Canyon: scores ≈ 85.3 but the badge says **Advanced**, with the gate banner.
 - [ ] Mesa: Provisional, with connect-your-systems calls to action.

@@ -25,6 +25,8 @@ export interface SampleShop {
   values: ShopValues;
   /** 16 weekly overall scores, oldest first, for the earned-level vs pulse demo. */
   weekly: number[];
+  /** Events on the weekly chart, by week index (0 = oldest week). */
+  events?: { week: number; kind: string; note?: string }[];
 }
 
 export const SAMPLE_SHOPS: SampleShop[] = [
@@ -32,7 +34,7 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     id: "ridgeline",
     name: "Ridgeline Collision (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 140, avgRO: 4200, techs: 8, missedPerRO: 118 },
+    profile: { monthlyROs: 95, avgRO: 3700, techs: 6, missedPerRO: 118 },
     connected: ["estimating", "management", "accounting", "payroll", "partsPlatforms", "googleBusiness", "listings"],
     values: {
       total_gp_pct: 37,
@@ -71,12 +73,16 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     // A slow month (weeks 9-11) dips below Progressing minus the buffer, then recovers:
     // the pulse warns and the badge shows "at risk", but there is no demotion.
     weekly: [51.2, 51.8, 52.4, 52.9, 53.1, 52.8, 53.4, 53.0, 46.4, 45.9, 46.6, 50.8, 52.1, 52.9, 53.3, 53.2],
+    events: [
+      { week: 8, kind: "winter_storm", note: "Closed 3 days, two techs out" },
+      { week: 11, kind: "partner_added", note: "Sample dealer group sends overflow" },
+    ],
   },
   {
     id: "summit",
     name: "Summit Auto Body (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 210, avgRO: 4600, techs: 12, missedPerRO: 22 },
+    profile: { monthlyROs: 140, avgRO: 4600, techs: 10, missedPerRO: 22 },
     connected: [
       "estimating", "management", "accounting", "payroll", "partsPlatforms", "phones", "texting",
       "googleBusiness", "listings", "survey", "scanTools", "manualLog",
@@ -117,12 +123,16 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     },
     // Climbs across the Premier line and holds: shows a promotion after 2 checks.
     weekly: [78.4, 78.9, 79.5, 79.8, 80.4, 81.1, 81.9, 82.6, 83.2, 83.9, 84.5, 85.0, 85.6, 86.0, 86.5, 86.8],
+    events: [
+      { week: 3, kind: "drp_gained" },
+      { week: 9, kind: "hail", note: "Busy month of hail repairs" },
+    ],
   },
   {
     id: "canyon",
     name: "Canyon Creek Collision (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 175, avgRO: 4400, techs: 10, missedPerRO: 64 },
+    profile: { monthlyROs: 115, avgRO: 4200, techs: 8, missedPerRO: 64 },
     connected: ["estimating", "management", "accounting", "payroll", "partsPlatforms", "googleBusiness", "listings", "manualLog"],
     values: {
       total_gp_pct: 45,
@@ -160,12 +170,13 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     },
     // Scores like a Premier shop, but the safety gate holds the badge at Advanced.
     weekly: [83.6, 83.9, 83.7, 84.2, 84.0, 84.5, 84.6, 84.3, 84.5, 84.8, 84.7, 85.0, 84.9, 85.2, 85.1, 85.3],
+    events: [{ week: 6, kind: "drp_lost" }],
   },
   {
     id: "mesa",
     name: "Mesa Verde Auto Body (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 95, avgRO: 3900, techs: 5, missedPerRO: 141 },
+    profile: { monthlyROs: 55, avgRO: 3400, techs: 4, missedPerRO: 141 },
     connected: ["estimating", "management"],
     values: {
       touch_time: 2.4,

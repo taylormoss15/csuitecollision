@@ -20,6 +20,8 @@ export interface Provider {
   connect: ConnectMethod;
   verify?: boolean;
   note?: string;
+  /** Data feeds this provider gives us, when different from its category's `feeds`. */
+  feeds?: IntegrationId[];
 }
 
 export interface ProviderCategory {
@@ -92,7 +94,7 @@ export const PROVIDER_CATEGORIES: ProviderCategory[] = [
       { id: "adp", name: "ADP (RUN / Workforce Now)", connect: "approve", note: "ADP Marketplace" },
       { id: "paychex", name: "Paychex", connect: "approve", verify: true },
       { id: "bamboo", name: "BambooHR", connect: "oauth", verify: true },
-      { id: "qbpayroll", name: "QuickBooks Payroll", connect: "oauth", note: "Comes with the QuickBooks connection" },
+      { id: "qbpayroll", name: "QuickBooks Payroll", connect: "oauth", note: "Comes with the QuickBooks connection", feeds: ["payroll", "accounting"] },
       { id: "paylocity", name: "Paylocity", connect: "approve", verify: true },
       { id: "paycom", name: "Paycom", connect: "approve", verify: true },
       { id: "rippling", name: "Rippling", connect: "oauth", verify: true },
@@ -139,12 +141,12 @@ export const PROVIDER_CATEGORIES: ProviderCategory[] = [
     required: false,
     multi: true,
     providers: [
-      { id: "csuite_text", name: "C Suite texting (ours)", connect: "ours" },
-      { id: "google", name: "Google Business Profile", connect: "oauth" },
+      { id: "csuite_text", name: "C Suite texting (ours)", connect: "ours", feeds: ["texting", "googleBusiness", "survey"] },
+      { id: "google", name: "Google Business Profile", connect: "oauth", feeds: ["googleBusiness"] },
       { id: "podium", name: "Podium", connect: "oauth", verify: true },
       { id: "kenect", name: "Kenect", connect: "approve", verify: true },
       { id: "broadly", name: "Broadly", connect: "approve", verify: true },
-      { id: "ccc_engage", name: "Texting inside CCC ONE", connect: "approve", verify: true },
+      { id: "ccc_engage", name: "Texting inside CCC ONE", connect: "approve", verify: true, feeds: ["texting"] },
     ],
   },
   {
@@ -176,3 +178,18 @@ export const PROVIDER_CATEGORIES: ProviderCategory[] = [
     ],
   },
 ];
+
+/** Display order on the Connect step: slowest-to-tabulate first (Taylor, Dec 15). */
+export const CONNECT_ORDER = ["estimating", "management", "finance", "hr", "parts", "phones", "texting", "scans", "training"];
+
+/** Categories we start crunching first because they take longest to tabulate. */
+export const START_FIRST = ["estimating", "management"];
+
+const ALL = PROVIDER_CATEGORIES.flatMap((c) => c.providers.map((p) => ({ ...p, category: c.id })));
+export const findProvider = (id: string) => ALL.find((p) => p.id === id);
+export const findCategory = (id: string) => PROVIDER_CATEGORIES.find((c) => c.id === id);
+export const feedsOf = (providerId: string): IntegrationId[] => {
+  const p = ALL.find((x) => x.id === providerId);
+  if (!p) return [];
+  return p.feeds ?? findCategory(p.category)!.feeds;
+};

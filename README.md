@@ -109,3 +109,10 @@ that way next to the figures.
 - The modal uses the native `<dialog>`, so focus is trapped, Esc closes it and
   focus goes back to the button that opened it
 - Passes axe-core (WCAG 2 A/AA plus best practice) at desktop and mobile widths
+
+## Product app (onboarding wizard)
+
+The real product starts at `/onboarding` (sign-in, wizard, account, cron and
+Stripe webhook routes). `npm run dev` works with no setup: it uses a local
+built-in Postgres and stand-ins for email, billing and vendor connections.
+`docs/SETUP.md` lists the accounts that turn each stand-in into the real thing.
