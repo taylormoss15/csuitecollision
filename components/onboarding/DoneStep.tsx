@@ -68,10 +68,9 @@ export async function DoneStep({ ctx, db }: { ctx: Ctx; db: Db }) {
         </Card>
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-3">
-        <span className={buttonClass({ variant: "primary", className: "pointer-events-none opacity-50" })} aria-disabled="true">
-          Go to my scoreboard
-        </span>
-        <span className="text-sm text-muted">The scoreboard is the next piece we build.</span>
+        <Link href="/scorecard" className={buttonClass({ variant: "primary" })}>
+          Go to my scorecard
+        </Link>
         <Link href="/onboarding/connect" className="ml-auto text-sm underline underline-offset-2">
           Change connections
         </Link>

@@ -57,4 +57,15 @@ there by default.
 | Vendor connections (CCC, Mitchell, QuickBooks, ...) | **Stand-in.** Approval and sign-in screens are mock-ups; data is the sample shop. Real connectors are the next build, starting with CCC |
 | File uploads (BMS/EMS, QuickBooks Desktop) | **Stand-in.** We record the upload; parsing and R2 storage come with the connector |
 | MSO "pull locations from CCC enterprise" | Not built (needs CCC access). Spreadsheet upload works |
-| Scoreboard, role views, TV | Next build. The wizard ends at "You're set" |
+| Owner scorecard (`/scorecard`, sample shops at `/demo/[shop]`) | Real: score, earned level, pulse, gates, leaks, eight areas with next targets, weekly trend |
+| Role views, TV | Next build |
+
+## Browser preview (no accounts needed)
+
+`npm run preview:build` writes `browser-preview/dist`: the real pages,
+components, server actions and SQL bundled to run inside one browser tab, with
+Next's server pieces swapped for small shims (`browser-preview/shims`) and the
+database as PGlite in the browser's IndexedDB. Serve the folder with any static
+host (it's published as a private claude.ai page for review). Each viewer gets
+their own private copy of the data; "Start over" wipes it. It is for clicking
+through only: nothing is sent anywhere, and it is not how the product is hosted.

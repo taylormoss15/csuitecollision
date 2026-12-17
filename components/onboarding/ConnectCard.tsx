@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { completeConnection, devSimulate, pickProviderAt, sendConnectRequestAction, type FormState } from "@/app/onboarding/actions";
 import { findCategory, findProvider } from "@/lib/onboarding/providers";
 import { Button } from "@/components/ui/Button";
@@ -37,6 +37,7 @@ export function ConnectCard({
 }) {
   const cat = findCategory(categoryId)!;
   const router = useRouter();
+  const pathname = usePathname();
   const [pending, start] = useTransition();
   const [dialog, setDialog] = useState<null | { kind: "approve" | "file" | "send"; provider?: string }>(null);
   const dlg = useRef<HTMLDialogElement>(null);
@@ -50,7 +51,7 @@ export function ConnectCard({
     start(async () => {
       const r = await pickProviderAt(locationId, categoryId, pid);
       if ("error" in r) return;
-      if (r.next === "oauth") router.push(`${r.url}&location=${locationId}&back=${encodeURIComponent(window.location.pathname)}`);
+      if (r.next === "oauth") router.push(`${r.url}&location=${locationId}&back=${encodeURIComponent(pathname)}`);
       else if (r.next === "dialog") open({ kind: r.method, provider: pid });
       else router.refresh();
     });
