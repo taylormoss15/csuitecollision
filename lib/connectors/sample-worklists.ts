@@ -94,7 +94,7 @@ export const ROLE_WORKLIST: Record<string, keyof typeof SAMPLE_WORKLISTS> = {
 };
 
 /** Month-to-date production for the owner home (dollars and cars delivered). */
-export const SAMPLE_PRODUCTION = { workDay: 11, workDays: 21, deliveredDollars: 284_600, deliveredCars: 68, gapCars: 4, gapDollars: 31_900 };
+export const SAMPLE_PRODUCTION = { workDay: 11, workDays: 21, deliveredDollars: 172_400, deliveredCars: 41, gapCars: 4, gapDollars: 19_600 };
 
 /** This week's findings for Insights (fictional; the real ones come from the findings engine). */
 export const SAMPLE_FINDINGS: { area: string; tone: "warn" | "bad" | "ok"; title: string; body: string }[] = [
