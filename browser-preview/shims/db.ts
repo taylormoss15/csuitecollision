@@ -5,7 +5,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import m1 from "../../db/migrations/0001_schema.sql";
 import m2 from "../../db/migrations/0002_onboarding.sql";
-import m3 from "../../db/migrations/0003_dashboard.sql";
+import m4 from "../../db/migrations/0004_dashboard.sql";
 
 export interface Db {
   query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<T[]>;
@@ -15,7 +15,7 @@ export interface Db {
 const MIGRATIONS: [string, string][] = [
   ["0001_schema.sql", m1],
   ["0002_onboarding.sql", m2],
-  ["0003_dashboard.sql", m3],
+  ["0004_dashboard.sql", m4],
 ];
 
 export interface Assets {
