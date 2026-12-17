@@ -25,6 +25,10 @@ sign-in (`app/signin`, `app/auth/verify`), `app/account`, `app/welcome`,
 - The dashboard lives under `app/dashboard/**` (reads and writes in
   `lib/dashboard/service.ts`). Who sees what is `lib/access.ts`: pages and
   actions check capabilities with `requireMember(cap)` / `m.caps`, never role names.
+- The shop TV is `app/tv/[token]` (no sign-in; `display` token, see
+  `lib/tv/service.ts`) and is managed at `/dashboard/tv`. Month-to-date
+  production for both the TV and the owner home comes from `lib/tv/production.ts`.
+  The TV never shows one person's miss: targets show the team, wins first names.
 - Editable lists: `lib/onboarding/providers.ts` (systems),
   `lib/onboarding/plan-catalog.ts` (targets and data problems),
   `lib/billing/plans.ts` (plans), `lib/email/templates.ts` (email copy),

@@ -1,6 +1,13 @@
 # Platform pieces beyond onboarding
 
-## Shop TV scoreboard (`/demo/[shop]/tv`)
+## Shop TV scoreboard (`/tv/[token]`)
+
+Built Dec 2026: `app/tv/[token]` (the TV), `app/dashboard/tv` (owner/manager
+page with the link: copy, make a new link, turn off), `lib/tv/service.ts`
+(display link and board) and `lib/tv/production.ts` (month-to-date production,
+pace and cars that close the gap, shared with the owner home). Production comes
+from `repair_order` and `production_target` once the CCC connector fills them;
+until then `lib/connectors/sample-production.ts`, labelled on screen.
 
 A full-screen page for the TV on the shop floor: "look at that, we're all
 working toward it together." Reference: `preview/shop-tv.html`.

@@ -6,7 +6,8 @@ import { SampleNotice } from "@/components/onboarding/SampleNotice";
 import { Empty, Gate, Ladder, TargetCard, Tiles, WorkListCard, money } from "@/components/dashboard-app/parts";
 import { requireMember, type Member } from "@/lib/dashboard/context";
 import { lessonsOf, shopData, targetsOf, teamOf, tilesFor, type ShopData } from "@/lib/dashboard/service";
-import { ROLE_WORKLIST, SAMPLE_PRODUCTION, SAMPLE_WORKLISTS } from "@/lib/connectors/sample-worklists";
+import { ROLE_WORKLIST, SAMPLE_WORKLISTS } from "@/lib/connectors/sample-worklists";
+import { productionFor } from "@/lib/tv/production";
 import { firstName } from "@/lib/onboarding/service";
 import type { Db } from "@/lib/db";
 import { findProvider } from "@/lib/onboarding/providers";
@@ -29,10 +30,10 @@ async function OwnerHome({ db, m, shop, hi }: { db: Db; m: Member; shop: ShopDat
   const team = await teamOf(db, m.orgId);
   const broken = shop.conns.filter((c) => c.status === "needs_reconnect");
   const stalled = team.filter((t) => t.oldestUnopenedDays != null && t.oldestUnopenedDays >= 7);
-  const p = SAMPLE_PRODUCTION;
-  // Monthly production target: repair orders a month × average RO, until the shop sets its own (production_target).
-  const monthTarget = shop.profile ? shop.profile.monthlyROs * shop.profile.avgRO : null;
-  const pace = (p.deliveredDollars / p.workDay) * p.workDays;
+  // Same numbers as the shop TV (lib/tv/production.ts): production_target or monthly ROs × average RO.
+  const p = await productionFor(db, m.locationId, shop.profile);
+  const monthTarget = p.target;
+  const pace = p.pace;
   return (
     <div className="space-y-6">
       <header>
@@ -109,7 +110,7 @@ async function OwnerHome({ db, m, shop, hi }: { db: Db; m: Member; shop: ShopDat
           </div>
           <div className="mt-2 flex flex-wrap gap-8">
             <div>
-              <div className="tabular text-[1.75rem] font-medium">{money(p.deliveredDollars)}</div>
+              <div className="tabular text-[1.75rem] font-medium">{money(p.delivered)}</div>
               <div className="text-sm text-muted">delivered{monthTarget ? ` of ${money(monthTarget)}` : ""}</div>
             </div>
             <div>
@@ -120,19 +121,26 @@ async function OwnerHome({ db, m, shop, hi }: { db: Db; m: Member; shop: ShopDat
           {monthTarget && (
             <>
               <div className="relative mt-4 h-3 rounded-full bg-mist">
-                <div className="h-full rounded-full bg-green" style={{ width: `${Math.min(100, (p.deliveredDollars / monthTarget) * 100)}%` }} />
+                <div className="h-full rounded-full bg-green" style={{ width: `${Math.min(100, (p.delivered / monthTarget) * 100)}%` }} />
                 <i className="absolute -top-1.5 h-6 w-[3px] rounded bg-ink" style={{ left: `${(p.workDay / p.workDays) * 100}%` }} title="Where you should be today" />
               </div>
-              <p className="mt-2 text-sm">
-                <b>On pace for {money(pace)}</b>
-                {pace < monthTarget ? `, ${money(monthTarget - pace)} short.` : ", ahead of target."} The marker is where you should be today.
-              </p>
+              {pace != null && (
+                <p className="mt-2 text-sm">
+                  <b>On pace for {money(pace)}</b>
+                  {pace < monthTarget ? `, ${money(monthTarget - pace)} short.` : ", ahead of target."} The marker is where you should be today.
+                </p>
+              )}
             </>
           )}
           <p className="mt-1 text-sm text-muted">
-            {p.gapCars} open repair orders worth {money(p.gapDollars)} can close the gap.
+            {p.gap != null && p.gap > 0 && p.cars.length > 0 && `${p.cars.length} open repair orders worth ${money(p.carsTotal)} can close the gap. `}
+            {m.caps.has("plan_edit") && (
+              <Link href="/dashboard/tv" className="underline underline-offset-2">
+                Put it on the shop TV
+              </Link>
+            )}
           </p>
-          <SampleTag wrap className="mt-2" label="Sample production until the management system is connected" />
+          {p.sample && <SampleTag wrap className="mt-2" label="Sample production until the management system is connected" />}
         </Card>
         <Card>
           <div className="flex items-baseline justify-between gap-2">

@@ -93,9 +93,6 @@ export const ROLE_WORKLIST: Record<string, keyof typeof SAMPLE_WORKLISTS> = {
   painter: "hours",
 };
 
-/** Month-to-date production for the owner home (dollars and cars delivered). */
-export const SAMPLE_PRODUCTION = { workDay: 11, workDays: 21, deliveredDollars: 172_400, deliveredCars: 41, gapCars: 4, gapDollars: 19_600 };
-
 /** This week's findings for Insights (fictional; the real ones come from the findings engine). */
 export const SAMPLE_FINDINGS: { area: string; tone: "warn" | "bad" | "ok"; title: string; body: string }[] = [
   { area: "Estimating", tone: "warn", title: "One estimator writes most of the late supplements", body: "Supplement ratio after blueprint ranges from 11% to 22% across your three estimators. Top shops run under 5%. Pairing the highest with the lowest on teardown for two weeks is the cheapest fix." },

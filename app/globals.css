@@ -5,6 +5,9 @@
  * Every colour, radius and type token used by the site is defined here and
  * exposed to Tailwind as utilities (bg-ink, text-muted, rounded-card, ...).
  */
+/* Shop TV: three columns on any landscape screen 900px or wider (TV browsers often report 960×540). */
+@custom-variant tv-wide (@media (min-width: 900px) and (orientation: landscape));
+
 @theme {
   /* Brand colour */
   --color-green: #a3f550;        /* Electric Green: fills, CTAs, data. Never text on white. */

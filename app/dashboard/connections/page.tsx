@@ -57,7 +57,12 @@ export default async function Connections() {
         </Card>
         <Card>
           <H2>Shop TV</H2>
-          <p className="mt-1 text-sm">A read-only scoreboard link for the shop-floor TV. Coming with the TV build.</p>
+          <p className="mt-1 text-sm">A read-only scoreboard link for the shop-floor TV: score, targets, production pace and wins.</p>
+          {m.caps.has("plan_edit") && (
+            <Link href="/dashboard/tv" className="mt-2 inline-block text-sm underline underline-offset-2">
+              Get the TV link
+            </Link>
+          )}
         </Card>
       </section>
     </div>

@@ -32,6 +32,8 @@ import DashConnections from "@/app/dashboard/connections/page";
 import DashLocations from "@/app/dashboard/locations/page";
 import DashAccess from "@/app/dashboard/access/page";
 import DevTeam from "@/app/dev/team/page";
+import DashTv from "@/app/dashboard/tv/page";
+import ShopTv from "@/app/tv/[token]/page";
 
 type Page = (p: { params: Promise<Record<string, string>>; searchParams: Promise<Record<string, string>> }) => unknown;
 
@@ -49,10 +51,11 @@ function route(path: string): { page: Page; params: Record<string, string>; layo
   if (a === "dev" && b === "outbox") return { page: Outbox as unknown as Page, params: {} };
   if (a === "scorecard") return { page: Scorecard as unknown as Page, params: {} };
   if (a === "dashboard") {
-    const pages: Record<string, unknown> = { "": DashHome, scores: DashScores, plan: DashPlan, insights: DashInsights, team: DashTeam, lessons: DashLessons, connections: DashConnections, locations: DashLocations, access: DashAccess };
+    const pages: Record<string, unknown> = { "": DashHome, scores: DashScores, plan: DashPlan, insights: DashInsights, team: DashTeam, lessons: DashLessons, connections: DashConnections, locations: DashLocations, access: DashAccess, tv: DashTv };
     const pg = pages[b ?? ""];
     return pg ? { page: pg as Page, params: {}, layout: DashboardLayout as never } : null;
   }
+  if (a === "tv" && b) return { page: ShopTv as unknown as Page, params: { token: b } };
   if (a === "dev" && b === "team") return { page: DevTeam as unknown as Page, params: {} };
   if (a === "demo") return { page: DemoShop as unknown as Page, params: { shop: b ?? "ridgeline" } };
   return null;
@@ -164,6 +167,7 @@ function PreviewBar() {
         {link("/scorecard", "My scorecard")}
         {link("/dashboard", "Dashboard")}
         {link("/dev/team", "View as role")}
+        {link("/dashboard/tv", "Shop TV")}
         {link("/demo", "Sample scorecards")}
         {link("/dev/outbox", "Emails")}
         <button

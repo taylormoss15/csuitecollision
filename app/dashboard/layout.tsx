@@ -23,6 +23,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     ...(m.caps.has("insights") ? [{ href: "/dashboard/insights", label: "Insights", tag: m.paid ? undefined : "Locked" }] : []),
     ...(m.caps.has("team_numbers") ? [{ href: "/dashboard/team", label: "Team" }] : []),
     { href: "/dashboard/lessons", label: "My lessons" },
+    ...(m.caps.has("plan_edit") ? [{ href: "/dashboard/tv", label: "Shop TV" }] : []),
     ...(m.caps.has("connections") ? [{ href: "/dashboard/connections", label: "Connections" }] : []),
     { href: "/dashboard/access", label: "Who sees what", divider: true },
     ...(m.role === "owner" ? [{ href: "/scorecard", label: "Full scorecard" }] : []),
