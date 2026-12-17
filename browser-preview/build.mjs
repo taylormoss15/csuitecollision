@@ -76,7 +76,7 @@ writeFileSync(
   `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C Suite Collision app preview</title>
-<meta name="claude:search" content="A clickable preview of the C Suite Collision product app for collision repair shops. Walk through the onboarding wizard (connect systems, guess where you rank, invite the team, see what the data says, start a free month, pick targets) then open the owner scorecard and the dashboard, and view it as each role on the team. Runs entirely in the browser with sample data.">
+<meta name="claude:search" content="A clickable preview of the C Suite Collision product app for collision repair shops. Walk through the onboarding wizard (connect systems, guess where you rank, invite the team, see what the data says, start a free month, pick targets) then open the owner scorecard and the dashboard, view it as each role on the team, and open the shop-floor TV scoreboard. Runs entirely in the browser with sample data.">
 <link rel="stylesheet" href="app.css"></head>
 <body><div id="root"></div><script type="module" src="app.js"></script></body></html>
 `,
