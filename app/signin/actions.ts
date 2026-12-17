@@ -12,7 +12,7 @@ export async function requestLink(_: unknown, form: FormData): Promise<{ message
   const db = await getDb();
   const [p] = await db.query<{ id: string; name: string | null; email: string }>("select id, name, email from person where email = $1", [email]);
   if (p) {
-    const link = await createLinkToken(db, { personId: p.id, purpose: "login", next: "/onboarding" });
+    const link = await createLinkToken(db, { personId: p.id, purpose: "login", next: "/dashboard" });
     await sendEmail(db, { to: p.email, personId: p.id, template: { name: "magic_link", firstName: firstName(p), link } });
   }
   return generic; // same answer either way, so the form can't be used to find out who has an account

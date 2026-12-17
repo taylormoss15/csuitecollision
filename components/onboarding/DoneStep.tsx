@@ -68,8 +68,11 @@ export async function DoneStep({ ctx, db }: { ctx: Ctx; db: Db }) {
         </Card>
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-3">
-        <Link href="/scorecard" className={buttonClass({ variant: "primary" })}>
-          Go to my scorecard
+        <Link href="/dashboard" className={buttonClass({ variant: "primary" })}>
+          Open my dashboard
+        </Link>
+        <Link href="/scorecard" className={buttonClass({ variant: "secondary" })}>
+          See my scorecard
         </Link>
         <Link href="/onboarding/connect" className="ml-auto text-sm underline underline-offset-2">
           Change connections

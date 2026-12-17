@@ -504,7 +504,7 @@ export async function invitePerson(
     );
     return { personId: p.id, inviteId: inv.id };
   });
-  const link = await createLinkToken(db, { personId, purpose: "invite", inviteId, locationId, next: "/welcome" });
+  const link = await createLinkToken(db, { personId, purpose: "invite", inviteId, locationId, next: "/dashboard" });
   // invite.token_hash mirrors the auth_token hash so the invite row stands on its own.
   await db.query("update invite set token_hash = (select token_hash from auth_token where invite_id = $1 order by created_at desc limit 1) where id = $1", [inviteId]);
   await sendEmail(db, {

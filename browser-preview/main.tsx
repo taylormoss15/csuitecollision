@@ -21,6 +21,17 @@ import ConnectOne from "@/app/connect/[category]/page";
 import Outbox from "@/app/dev/outbox/page";
 import Scorecard from "@/app/scorecard/page";
 import DemoShop from "@/app/demo/[shop]/page";
+import DashboardLayout from "@/app/dashboard/layout";
+import DashHome from "@/app/dashboard/page";
+import DashScores from "@/app/dashboard/scores/page";
+import DashPlan from "@/app/dashboard/plan/page";
+import DashInsights from "@/app/dashboard/insights/page";
+import DashTeam from "@/app/dashboard/team/page";
+import DashLessons from "@/app/dashboard/lessons/page";
+import DashConnections from "@/app/dashboard/connections/page";
+import DashLocations from "@/app/dashboard/locations/page";
+import DashAccess from "@/app/dashboard/access/page";
+import DevTeam from "@/app/dev/team/page";
 
 type Page = (p: { params: Promise<Record<string, string>>; searchParams: Promise<Record<string, string>> }) => unknown;
 
@@ -37,6 +48,12 @@ function route(path: string): { page: Page; params: Record<string, string>; layo
   if (a === "connect" && b) return { page: ConnectOne as unknown as Page, params: { category: b } };
   if (a === "dev" && b === "outbox") return { page: Outbox as unknown as Page, params: {} };
   if (a === "scorecard") return { page: Scorecard as unknown as Page, params: {} };
+  if (a === "dashboard") {
+    const pages: Record<string, unknown> = { "": DashHome, scores: DashScores, plan: DashPlan, insights: DashInsights, team: DashTeam, lessons: DashLessons, connections: DashConnections, locations: DashLocations, access: DashAccess };
+    const pg = pages[b ?? ""];
+    return pg ? { page: pg as Page, params: {}, layout: DashboardLayout as never } : null;
+  }
+  if (a === "dev" && b === "team") return { page: DevTeam as unknown as Page, params: {} };
   if (a === "demo") return { page: DemoShop as unknown as Page, params: { shop: b ?? "ridgeline" } };
   return null;
 }
@@ -145,6 +162,8 @@ function PreviewBar() {
         <b className="text-green-dark">Preview</b>
         {link("/onboarding", "Wizard")}
         {link("/scorecard", "My scorecard")}
+        {link("/dashboard", "Dashboard")}
+        {link("/dev/team", "View as role")}
         {link("/demo", "Sample scorecards")}
         {link("/dev/outbox", "Emails")}
         <button
