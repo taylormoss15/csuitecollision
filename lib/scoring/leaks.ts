@@ -138,6 +138,11 @@ export function leaksFor(values: Partial<Record<string, number | null>>, profile
   }).sort((a, b) => b.monthly - a.monthly);
 }
 
+/** True when the money model can price a move on this metric. */
+export function hasLeakModel(metricId: string): boolean {
+  return LEAKS.some((x) => x.metricId === metricId);
+}
+
 /** Dollars a month a move from `from` to `to` is worth under the leak model. */
 export function targetValue(metricId: string, from: number, to: number, profile: ShopProfile): number {
   const l = LEAKS.find((x) => x.metricId === metricId);

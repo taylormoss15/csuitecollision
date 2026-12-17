@@ -15,6 +15,7 @@ import { availableFeeds } from "@/lib/onboarding/coverage";
 import { listConnections, metricValues, profileOf, type ConnRow } from "@/lib/onboarding/service";
 import { suggestTargets, type Suggestion } from "@/lib/onboarding/targets";
 import { MAX_TARGETS } from "@/lib/onboarding/plan-catalog";
+import { hiddenMetrics } from "@/lib/admin/hidden";
 import { GRANTABLE, type MemberRole } from "@/lib/access";
 import { HELP, type HelpDef } from "./help-catalog";
 import type { Member } from "./context";
@@ -40,7 +41,7 @@ export async function shopData(db: Db, locationId: string, name: string): Promis
     scoreHistory(db, locationId),
   ]);
   const model = buildScorecard({ name, sample: false, values, profile, weekly: history, feeds: availableFeeds(conns) });
-  return { model, profile, values, conns, suggestions: suggestTargets(values, profile) };
+  return { model, profile, values, conns, suggestions: suggestTargets(values, profile, { hidden: await hiddenMetrics(db, locationId) }) };
 }
 
 export async function scoreHistory(db: Db, locationId: string): Promise<number[]> {
@@ -185,7 +186,7 @@ export async function setStepDone(db: Db, m: Member, itemId: string, done: boole
 export async function addTarget(db: Db, m: Member, metricId: string): Promise<string | null> {
   const values = await metricValues(db, m.locationId);
   const profile = await profileOf(db, m.locationId);
-  const s = suggestTargets(values, profile).find((x) => x.metricId === metricId);
+  const s = suggestTargets(values, profile, { hidden: await hiddenMetrics(db, m.locationId) }).find((x) => x.metricId === metricId);
   if (!s) return "That target isn't available.";
   return db.tx(async (t) => {
     const [{ n }] = await t.query<{ n: number }>("select count(*)::int as n from target where location_id = $1 and status = 'active'", [m.locationId]);
@@ -202,7 +203,8 @@ export async function addTarget(db: Db, m: Member, metricId: string): Promise<st
       [m.locationId, s.metricId, s.from, s.to, owner[0]?.id ?? null, s.owner, s.monthly * 100],
     );
     const items: [string, string, number][] = [
-      ["train", `Train: "${s.lesson}" for ${s.ownerLabel.toLowerCase()}`, 30],
+      ...s.steps.map((x): [string, string, number] => ["process", x, 30]),
+      ["train", `Train: "${s.lesson}" (${s.trainingSource}) for ${s.ownerLabel.toLowerCase()}`, 30],
       ["target", `Check-in: ${s.metricName} halfway to ${s.toText}`, 60],
       ["target", `Target: ${s.metricName} at ${s.toText}`, 90],
     ];

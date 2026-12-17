@@ -3,12 +3,14 @@ import { getDb } from "@/lib/db";
 import { timingSafeEqual } from "@/lib/crypto";
 import { sendDueReminders } from "@/lib/billing";
 import { getCtx, refreshProgress } from "@/lib/onboarding/service";
+import { runDataChecks } from "@/lib/admin/service";
 
 /**
  * Scheduled work. Call every 5 minutes with `Authorization: Bearer $CRON_SECRET`
  * (a Cloudflare Cron Trigger or any scheduler). It:
  *  - finishes due data syncs, scores shops that are ready and emails "your score is ready"
  *  - sends the free-month reminder 3 business days before the first charge
+ *  - runs the admin data checks (out-of-range numbers, jumps, stale connections, thin samples)
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
@@ -30,5 +32,6 @@ export async function GET(req: Request) {
     if (r.ready) scored++;
   }
   const reminders = await sendDueReminders(db);
-  return NextResponse.json({ ok: true, checked: owners.length, scored, reminders });
+  const checks = await runDataChecks(db, null);
+  return NextResponse.json({ ok: true, checked: owners.length, scored, reminders, dataIssuesOpened: checks.opened });
 }

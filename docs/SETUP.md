@@ -21,6 +21,8 @@ With no `DATABASE_URL`, it uses a built-in Postgres (PGlite) saved in
   teammate sees.
 - **View as role** (`/dev/team`): "Finish setup with sample data" skips the
   wizard, and "View as" signs you in as each sample teammate to see their screen.
+- **Admin console** (`/admin`): start with `STAFF_EMAILS=you@example.com npm run dev`,
+  sign in at `/signin` with that address and open the link from the dev outbox.
 - **Simulate buttons**: "approval comes through" (CCC, Mitchell, PartsTrader),
   "sign-in expires" (to see the reconnect card), "finish crunching now".
 
@@ -33,6 +35,7 @@ Ridgeline sample shop's numbers. Every screen that shows them says so.
 |---|---|---|---|
 | 1 | **Neon** (neon.com, Launch plan, region AWS us-east-1) | The real database | Create a project, then in Cloudflare → Hyperdrive → Create, paste Neon's connection string. Add the Hyperdrive id to `wrangler.jsonc` (commented example there). Run `DATABASE_URL=<neon url> npm run db:migrate` once. |
 | 2 | **Cloudflare Worker secrets** (you already have the Worker) | Signing and encryption | `APP_SECRET`: any long random string (`openssl rand -base64 48`). `APP_URL`: the app's public URL. `CRON_SECRET`: another random string. |
+| 2b | **Staff list** | Who can open the admin console (`/admin`) | Worker secret `STAFF_EMAILS`: comma-separated emails of the first admins (for example Taylor and Mike). More staff can then be added on the admin Staff page. Anyone else gets a 404 at `/admin`. |
 | 3 | **Cloudflare Cron Trigger** (or any scheduler) | "Your score is ready" emails and the free-month reminder | Every 5 minutes: `GET /api/cron` with header `Authorization: Bearer <CRON_SECRET>`. |
 | 4 | **Resend** (you have it for the lead form) | Real emails: sign-in links, invites, score ready, billing | `RESEND_API_KEY` (already set for leads), `APP_EMAIL_FROM` from your verified domain. Add Resend's webhook → `/api/hooks/resend` later for opens and bounces. |
 | 5 | **Stripe** | Card capture for the free month, charges, one-click cancel | Create two Products with monthly Prices (C-Suite $499; MSO $399 per location, quantity = locations). Set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_CSUITE`, `STRIPE_PRICE_MSO`. Add a webhook to `/api/hooks/stripe` for `customer.subscription.*` and `invoice.*`, and set `STRIPE_WEBHOOK_SECRET`. Turn **off** Stripe's own "trial ending" email, since we send ours 3 business days before. |
@@ -61,6 +64,7 @@ there by default.
 | MSO "pull locations from CCC enterprise" | Not built (needs CCC access). Spreadsheet upload works |
 | Owner scorecard (`/scorecard`, sample shops at `/demo/[shop]`) | Real: score, earned level, pulse, gates, leaks, eight areas with next targets, weekly trend |
 | Dashboard (`/dashboard`): owner home, a screen per role, scores, action plan, insights, team, lessons, connections, all-locations roll-up, "who sees what" | Real: role access (`lib/access.ts`) plus per-person extras the owner switches on, targets and tickable steps, adding targets, outside-help requests, lesson status, activity. **Stand-in:** the work lists on role screens (stalled cars, checker queue, credits, customers to update, short-pays, tech hours), month-to-date production and weekly findings come from `lib/connectors/sample-worklists.ts` and are labelled until the connectors land |
+| Admin console (`/admin`, staff only) | Real: review queue of flagged action items and data problems, per-shop review (looks right / hide an item from a shop), scoring engine drafts with a live re-score preview and versioned publish (every shop is re-scored; old snapshots keep their version), action-item rules (add, edit, delete; training source, lesson link, steps to resolve; levels-up, max items, minimum $, "too big" flag), data problems (send fix steps or offer expert setup with an editable preset message, note from us, staff note; hold a number out of the score; mark fixed), setup experts with pricing and message presets, normal ranges, staff list. Data checks also run from the cron. **Placeholders:** expert prices and who handles what. Shop feedback ("doesn't fit us") isn't collected yet |
 | Shop TV | Next build |
 
 ## Browser preview (no accounts needed)

@@ -37,6 +37,14 @@ async function workerContext(): Promise<{ url: string | null; ctx: object } | nu
 }
 
 export async function getDb(): Promise<Db> {
+  const db = await openDb();
+  // Pick up scoring and action-item rules published in the admin console (cheap, at most every 30 s).
+  const { refreshLiveConfig } = await import("@/lib/scoring/live");
+  await refreshLiveConfig(db);
+  return db;
+}
+
+async function openDb(): Promise<Db> {
   const w = await workerContext();
   if (w) {
     // Workers can't share a socket between requests. Hyperdrive pools the real
