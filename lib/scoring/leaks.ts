@@ -7,7 +7,8 @@
  * A leak is a function of the metric's value, so the dollars a target is worth
  * = leak(from) − leak(to).
  */
-import type { Role } from "./config";
+import { LEVELS, METRICS, type Role } from "./config";
+import { levelThresholds, scoreMetric } from "./engine";
 
 export const LEAK_MODEL_VERSION = 1;
 
@@ -143,3 +144,43 @@ export function targetValue(metricId: string, from: number, to: number, profile:
   if (!l) return 0;
   return Math.max(0, Math.round(l.monthly(from, profile, from) - l.monthly(to, profile, from)));
 }
+
+/** One rung on the way to fixing a metric: reach `to` (the line for `level`) and recover `monthly` $/mo vs today. */
+export interface MetricStep {
+  level: string;
+  to: number;
+  /** Dollars a month recovered vs today; null when the metric has no leak model. */
+  monthly: number | null;
+}
+
+/**
+ * The level lines above a metric's current value, next level first, each with
+ * the dollars a month it is worth. Stops once the leak is fully closed, so a
+ * shop sees "24% → 25% is worth $1.6k" before "→ 32% is worth $12.6k".
+ */
+export function metricSteps(metricId: string, value: number, profile: ShopProfile | null): MetricStep[] {
+  const m = METRICS.find((x) => x.id === metricId);
+  if (!m) return [];
+  const score = scoreMetric(value, m.anchors);
+  const leak = LEAKS.find((l) => l.metricId === metricId);
+  const better = levelThresholds(m)
+    .filter((t) => (LEVELS.find((l) => l.name === t.level)!.min > score))
+    .reverse(); // next level first
+  const out: MetricStep[] = [];
+  let last = -1;
+  for (const t of better) {
+    const to = Math.round(t.value * 10) / 10;
+    if (!leak || !profile) {
+      out.push({ level: t.level, to, monthly: null });
+      continue;
+    }
+    const monthly = targetValue(metricId, value, to, profile);
+    if (monthly <= last) break; // leak already closed at the previous rung
+    out.push({ level: t.level, to, monthly });
+    last = monthly;
+  }
+  return out;
+}
+
+/** Monthly sales the leak model assumes for a shop. */
+export const monthlySales = sales;

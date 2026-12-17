@@ -11,6 +11,9 @@ import { getSubscription, hasPaidAccess } from "@/lib/billing";
 import { buildScorecard } from "@/lib/scorecard";
 import { CONFIG_VERSION } from "@/lib/scoring/config";
 import { appEnv } from "@/lib/app-env";
+import { listEvents } from "@/lib/event-store";
+import { EventForm } from "@/components/scorecard/EventForm";
+import { removeEventAction } from "./actions";
 
 export const metadata: Metadata = { title: "Scorecard", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -19,14 +22,15 @@ export const dynamic = "force-dynamic";
 export default async function Scorecard() {
   const { db, ctx } = await optionalCtx();
   if (!ctx) redirect("/signin");
-  const [values, profile, conns, sub] = await Promise.all([
+  const [values, profile, conns, sub, events] = await Promise.all([
     metricValues(db, ctx.locationId),
     profileOf(db, ctx.locationId),
     listConnections(db, ctx.locationId),
     getSubscription(db, ctx.orgId),
+    listEvents(db, ctx.locationId),
   ]);
-  const history = await db.query<{ overall: string }>(
-    `select overall::text from score_snapshot where location_id = $1 and config_version = $2 and overall is not null order by as_of`,
+  const history = await db.query<{ overall: string; on: string }>(
+    `select overall::text, to_char(as_of, 'YYYY-MM-DD') as "on" from score_snapshot where location_id = $1 and config_version = $2 and overall is not null order by as_of`,
     [ctx.locationId, CONFIG_VERSION],
   );
   const m = buildScorecard({
@@ -35,6 +39,8 @@ export default async function Scorecard() {
     values,
     profile,
     weekly: history.map((h) => Number(h.overall)),
+    weekDates: history.map((h) => h.on),
+    events,
     feeds: availableFeeds(conns),
   });
   return (
@@ -58,7 +64,10 @@ export default async function Scorecard() {
       />
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-8">
         <SampleNotice className="mb-4" />
-        <ScorecardView m={m} paid={hasPaidAccess(sub)} connectHref="/onboarding/connect" upgradeHref="/onboarding/trial" />
+        <ScorecardView m={m} paid={hasPaidAccess(sub)} connectHref="/onboarding/connect" upgradeHref="/onboarding/trial"
+          eventForm={<EventForm today={new Date().toISOString().slice(0, 10)} />}
+          removeEventAction={removeEventAction}
+        />
       </main>
     </div>
   );
