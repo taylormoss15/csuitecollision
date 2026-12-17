@@ -5,6 +5,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import m1 from "../../db/migrations/0001_schema.sql";
 import m2 from "../../db/migrations/0002_onboarding.sql";
+import m3 from "../../db/migrations/0003_location_event.sql";
 import m4 from "../../db/migrations/0004_dashboard.sql";
 
 export interface Db {
@@ -15,6 +16,7 @@ export interface Db {
 const MIGRATIONS: [string, string][] = [
   ["0001_schema.sql", m1],
   ["0002_onboarding.sql", m2],
+  ["0003_location_event.sql", m3],
   ["0004_dashboard.sql", m4],
 ];
 

@@ -15,6 +15,12 @@ export default async function DemoShop({ params }: { params: Promise<{ shop: str
   const { shop } = await params;
   const s = SAMPLE_SHOPS.find((x) => x.id === shop);
   if (!s) notFound();
+  const today = new Date().toISOString().slice(0, 10);
+  const weekOn = (week: number) => {
+    const d = new Date(`${today}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - 7 * (s.weekly.length - 1 - week));
+    return d.toISOString().slice(0, 10);
+  };
   const m = buildScorecard({
     name: s.name,
     city: s.city,
@@ -22,6 +28,8 @@ export default async function DemoShop({ params }: { params: Promise<{ shop: str
     values: s.values,
     profile: s.profile,
     weekly: s.weekly,
+    today,
+    events: (s.events ?? []).map((e) => ({ on: weekOn(e.week), kind: e.kind, note: e.note })),
     feeds: new Set([...s.connected, ...ALWAYS_ON]),
   });
   return (
