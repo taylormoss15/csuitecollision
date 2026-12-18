@@ -19,7 +19,7 @@ export const appEnv = {
   emailMode: (): "resend" | "stub" => (process.env.RESEND_API_KEY ? "resend" : "stub"),
   emailFrom: () => process.env.APP_EMAIL_FROM || "C Suite Collision <hello@csuitecollision.com>",
   teamEmail: () => process.env.LEAD_EMAIL_TO || "team@csuitecollision.com",
-  /** Billing goes through Stripe when its key is set; otherwise a sample card starts the free month. */
+  /** Billing goes through Stripe when its key is set; otherwise a sample card starts the free trial. */
   billingMode: (): "stripe" | "stub" => (process.env.STRIPE_SECRET_KEY ? "stripe" : "stub"),
   /**
    * Dev tools: the email outbox page and the "simulate" buttons (approval comes

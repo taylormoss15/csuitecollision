@@ -82,7 +82,7 @@ export async function seedSampleTeam(db: Db, orgId: string, locationId: string, 
 /**
  * Development only: finish the owner's setup in one step with the stand-in
  * connectors (CCC estimating and repair workflow, QuickBooks, Gusto), score it,
- * save the top three targets and data fixes, and start the free month.
+ * save the top three targets and data fixes, and start the free trial.
  */
 export async function finishSampleSetup(db: Db, person: Person) {
   const ctx = await getCtx(db, person);

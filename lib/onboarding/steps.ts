@@ -5,7 +5,7 @@ export const STEPS = [
   { id: "rank", label: "Where you rank" },
   { id: "team", label: "Your team" },
   { id: "found", label: "What we found" },
-  { id: "trial", label: "Start free month" },
+  { id: "trial", label: "Start free trial" },
   { id: "targets", label: "First targets" },
   { id: "done", label: "You're set" },
 ] as const;

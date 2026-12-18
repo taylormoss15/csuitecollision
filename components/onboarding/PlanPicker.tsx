@@ -6,19 +6,28 @@ import { fmtMoney, type Plan, type PlanId } from "@/lib/billing/plans";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
+/** One plan's terms for this shop, worked out on the server. */
+export interface Offer {
+  pilot: boolean;
+  unitCents: number;
+  monthlyCents: number;
+  standardCents: number;
+  trialLabel: string;
+  reminderOn: string;
+  firstChargeOn: string;
+}
+
 export function PlanPicker({
   plans,
+  offers,
   defaultPlan,
   locations,
-  reminderOn,
-  firstChargeOn,
   stripe,
 }: {
   plans: Plan[];
+  offers: Record<string, Offer>;
   defaultPlan: PlanId;
   locations: number;
-  reminderOn: string;
-  firstChargeOn: string;
   stripe: boolean;
 }) {
   const [plan, setPlan] = useState<PlanId>(defaultPlan);
@@ -26,7 +35,8 @@ export function PlanPicker({
   const [pending, start] = useTransition();
   const router = useRouter();
   const p = plans.find((x) => x.id === plan)!;
-  const amount = p.priceCents * (p.perLocation ? locations : 1);
+  const o = offers[p.id];
+  const amount = o.monthlyCents;
 
   return (
     <>
@@ -46,9 +56,14 @@ export function PlanPicker({
             {x.recommended && <span className="absolute right-4 top-4 rounded-full bg-green px-2 py-0.5 text-xs font-medium text-ink">Recommended</span>}
             <b className="text-lg">{x.name}</b>
             <span className="tabular text-2xl font-medium">
-              {fmtMoney(x.priceCents)}
+              {fmtMoney(offers[x.id].unitCents)}
               <span className="text-sm font-normal text-muted">{x.per}</span>
             </span>
+            {offers[x.id].pilot && (
+              <span className="text-sm text-muted">
+                Pilot price. Standard <s>{fmtMoney(offers[x.id].standardCents)}{x.per}</s>. First {offers[x.id].trialLabel.replace(/ free/, "")} free.
+              </span>
+            )}
             <ul className="list-disc space-y-1 pl-5 text-sm">
               {x.lines.map((l) => (
                 <li key={l}>{l}</li>
@@ -63,14 +78,14 @@ export function PlanPicker({
           <ol className="mt-6 grid gap-3 md:grid-cols-3">
             <li className="rounded-card bg-mist p-4">
               <b>Today</b>
-              <div className="text-sm">Free month starts. Full plan unlocked. $0 charged.</div>
+              <div className="text-sm">{o.trialLabel[0].toUpperCase() + o.trialLabel.slice(1)} start{/months/.test(o.trialLabel) ? "" : "s"}. Full plan unlocked. $0 charged.</div>
             </li>
             <li className="rounded-card bg-mist p-4">
-              <b>{reminderOn}</b>
+              <b>{o.reminderOn}</b>
               <div className="text-sm">Reminder email: your first bill is in 3 business days.</div>
             </li>
             <li className="rounded-card bg-mist p-4">
-              <b>{firstChargeOn}</b>
+              <b>{o.firstChargeOn}</b>
               <div className="text-sm">
                 First charge: {fmtMoney(amount)}/mo{p.perLocation ? ` (${locations} location${locations === 1 ? "" : "s"})` : ""}. Cancel before then and pay
                 nothing.
@@ -91,7 +106,7 @@ export function PlanPicker({
                 })
               }
             >
-              {stripe ? "Add a card and start free month" : "Use a test card and start free month"}
+              {stripe ? `Add a card and start ${o.trialLabel}` : `Use a test card and start ${o.trialLabel}`}
             </Button>
             <span className="text-sm text-muted">
               {stripe ? "You'll add your card on Stripe's secure page. We never see the number." : "Test mode: no card is collected and nothing is charged."}

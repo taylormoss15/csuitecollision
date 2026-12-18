@@ -15,10 +15,10 @@ export async function TargetsStep({ ctx, db }: { ctx: Ctx; db: Db }) {
   if (!paid) {
     return (
       <>
-        <PageTitle title="Your plan is locked" lede="Targets, owners and lessons come with the free month. Your score and top leak stay free." />
+        <PageTitle title="Your plan is locked" lede="Targets, owners and lessons come with the free trial. Your score and top leak stay free." />
         <div className="flex flex-wrap gap-3">
           <Link href="/onboarding/trial" className={buttonClass({ variant: "green" })}>
-            Start your free month
+            Start your free trial
           </Link>
           <form action={finishPlanAction}>
             <button type="submit" className={buttonClass({ variant: "secondary" })}>

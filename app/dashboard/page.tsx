@@ -96,7 +96,7 @@ async function OwnerHome({ db, m, shop, hi }: { db: Db; m: Member; shop: ShopDat
               );
             })}
           </ol>
-          {!m.paid && model.leaks.length > 1 && <p className="mt-2 text-sm text-green">The free scorecard shows your top leak. Start the free month to see the rest and get a plan for each.</p>}
+          {!m.paid && model.leaks.length > 1 && <p className="mt-2 text-sm text-green">The free scorecard shows your top leak. Start the free trial to see the rest and get a plan for each.</p>}
         </div>
       </section>
 
@@ -250,7 +250,7 @@ async function RoleHome({ db, m, shop, hi }: { db: Db; m: Member; shop: ShopData
           )}
         </p>
       </header>
-      <Gate paid={m.paid} canUpgrade={m.caps.has("billing")} title="Team screens come with C-Suite" body="On the free scorecard only the owner signs in. Ask the owner to start the free month to turn on your screen.">
+      <Gate paid={m.paid} canUpgrade={m.caps.has("billing")} title="Team screens come with C-Suite" body="On the free scorecard only the owner signs in. Ask the owner to start the free trial to turn on your screen.">
         <div className="space-y-6">
           {m.role !== "tech" && m.role !== "painter" && <Tiles tiles={tiles} />}
           {list && <WorkListCard list={list} />}

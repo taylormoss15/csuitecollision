@@ -8,6 +8,7 @@ import { logActivity } from "@/lib/activity";
 import { sendEmail } from "@/lib/email";
 import { createLinkToken, membershipsOf, type Person } from "@/lib/auth";
 import { appEnv } from "@/lib/app-env";
+import { PILOT } from "@/lib/billing/plans";
 import { AREAS, CONFIG_VERSION, LEVELS, METRICS, RULES } from "@/lib/scoring/config";
 import { scoreShop, type ShopResult } from "@/lib/scoring/engine";
 import { leaksFor, LEAK_MODEL_VERSION, type ShopProfile } from "@/lib/scoring/leaks";
@@ -149,7 +150,7 @@ export async function createAccount(db: Db, i: AccountInput) {
       [i.name.trim(), email],
     );
     await t.query("insert into membership (person_id, org_id, location_id, role) values ($1, $2, null, 'owner')", [person.id, org.id]);
-    await t.query("insert into subscription (org_id, plan, status) values ($1, 'scorecard_free', 'free')", [org.id]);
+    await t.query("insert into subscription (org_id, plan, status, pilot, free_months) values ($1, 'scorecard_free', 'free', $2, $3)", [org.id, PILOT.open, PILOT.defaultFreeMonths]);
     await t.query("insert into onboarding (org_id, location_id, step, started_by) values ($1, $2, 'business', $3)", [org.id, loc.id, person.id]);
     // Training: the C Suite LMS is on by default.
     await t.query(

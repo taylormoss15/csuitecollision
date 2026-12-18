@@ -7,7 +7,9 @@ import { listExperts, listIssues, listLocations, reviewShop } from "@/lib/admin/
 import { Card, Chip, H2, PageTitle } from "@/components/app/ui";
 import { buttonClass } from "@/components/ui/Button";
 import { IssueCard } from "@/components/admin/IssueCard";
-import { decideRecAction } from "../../actions";
+import { decideRecAction, setPilotAction } from "../../actions";
+import { getSubscription, termsOf } from "@/lib/billing";
+import { fmtDate, fmtMoney, PILOT, planById, priceFor } from "@/lib/billing/plans";
 
 export const metadata: Metadata = { title: "Shop" };
 
@@ -16,7 +18,10 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
   const { db } = await requireStaff();
   const loc = (await listLocations(db)).find((l) => l.id === id);
   if (!loc) notFound();
-  const [s, issues, experts] = await Promise.all([reviewShop(db, loc), listIssues(db, { locationId: id }), listExperts(db)]);
+  const [s, issues, experts, sub] = await Promise.all([reviewShop(db, loc), listIssues(db, { locationId: id }), listExperts(db), getSubscription(db, loc.org_id)]);
+  const terms = termsOf(sub);
+  const csuite = planById("csuite")!;
+  const months = Array.from({ length: PILOT.maxFreeMonths - PILOT.minFreeMonths + 1 }, (_, k) => PILOT.minFreeMonths + k);
   const hidden = [...s.decisions].filter(([, d]) => d === "hide").map(([k]) => k);
   const r = s.result;
   return (
@@ -124,6 +129,33 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
           )}
         </Card>
       </div>
+
+      <Card className="mt-8">
+        <H2>Pilot pricing</H2>
+        <p className="mt-1 text-sm text-muted">
+          {sub?.status === "trialing" && sub.trial_ends_at
+            ? `On ${planById(sub.plan)?.name ?? sub.plan} trial until ${fmtDate(new Date(sub.trial_ends_at))}, then ${fmtMoney(Number(sub.plan_price_cents ?? 0))}/mo. Changes here don't move a running trial.`
+            : `Pilot shops get ${terms.freeMonths} free months of C-Suite, then ${fmtMoney(priceFor(csuite, { pilot: true, freeMonths: terms.freeMonths }).unitCents)}/mo. Others pay ${fmtMoney(csuite.priceCents)}/mo after a free month. Applies when the shop starts its trial.`}
+        </p>
+        <form action={setPilotAction} className="mt-3 flex flex-wrap items-center gap-4">
+          <input type="hidden" name="org" value={loc.org_id} />
+          <label className="flex min-h-10 items-center gap-2">
+            <input type="checkbox" name="pilot" defaultChecked={terms.pilot} className="size-4" />
+            Pilot shop
+          </label>
+          <label className="flex items-center gap-2">
+            Free months
+            <select name="freeMonths" defaultValue={terms.freeMonths} className="h-10 rounded-control border border-line px-2">
+              {months.map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className={buttonClass({ variant: "secondary", className: "h-10" })}>Save</button>
+        </form>
+      </Card>
 
       <H2 className="mb-3 mt-8">Data health</H2>
       {issues.length === 0 ? (

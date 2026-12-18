@@ -173,7 +173,7 @@ export function ScorecardView({
             <span>See every leak, who owns it, and the plan to fix it.</span>
             {upgradeHref && (
               <Link href={upgradeHref} className={buttonClass({ variant: "green" })}>
-                Start your free month
+                Start your free trial
               </Link>
             )}
           </div>

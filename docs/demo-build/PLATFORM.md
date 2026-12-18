@@ -65,7 +65,9 @@ person; never show message bodies to other staff.
 
 ## Billing (trial)
 
-30-day free month, card required, on the plan they pick. Reminder email 3
+Pilot shops: 2–3 free months (per shop, set by staff on the shop's admin page;
+default 3), then $399/mo for C-Suite. Other shops: 30-day free month, then the
+standard price ($999/mo C-Suite). Card required, on the plan they pick. Reminder email 3
 business days before the first charge, one-click cancel in the app, and log
 every billing event. Check state automatic-renewal rules (disclosure at
 sign-up, reminder, easy cancel) with counsel before launch.

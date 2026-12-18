@@ -28,7 +28,7 @@ export default async function DevTeam() {
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-10">
         <h1 className="text-title font-medium">View the dashboard as each role</h1>
         <Card>
-          <p>Skip the wizard: connect the stand-in systems, score, save three targets, start the free month and add the sample team.</p>
+          <p>Skip the wizard: connect the stand-in systems, score, save three targets, start the free trial and add the sample team.</p>
           <form action={finishSetup} className="mt-3">
             <button className={buttonClass({ variant: "green" })}>Finish setup with sample data</button>
           </form>

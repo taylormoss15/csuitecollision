@@ -9,6 +9,7 @@ import type { Tile, TargetView } from "@/lib/dashboard/service";
 import type { WorkList } from "@/lib/connectors/sample-worklists";
 import { toggleStep } from "@/app/dashboard/actions";
 import { cn } from "@/lib/cn";
+import { PRICE_LINE } from "@/lib/billing/plans";
 
 export const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 export const fmtDay = (iso: string) => new Date(iso.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -25,10 +26,10 @@ export function Gate({ paid, title, body, children, canUpgrade = true }: { paid:
         <Card className="max-w-md text-center shadow-[0_10px_40px_rgba(0,0,0,0.18)]">
           <H2>{title}</H2>
           <p className="mt-2 text-muted">{body}</p>
-          <p className="mt-2 text-sm text-muted">C-Suite $499 a month per shop. MSO $399 per location. First month free.</p>
+          <p className="mt-2 text-sm text-muted">{PRICE_LINE}</p>
           {canUpgrade && (
             <Link href="/onboarding/trial" className={buttonClass({ variant: "green", className: "mt-4" })}>
-              Start free month
+              Start free trial
             </Link>
           )}
         </Card>
