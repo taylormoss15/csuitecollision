@@ -55,10 +55,12 @@ in person. This does it every day.
 The shop's existing LMS (largely unused today) and Mike's Claude tools plug in
 here: lessons are keyed by `metric.lesson` in `lib/scoring/config.ts`.
 
-## Pricing on the site today
+## Pricing (decided by Taylor, Dec 17)
 
-Scorecard $199/mo · C-Suite $499/mo (includes quarterly group call with Mike) ·
-MSO ≈ $399/location/mo.
+Scorecard free for good · C-Suite $999/mo (includes quarterly group call with
+Mike) · Pilot shops: 2–3 months of C-Suite free (staff set it per shop,
+default 3), then $399/mo · MSO ≈ $399/location/mo (not revisited). Prices live
+in `lib/billing/plans.ts`.
 
 ## Strategic angle
 

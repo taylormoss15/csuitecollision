@@ -149,7 +149,7 @@ export async function FoundStep({ ctx, db }: { ctx: Ctx; db: Db }) {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-control bg-ink p-4 text-white on-ink">
             <span>See all {leaks.length} leaks, who owns each one, and the plan to fix them.</span>
             <Link href="/onboarding/trial" className={buttonClass({ variant: "green" })}>
-              Start your free month
+              Start your free trial
             </Link>
           </div>
         )}

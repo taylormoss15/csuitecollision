@@ -27,7 +27,7 @@ export default async function Account() {
           <p className="mt-2 flex flex-wrap items-center gap-2">
             {plan?.name ?? "Scorecard"}
             <Chip tone={sub?.status === "trialing" || sub?.status === "active" ? "ok" : "wait"}>
-              {sub?.status === "trialing" ? "Free month" : sub?.status === "canceled" ? "Canceled" : sub?.status === "active" ? "Active" : "Free"}
+              {sub?.status === "trialing" ? "Free trial" : sub?.status === "canceled" ? "Canceled" : sub?.status === "active" ? "Active" : "Free"}
             </Chip>
           </p>
           {sub?.status === "trialing" && ends && (
@@ -40,7 +40,7 @@ export default async function Account() {
           )}
           {sub?.status !== "trialing" && sub?.status !== "active" && (
             <Link href="/onboarding/trial" className="mt-3 inline-block underline underline-offset-2">
-              Start your free month
+              Start your free trial
             </Link>
           )}
         </Card>

@@ -8,19 +8,20 @@ import { cn } from "@/lib/cn";
 const plans = [
   {
     name: "Scorecard",
-    price: "$199",
-    unit: "per month",
+    price: "Free",
+    unit: "for good",
     description: "Know where you stand, every month.",
-    features: ["Monthly KPI scorecard", "Top-line peer benchmarks"],
-    cta: "Start with Scorecard",
+    features: ["Your score and level in all 8 areas", "Top-line peer benchmarks", "Your #1 leak in dollars"],
+    cta: "Get my free scorecard",
   },
   {
     name: "C-Suite",
-    price: "$499",
+    price: "$999",
     unit: "per month",
-    description: "Every tool, and Mike in your corner.",
+    description: "Every insight, and Mike in your corner.",
     features: [
       "Everything in Scorecard",
+      "Every leak, who owns it and the plan to fix it",
       "All available tools",
       "Full peer benchmarks",
       "Every new tool included",
@@ -135,9 +136,9 @@ export function Pricing() {
 
         <Reveal>
           <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center justify-center gap-3 rounded-card bg-white px-6 py-5 text-center shadow-[0_0_0_1px_var(--color-line)] sm:flex-row sm:gap-4 sm:text-left">
-            <span className="font-mono text-[0.6875rem] tracking-[0.12em] text-green-dark">FOUNDING SHOPS</span>
+            <span className="font-mono text-[0.6875rem] tracking-[0.12em] text-green-dark">PILOT SHOPS</span>
             <span className="hidden h-4 w-px bg-line sm:block" aria-hidden="true" />
-            <p className="text-[0.9375rem]">The first 100 shops lock their rate for life.</p>
+            <p className="text-[0.9375rem]">Pilot shops get C-Suite free for 2–3 months, then $399 a month.</p>
           </div>
         </Reveal>
       </Container>

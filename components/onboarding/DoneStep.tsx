@@ -47,7 +47,7 @@ export async function DoneStep({ ctx, db }: { ctx: Ctx; db: Db }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-sm text-muted">Start your free month any time to unlock the full leak list and your plan.</p>
+            <p className="mt-2 text-sm text-muted">Start your free trial any time to unlock the full leak list and your plan.</p>
           )}
         </Card>
         <Card>
@@ -59,7 +59,7 @@ export async function DoneStep({ ctx, db }: { ctx: Ctx; db: Db }) {
             <li>Tomorrow 6:45 AM: your first morning email</li>
             {paid && sub && (
               <>
-                <li>{planById(sub.plan)?.name} free month: reminder 3 business days before the first bill</li>
+                <li>{planById(sub.plan)?.name} free trial: reminder 3 business days before the first bill</li>
                 <li>This week: kickoff call with Mike</li>
               </>
             )}

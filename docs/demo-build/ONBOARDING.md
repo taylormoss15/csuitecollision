@@ -19,12 +19,13 @@
 >   tabulation finishes, with progress per source and "we'll email you when
 >   it's ready; you'll pick up right here". Instant if we already have the
 >   shop's CCC data. Then: overall guess vs data, leak list with **only the
->   top leak visible** (the rest blurred behind "Start your free month"),
+>   top leak visible** (the rest blurred behind "Start your free trial"),
 >   per-area guess vs number, "What we can't measure correctly yet" (setup
 >   problems, each with what it blocks), and "Still coming in".
-> - **Start free month:** plan picker (Scorecard $199, C-Suite $499
->   recommended, MSO $399/location), card captured by the payment provider,
->   $0 today, first charge at day 30, reminder email 3 business days before,
+> - **Start free trial:** plan picker (Scorecard free, C-Suite $999
+>   recommended, or $399 for pilot shops, MSO $399/location), card captured
+>   by the payment provider, $0 today, first charge after the pilot's 2–3
+>   free months (day 30 for other shops), reminder email 3 business days before,
 >   one-click cancel. "Skip" keeps the free scorecard (score + top leak).
 > - **First targets** (needs the trial): top 3 recommendations pre-checked,
 >   "View more" reveals alternates, max 3. A separate "Fix what we can't
@@ -43,11 +44,11 @@
 > official score" marked. Team step has 10 rows with the business email
 > domain filled in (caret before the @). "What we found" shows the range they
 > guessed next to their 90-day average and how many levels apart.
-> **Pricing direction (Taylor, not final):** scorecard free for good (score,
-> levels, guesses vs numbers, TV scoreboard, #1 leak); paid C-Suite plan holds
-> the intelligence (full leak list, plan, lessons, role views, morning email,
-> follow-up), free for the first month with a card. The marketing site still
-> shows Scorecard at $199: change it if this is final.
+> **Pricing (Taylor, Dec 17):** scorecard free for good (score, levels,
+> guesses vs numbers, TV scoreboard, #1 leak); paid C-Suite plan holds the
+> insights (full leak list, plan, lessons, role views, morning email,
+> follow-up). Pilot shops get 2–3 free months with a card, then $399/mo;
+> the standard price is $999/mo.
 
 Goal: in about 20 minutes an owner connects their systems, guesses where they
 rank, sees what the data really says (including what's missing or set up

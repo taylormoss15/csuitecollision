@@ -8,8 +8,8 @@ export type EmailTemplate =
   | { name: "invite"; firstName: string; inviterName: string; businessName: string; role: string; email: string; link: string }
   | { name: "connect_request"; inviterName: string; businessName: string; systemName: string; link: string }
   | { name: "score_ready"; firstName: string; businessName: string; link: string }
-  | { name: "trial_started"; firstName: string; planName: string; firstChargeOn: string; reminderOn: string; amount: string; link: string }
-  | { name: "bill_reminder"; firstName: string; planName: string; firstChargeOn: string; amount: string; link: string }
+  | { name: "trial_started"; firstName: string; planName: string; trialLabel: string; firstChargeOn: string; reminderOn: string; amount: string; link: string }
+  | { name: "bill_reminder"; firstName: string; planName: string; trialLabel: string; firstChargeOn: string; amount: string; link: string }
   | { name: "trial_canceled"; firstName: string; planName: string }
   | { name: "partner_call_request"; name_: string; email: string; businessName: string }
   | { name: "setup_call_request"; name_: string; email: string; businessName: string; systemName: string }
@@ -43,12 +43,12 @@ export function renderEmail(t: EmailTemplate): { subject: string; text: string; 
       text = `Hi ${t.firstName},\n\nWe've finished crunching your numbers. See where you really rank, next to your guesses, and where the money is leaking:\n\n${t.link}${sign}`;
       break;
     case "trial_started":
-      subject = `Your free month of ${t.planName} has started`;
-      text = `Hi ${t.firstName},\n\nYour free month of ${t.planName} is on. Nothing is charged today.\n\n- ${t.reminderOn}: we email you a reminder\n- ${t.firstChargeOn}: first charge of ${t.amount}, unless you cancel\n\nCancel any time in one click:\n${t.link}${sign}`;
+      subject = `Your ${t.trialLabel} of ${t.planName} ${plural(t.trialLabel) ? "have" : "has"} started`;
+      text = `Hi ${t.firstName},\n\nYour ${t.trialLabel} of ${t.planName} ${plural(t.trialLabel) ? "are" : "is"} on. Nothing is charged today.\n\n- ${t.reminderOn}: we email you a reminder\n- ${t.firstChargeOn}: first charge of ${t.amount}, unless you cancel\n\nCancel any time in one click:\n${t.link}${sign}`;
       break;
     case "bill_reminder":
       subject = `Reminder: your first ${t.planName} bill is on ${t.firstChargeOn}`;
-      text = `Hi ${t.firstName},\n\nYour free month ends soon. On ${t.firstChargeOn} we'll charge ${t.amount}. To keep going, do nothing. To cancel, it's one click:\n\n${t.link}${sign}`;
+      text = `Hi ${t.firstName},\n\nYour ${t.trialLabel} ${plural(t.trialLabel) ? "end" : "ends"} soon. On ${t.firstChargeOn} we'll charge ${t.amount}. To keep going, do nothing. To cancel, it's one click:\n\n${t.link}${sign}`;
       break;
     case "trial_canceled":
       subject = `Your ${t.planName} plan is canceled`;
@@ -76,3 +76,5 @@ export function renderEmail(t: EmailTemplate): { subject: string; text: string; 
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
+
+const plural = (label: string) => /months/.test(label);

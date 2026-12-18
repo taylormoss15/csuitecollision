@@ -1,11 +1,12 @@
 /**
- * Free month and subscriptions. Stripe (REST, fetch only) when
+ * Free trial and subscriptions. Stripe (REST, fetch only) when
  * STRIPE_SECRET_KEY is set; otherwise stub mode, where "Use a test card" starts
- * the free month with no card. We never see or store card numbers: Stripe
+ * the free trial with no card. We never see or store card numbers: Stripe
  * Checkout collects them on Stripe's page.
  *
- * Rules (PLATFORM.md "Billing"): 30-day free month, card required for paid
- * plans, $0 today, our own reminder email 3 business days before the first
+ * Rules (PLATFORM.md "Billing"): pilot shops get 2–3 free months (per shop,
+ * set by staff) then the pilot price; other shops a 30-day free month. Card
+ * required for paid plans, $0 today, our own reminder email 3 business days before the first
  * charge, one-click cancel, every billing event in the activity log.
  */
 import "server-only";
@@ -14,7 +15,7 @@ import { logActivity } from "../activity";
 import { sendEmail } from "../email";
 import { appEnv } from "../app-env";
 import { createLinkToken } from "../auth";
-import { fmtDate, fmtMoney, planById, reminderDate, TRIAL_DAYS, type PlanId } from "./plans";
+import { fmtDate, fmtMoney, PILOT, planById, priceFor, reminderDate, trialEndFor, trialLabel, type PilotTerms, type PlanId } from "./plans";
 
 export interface SubscriptionRow {
   id: string;
@@ -26,11 +27,16 @@ export interface SubscriptionRow {
   provider_customer_id: string | null;
   provider_subscription_id: string | null;
   plan_price_cents: string | null;
+  pilot: boolean;
+  free_months: number;
 }
+
+export const termsOf = (s: Pick<SubscriptionRow, "pilot" | "free_months"> | null): PilotTerms =>
+  s ? { pilot: s.pilot, freeMonths: s.free_months } : { pilot: PILOT.open, freeMonths: PILOT.defaultFreeMonths };
 
 export async function getSubscription(db: Db, orgId: string): Promise<SubscriptionRow | null> {
   const rows = await db.query<SubscriptionRow>(
-    `select id, plan, status, locations, trial_ends_at::text, reminder_sent_at::text, provider_customer_id, provider_subscription_id, plan_price_cents::text
+    `select id, plan, status, locations, trial_ends_at::text, reminder_sent_at::text, provider_customer_id, provider_subscription_id, plan_price_cents::text, pilot, free_months
        from subscription where org_id = $1 order by created_at desc limit 1`,
     [orgId],
   );
@@ -52,7 +58,8 @@ interface Who {
 
 async function recordTrial(db: Db, who: Who, plan: PlanId, trialEnds: Date, ids: { customer?: string; subscription?: string } = {}) {
   const p = planById(plan)!;
-  const price = p.priceCents * (p.perLocation ? who.locations : 1);
+  const terms = termsOf(await getSubscription(db, who.orgId));
+  const { monthlyCents: price, pilot } = priceFor(p, terms, who.locations);
   await db.query(
     `update subscription set plan = $2, status = 'trialing', trial_ends_at = $3, locations = $4, plan_price_cents = $5,
             provider_customer_id = coalesce($6, provider_customer_id), provider_subscription_id = coalesce($7, provider_subscription_id),
@@ -62,12 +69,12 @@ async function recordTrial(db: Db, who: Who, plan: PlanId, trialEnds: Date, ids:
   );
   await logActivity(db, {
     orgId: who.orgId, personId: who.personId, channel: "system", kind: "trial_started", ref: plan,
-    meta: { trial_ends_at: trialEnds.toISOString(), price_cents: price, mode: appEnv.billingMode() },
+    meta: { trial_ends_at: trialEnds.toISOString(), price_cents: price, pilot, free_months: pilot ? terms.freeMonths : null, mode: appEnv.billingMode() },
   });
   await sendEmail(db, {
     to: who.email, orgId: who.orgId, personId: who.personId,
     template: {
-      name: "trial_started", firstName: who.firstName, planName: p.name,
+      name: "trial_started", firstName: who.firstName, planName: p.name, trialLabel: trialLabel(p, terms),
       firstChargeOn: fmtDate(trialEnds), reminderOn: fmtDate(reminderDate(trialEnds)),
       amount: `${fmtMoney(price)}${p.perLocation ? "/mo" : p.per}`,
       link: await createLinkToken(db, { personId: who.personId, purpose: "login", next: "/account" }),
@@ -75,9 +82,9 @@ async function recordTrial(db: Db, who: Who, plan: PlanId, trialEnds: Date, ids:
   });
 }
 
-/** Stub mode: start the free month without a card. */
+/** Stub mode: start the free trial without a card. */
 export async function startStubTrial(db: Db, who: Who, plan: PlanId) {
-  const ends = new Date(Date.now() + TRIAL_DAYS * 86400_000);
+  const ends = trialEndFor(planById(plan)!, termsOf(await getSubscription(db, who.orgId)));
   await recordTrial(db, who, plan, ends, { customer: "stub_cus", subscription: "stub_sub" });
 }
 
@@ -100,8 +107,8 @@ export async function cancelSubscription(db: Db, who: Who) {
  * due. Run from the cron route at least daily.
  */
 export async function sendDueReminders(db: Db) {
-  const due = await db.query<{ id: string; org_id: string; plan: PlanId; trial_ends_at: string; plan_price_cents: string; person_id: string; email: string; name: string | null }>(
-    `select s.id, s.org_id, s.plan, s.trial_ends_at::text, s.plan_price_cents::text, p.id as person_id, p.email, p.name
+  const due = await db.query<{ id: string; org_id: string; plan: PlanId; trial_ends_at: string; plan_price_cents: string; pilot: boolean; free_months: number; person_id: string; email: string; name: string | null }>(
+    `select s.id, s.org_id, s.plan, s.trial_ends_at::text, s.plan_price_cents::text, s.pilot, s.free_months, p.id as person_id, p.email, p.name
        from subscription s
        join membership m on m.org_id = s.org_id and m.role = 'owner' and m.ended_at is null
        join person p on p.id = m.person_id
@@ -118,7 +125,7 @@ export async function sendDueReminders(db: Db) {
     await sendEmail(db, {
       to: s.email, orgId: s.org_id, personId: s.person_id, kind: "bill_reminder_sent",
       template: {
-        name: "bill_reminder", firstName: s.name?.split(/\s+/)[0] || "there", planName: p.name,
+        name: "bill_reminder", firstName: s.name?.split(/\s+/)[0] || "there", planName: p.name, trialLabel: trialLabel(p, termsOf(s)),
         firstChargeOn: fmtDate(ends), amount: `${fmtMoney(Number(s.plan_price_cents))}/mo`,
         link: await createLinkToken(db, { personId: s.person_id, purpose: "login", next: "/account" }),
       },
@@ -141,11 +148,14 @@ async function stripe<T = Record<string, unknown>>(path: string, params: Record<
   return body;
 }
 
-/** Returns the Stripe Checkout URL that collects the card and starts a 30-day trial. */
+/** Returns the Stripe Checkout URL that collects the card and starts the free trial (pilot months or 30 days). */
 export async function createCheckout(db: Db, who: Who, plan: PlanId): Promise<string> {
   const p = planById(plan);
-  const price = p?.stripePriceEnv ? process.env[p.stripePriceEnv] : undefined;
-  if (!p || !price) throw new Error(`Stripe price for ${plan} is not configured (${p?.stripePriceEnv})`);
+  const terms = termsOf(await getSubscription(db, who.orgId));
+  const env = p ? priceFor(p, terms, who.locations).stripePriceEnv : undefined;
+  const price = env ? process.env[env] : undefined;
+  if (!p || !price) throw new Error(`Stripe price for ${plan} is not configured (${env})`);
+  const trialEnd = Math.floor(trialEndFor(p, terms).getTime() / 1000);
   const base = appEnv.baseUrl();
   const session = await stripe<{ url: string; id: string }>("checkout/sessions", {
     mode: "subscription",
@@ -153,7 +163,7 @@ export async function createCheckout(db: Db, who: Who, plan: PlanId): Promise<st
     client_reference_id: who.orgId,
     "line_items[0][price]": price,
     "line_items[0][quantity]": String(p.perLocation ? who.locations : 1),
-    "subscription_data[trial_period_days]": String(TRIAL_DAYS),
+    "subscription_data[trial_end]": String(trialEnd),
     "subscription_data[metadata][org_id]": who.orgId,
     "subscription_data[metadata][plan]": plan,
     payment_method_collection: "always",
@@ -203,4 +213,20 @@ export async function applyStripeEvent(db: Db, event: { type: string; data: { ob
     event.type === "invoice.payment_failed" ? "charge_failed" :
     event.type === "customer.subscription.deleted" ? "subscription_ended" : `stripe_${event.type.replace(/\./g, "_")}`;
   await logActivity(db, { orgId: row.org_id, channel: "system", kind, ref: subId, meta: { stripe_status: o.status ?? null } });
+}
+
+/**
+ * Staff: set a shop's pilot status and free months. Takes effect when the shop
+ * starts its trial; a trial already running keeps its dates.
+ */
+export async function setPilotTerms(db: Db, orgId: string, staffPersonId: string, terms: PilotTerms) {
+  const months = Math.round(terms.freeMonths);
+  if (months < PILOT.minFreeMonths || months > PILOT.maxFreeMonths) throw new Error(`Free months must be ${PILOT.minFreeMonths}–${PILOT.maxFreeMonths}`);
+  const before = await getSubscription(db, orgId);
+  if (!before) return;
+  await db.query("update subscription set pilot = $2, free_months = $3 where id = $1", [before.id, terms.pilot, months]);
+  await logActivity(db, {
+    orgId, personId: staffPersonId, channel: "web", kind: "admin_pilot_terms",
+    meta: { before: termsOf(before), after: { pilot: terms.pilot, freeMonths: months } },
+  });
 }

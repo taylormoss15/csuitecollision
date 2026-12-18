@@ -7,6 +7,7 @@
 import { revalidatePath } from "next/cache";
 import { requireStaff } from "@/lib/admin/auth";
 import * as svc from "@/lib/admin/service";
+import { setPilotTerms } from "@/lib/billing";
 import type { ExpertDef, RulesData, ScoringDraft } from "@/lib/admin/model";
 
 type Result = { error: string };
@@ -104,5 +105,14 @@ export async function addStaffAction(_: unknown, form: FormData): Promise<Result
 export async function removeStaffAction(form: FormData) {
   const { db, person } = await requireStaff();
   await svc.removeStaff(db, person, String(form.get("person")));
+  revalidatePath("/admin", "layout");
+}
+
+export async function setPilotAction(form: FormData) {
+  const { db, person } = await requireStaff();
+  await setPilotTerms(db, String(form.get("org")), person.id, {
+    pilot: form.get("pilot") === "on",
+    freeMonths: Number(form.get("freeMonths")),
+  });
   revalidatePath("/admin", "layout");
 }
