@@ -12,7 +12,9 @@ export type EmailTemplate =
   | { name: "bill_reminder"; firstName: string; planName: string; firstChargeOn: string; amount: string; link: string }
   | { name: "trial_canceled"; firstName: string; planName: string }
   | { name: "partner_call_request"; name_: string; email: string; businessName: string }
-  | { name: "setup_call_request"; name_: string; email: string; businessName: string; systemName: string };
+  | { name: "setup_call_request"; name_: string; email: string; businessName: string; systemName: string }
+  /** Written (from a preset) by C Suite staff in the admin console; sent as typed. */
+  | { name: "staff_message"; subject: string; body: string };
 
 const sign = "\n\nC Suite Collision";
 
@@ -59,6 +61,10 @@ export function renderEmail(t: EmailTemplate): { subject: string; text: string; 
     case "setup_call_request":
       subject = `Setup help request: ${t.systemName} for ${t.businessName}`;
       text = `${t.name_} (${t.email}) at ${t.businessName} picked "${t.systemName}", which we set up by hand. Reach out to book the onboarding call.`;
+      break;
+    case "staff_message":
+      subject = t.subject;
+      text = t.body;
       break;
   }
   const html = `<div style="font-family:-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.55;color:#101110;max-width:560px">${escapeHtml(text)

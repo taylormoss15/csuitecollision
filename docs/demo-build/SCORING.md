@@ -106,3 +106,14 @@ The leak model attaches dollars to it.
 - Profit-center GP benchmarks, direct labor %: BodyShop Business — https://www.bodyshopbusiness.com/?p=4386 and https://www.bodyshopbusiness.com/rethinking-shop-profitability/
 - Net profit brackets: 2017 FenderBender KPI survey — https://www.fenderbender.com/site-placement/home/article/11507754/2017-fenderbender-kpi-survey
 - Calibrations on initial estimate (< 45%): CCC — https://www.cccis.com/news-and-insights/posts/the-current-state-of-calibrations-a-turning-point-for-collision-repair
+
+## Changing the rules after launch (admin console)
+
+`lib/scoring/config.ts` is version 1, the code default. Staff change weights,
+anchors and gates in the admin console (`/admin/scoring`) as a draft, preview
+which shops move, then publish. Publishing saves the full config as a new
+`scoring_config` row (v2, v3, ...) with who published it and why, re-scores
+every shop under it, and leaves older score snapshots tagged with the version
+they were computed with. Rules for picking action items are versioned the same
+way in `action_rules_version`. Area weights must add up to 100 and each
+metric's anchors must run in one direction before a draft can be published.

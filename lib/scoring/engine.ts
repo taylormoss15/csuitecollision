@@ -3,7 +3,7 @@
  * the Metric Studio all share one implementation. Rules are documented in
  * docs/demo-build/SCORING.md and parameterised in ./config.
  */
-import { AREAS, LEVELS, METRICS, RULES, type AreaId, type Level, type Metric } from "./config";
+import { AREAS, LEVELS, METRICS, RULES, type Area, type AreaId, type Level, type Metric } from "./config";
 
 /** Raw metric values for one shop. Missing or null = no data for that metric. */
 export type ShopValues = Partial<Record<string, number | null>>;
@@ -82,7 +82,27 @@ export function levelThresholds(metric: Metric): { level: string; value: number 
   return LEVELS.map((l) => ({ level: l.name, value: valueForScore(l.min, metric.anchors) }));
 }
 
+/** The parts of the config that scoring reads. The admin console previews drafts by passing its own. */
+export interface ScoringParams {
+  areas: readonly Area[];
+  metrics: readonly Metric[];
+  rules: {
+    areaMinCoverage: number;
+    overallMinCoverageForFinal: number;
+    gates: { qualityFloor: number; qualityCapLevel: string; scanRateFloor: number; scanCapLevel: string };
+  };
+}
+
+/** Score with the live config. */
 export function scoreShop(values: ShopValues): ShopResult {
+  return scoreShopWith(values, { areas: AREAS, metrics: METRICS, rules: RULES });
+}
+
+/** Score with any config (the live one, or an admin draft for preview). */
+export function scoreShopWith(values: ShopValues, p: ScoringParams): ShopResult {
+  const AREAS = p.areas;
+  const METRICS = p.metrics;
+  const RULES = p.rules;
   const areas: AreaResult[] = AREAS.map((area) => {
     const ms = METRICS.filter((m) => m.area === area.id);
     const metrics: MetricResult[] = ms.map((metric) => {

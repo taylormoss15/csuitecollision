@@ -20,12 +20,33 @@ export interface TargetDef {
   owner: Role;
   ownerLabel: string;
   effort: Effort;
+  /** Admin console fields (lib/admin). Missing = defaults below. */
+  on?: boolean;
+  /** Where the training lives: "C Suite LMS", "Collision Advice", "I-CAR" or "Other link". */
+  trainingSource?: string;
+  /** Lesson or course title. Defaults to the metric's `lesson` in config. */
+  lesson?: string;
+  trainingLink?: string;
+  /** Steps to resolve, shown to the shop as a checklist. */
+  steps?: string[];
 }
 
-/** How many levels up a 90-day target aims (2 = a stretch, but reachable). */
-export const TARGET_LEVEL_JUMP = 2;
+/**
+ * How many levels up a 90-day target aims (2 = a stretch, but reachable).
+ * This and the next two are the code defaults; rules published in the admin
+ * console replace them at runtime (lib/scoring/live.ts).
+ */
+export let TARGET_LEVEL_JUMP = 2;
 /** Max active targets at once. */
-export const MAX_TARGETS = 3;
+export let MAX_TARGETS = 3;
+/** Suggestions worth less than this many dollars a month are left out (metrics with a money model only). */
+export let MIN_TARGET_DOLLARS = 0;
+/** Only lib/scoring/live.ts calls this. */
+export function setRuleSettings(s: { jump: number; max: number; minUsd: number }) {
+  TARGET_LEVEL_JUMP = s.jump;
+  MAX_TARGETS = s.max;
+  MIN_TARGET_DOLLARS = s.minUsd;
+}
 
 export const TARGETS: TargetDef[] = [
   { metricId: "leakage_capture_pct", name: "Bill every required operation", owner: "estimator", ownerLabel: "Estimators", effort: "Quick win" },

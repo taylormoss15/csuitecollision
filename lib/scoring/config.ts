@@ -12,7 +12,19 @@
  * Bump whenever an anchor, weight, gate or rule below changes. Every stored
  * score and self-rating records the version it was computed with (DATA-MODEL rule 3).
  */
-export const CONFIG_VERSION = 1;
+export const CODE_CONFIG_VERSION = 1;
+
+/**
+ * The live version. Starts as the code version; when the admin console has
+ * published a higher version (scoring_config table), lib/scoring/live.ts loads
+ * it, copies its anchors, weights and gates into the objects below, and moves
+ * this number up. Imports see the change (ES module live binding).
+ */
+export let CONFIG_VERSION = CODE_CONFIG_VERSION;
+/** Only lib/scoring/live.ts calls this. */
+export function setLiveConfigVersion(v: number) {
+  CONFIG_VERSION = v;
+}
 
 export type Direction = "higher" | "lower";
 export type AreaId =

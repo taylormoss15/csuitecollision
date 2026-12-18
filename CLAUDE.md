@@ -29,6 +29,13 @@ sign-in (`app/signin`, `app/auth/verify`), `app/account`, `app/welcome`,
   `lib/tv/service.ts`) and is managed at `/dashboard/tv`. Month-to-date
   production for both the TV and the owner home comes from `lib/tv/production.ts`.
   The TV never shows one person's miss: targets show the team, wins first names.
+- The staff admin console lives under `app/admin/**` (reads and writes in
+  `lib/admin/service.ts`, pure helpers in `lib/admin/model.ts`). Every page and
+  action calls `requireStaff()` (`STAFF_EMAILS` env or the `staff_member` table).
+  Published scoring and rules versions live in `scoring_config` and
+  `action_rules_version`; `lib/scoring/live.ts` applies the newest version
+  onto the config objects (refreshed from `getDb()` every 30 s), so code keeps
+  importing `lib/scoring/config.ts` and `plan-catalog.ts` as before.
 - Editable lists: `lib/onboarding/providers.ts` (systems),
   `lib/onboarding/plan-catalog.ts` (targets and data problems),
   `lib/billing/plans.ts` (plans), `lib/email/templates.ts` (email copy),

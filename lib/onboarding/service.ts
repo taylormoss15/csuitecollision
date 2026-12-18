@@ -353,6 +353,9 @@ export async function metricValues(db: Db, locationId: string): Promise<Record<s
   const rows = await db.query<{ metric_id: string; value: string }>(
     `select distinct on (metric_id) metric_id, value::text from metric_value
       where location_id = $1 and quality in ('ok','frozen') and value is not null
+        and metric_id not in (  -- numbers staff held out of the score until the shop's data is fixed (admin console)
+          select d.metric_id from data_health_issue d
+           where d.location_id = $1 and d.held_out and d.metric_id is not null and d.status in ('open','sent','expert'))
       order by metric_id, window_end desc, computed_at desc`,
     [locationId],
   );
@@ -556,7 +559,7 @@ export interface IssueRow {
 
 export async function listIssues(db: Db, locationId: string): Promise<IssueRow[]> {
   return db.query<IssueRow>(
-    "select id::text, issue_type, evidence, resolution from data_health_issue where location_id = $1 and resolved_at is null order by id",
+    "select id::text, issue_type, evidence, resolution from data_health_issue where location_id = $1 and resolved_at is null and kind = 'setup' order by id",
     [locationId],
   );
 }
@@ -696,7 +699,8 @@ export async function savePlan(db: Db, ctx: Ctx, picks: Suggestion[], issues: { 
         [ctx.locationId, p.metricId, p.from, p.to, owner[0]?.id ?? null, p.owner, p.monthly * 100],
       );
       const items: [string, string, number][] = [
-        ["train", `Train: "${p.lesson}" for ${p.ownerLabel.toLowerCase()}`, 30],
+        ...(p.steps ?? []).map((x): [string, string, number] => ["process", x, 30]),
+        ["train", `Train: "${p.lesson}"${p.trainingSource ? ` (${p.trainingSource})` : ""} for ${p.ownerLabel.toLowerCase()}`, 30],
         ["target", `Check-in: ${p.metricName} halfway to ${p.toText}`, 60],
         ["target", `Target: ${p.metricName} at ${p.toText}`, 90],
       ];

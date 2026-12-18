@@ -1,4 +1,5 @@
 "use server";
+import { hiddenMetrics } from "@/lib/admin/hidden";
 /**
  * Server actions for the onboarding wizard. Each one checks the session,
  * writes through lib/onboarding/service (which logs to activity_event), and
@@ -250,7 +251,7 @@ export async function togglePick(metricId: string) {
   const { db, ctx } = await requireCtx();
   const current =
     ctx.data.picked ??
-    suggestTargets(await svc.metricValues(db, ctx.locationId), await svc.profileOf(db, ctx.locationId))
+    suggestTargets(await svc.metricValues(db, ctx.locationId), await svc.profileOf(db, ctx.locationId), { hidden: await hiddenMetrics(db, ctx.locationId) })
       .slice(0, MAX_TARGETS)
       .map((s) => s.metricId);
   const next = current.includes(metricId) ? current.filter((x) => x !== metricId) : [...current, metricId].slice(-MAX_TARGETS);
@@ -270,7 +271,7 @@ export async function finishPlanAction() {
   if (hasPaidAccess(sub)) {
     const values = await svc.metricValues(db, ctx.locationId);
     const profile = await svc.profileOf(db, ctx.locationId);
-    const all = suggestTargets(values, profile);
+    const all = suggestTargets(values, profile, { hidden: await hiddenMetrics(db, ctx.locationId) });
     const picked = ctx.data.picked ?? all.slice(0, MAX_TARGETS).map((s) => s.metricId);
     const issues = (await svc.listIssues(db, ctx.locationId)).map((i) => {
       const def = DATA_ISSUES.find((d) => d.type === i.issue_type)!;
