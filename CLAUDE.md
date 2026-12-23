@@ -40,6 +40,9 @@ sign-in (`app/signin`, `app/auth/verify`), `app/account`, `app/welcome`,
   `lib/onboarding/plan-catalog.ts` (targets and data problems),
   `lib/billing/plans.ts` (plans), `lib/email/templates.ts` (email copy),
   `lib/dashboard/help-catalog.ts` (outside help in the action plan).
+- Real CCC ONE exports: read `docs/demo-build/CCC-DATA.md` before importing any
+  (report-to-table map, gaps, storage rules; draft tables in `ccc-schema-draft.sql`).
+  This repo is public: never commit shop files, names or results.
 
 ## Earlier task: the product demo
 
