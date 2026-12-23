@@ -34,7 +34,7 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     id: "ridgeline",
     name: "Ridgeline Collision (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 95, avgRO: 3700, techs: 6, missedPerRO: 118 },
+    profile: { monthlyROs: 95, avgRO: 3700, techs: 11, missedPerRO: 118 },
     connected: ["estimating", "management", "accounting", "payroll", "partsPlatforms", "googleBusiness", "listings"],
     values: {
       total_gp_pct: 37,
@@ -82,7 +82,7 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     id: "summit",
     name: "Summit Auto Body (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 140, avgRO: 4600, techs: 10, missedPerRO: 22 },
+    profile: { monthlyROs: 140, avgRO: 4600, techs: 12, missedPerRO: 22 },
     connected: [
       "estimating", "management", "accounting", "payroll", "partsPlatforms", "phones", "texting",
       "googleBusiness", "listings", "survey", "scanTools", "manualLog",
@@ -132,7 +132,7 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     id: "canyon",
     name: "Canyon Creek Collision (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 115, avgRO: 4200, techs: 8, missedPerRO: 64 },
+    profile: { monthlyROs: 115, avgRO: 4200, techs: 9, missedPerRO: 64 },
     connected: ["estimating", "management", "accounting", "payroll", "partsPlatforms", "googleBusiness", "listings", "manualLog"],
     values: {
       total_gp_pct: 45,
@@ -176,7 +176,7 @@ export const SAMPLE_SHOPS: SampleShop[] = [
     id: "mesa",
     name: "Mesa Verde Auto Body (sample)",
     city: "Sample City, CO",
-    profile: { monthlyROs: 55, avgRO: 3400, techs: 4, missedPerRO: 141 },
+    profile: { monthlyROs: 55, avgRO: 3400, techs: 5, missedPerRO: 141 },
     connected: ["estimating", "management"],
     values: {
       touch_time: 2.4,

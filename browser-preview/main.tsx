@@ -21,6 +21,8 @@ import ConnectOne from "@/app/connect/[category]/page";
 import Outbox from "@/app/dev/outbox/page";
 import Scorecard from "@/app/scorecard/page";
 import DemoShop from "@/app/demo/[shop]/page";
+import DemoYear from "@/app/demo/[shop]/year/page";
+import DemoToday from "@/app/demo/[shop]/today/page";
 import DashboardLayout from "@/app/dashboard/layout";
 import DashHome from "@/app/dashboard/page";
 import DashScores from "@/app/dashboard/scores/page";
@@ -57,7 +59,7 @@ function route(path: string): { page: Page; params: Record<string, string>; layo
   }
   if (a === "tv" && b) return { page: ShopTv as unknown as Page, params: { token: b } };
   if (a === "dev" && b === "team") return { page: DevTeam as unknown as Page, params: {} };
-  if (a === "demo") return { page: DemoShop as unknown as Page, params: { shop: b ?? "ridgeline" } };
+  if (a === "demo") return { page: (seg[2] === "year" ? DemoYear : seg[2] === "today" ? DemoToday : DemoShop) as unknown as Page, params: { shop: b ?? "ridgeline" } };
   return null;
 }
 
