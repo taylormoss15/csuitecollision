@@ -1,5 +1,4 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LeadButton } from "@/components/lead/LeadButton";
@@ -24,16 +23,9 @@ export function Hero() {
             <LeadButton source="hero" size="lg" arrow className="w-full sm:w-auto">
               See how your shop ranks
             </LeadButton>
-            <Link
-              href="#platform"
-              className="group inline-flex h-12 items-center gap-2 rounded-control px-4 text-base font-medium text-ink transition-colors hover:bg-mist"
-            >
-              Explore the platform
-              <ArrowRight
-                className="size-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+            <ButtonLink href="/demo/ridgeline" variant="secondary" size="lg" arrow className="w-full sm:w-auto">
+              See a sample shop
+            </ButtonLink>
           </div>
         </div>
 
