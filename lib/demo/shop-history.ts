@@ -4,15 +4,17 @@
  * lists instead of typed-in numbers. Nothing here comes from a real shop.
  *
  * How it stays in step with the scorecard: each shop's metric values in
- * lib/scoring/sample-shops.ts are the goal. calibrate() generates the jobs,
+ * lib/scoring/sample-shops.ts are the goal. tuneKnobs() generates the jobs,
  * measures them (lib/demo/measure.ts) and nudges the knobs until the last
- * 30 / 90 days land on that goal. The scorecard then shows the measured value.
+ * 30 / 90 days land on that goal. The result is saved in knobs.json, so a page
+ * view only generates once; "npm run demo:tune" rewrites it.
  *
  * Everything is placed in work days counted back from the latest Friday, so
  * the results never drift: only the calendar dates move as time passes.
  * Money is integer cents; field names follow repair_order in db/migrations.
  */
 import { SAMPLE_SHOPS, type SampleShop } from "@/lib/scoring/sample-shops";
+import KNOBS from "./knobs.json";
 import { measure, type MeasuredId } from "./measure";
 
 export const STAGES = [
@@ -204,7 +206,7 @@ const STEADY_DAYS = 66; // the scored window (90 calendar days): metrics sit at 
 
 /* ------------------------------------------------------------------ generator */
 
-type Knobs = Record<MeasuredId, number>;
+export type Knobs = Record<MeasuredId, number>;
 
 function generate(shop: SampleShop, story: Story, k: Knobs): ShopHistory {
   const goal = (id: MeasuredId) => (shop.values[id] as number | null | undefined) ?? FALLBACK[id];
@@ -369,16 +371,18 @@ function generate(shop: SampleShop, story: Story, k: Knobs): ShopHistory {
 }
 
 /** Measure, nudge each knob toward its goal, repeat. Fixed number of rounds, so it is always the same answer. */
-function calibrate(shop: SampleShop, story: Story): ShopHistory {
+export function tuneKnobs(shop: SampleShop): Knobs {
+  const story = STORY[shop.id];
   const goals = Object.fromEntries(
     Object.keys(FALLBACK).map((id) => [id, (shop.values[id] as number | null | undefined) ?? FALLBACK[id as MeasuredId]]),
   ) as Knobs;
   const k: Knobs = { ...goals, supplement_ratio_pct: goals.supplement_ratio_pct * 2, billing_leakage_pct: goals.billing_leakage_pct * 8, credits_over_30_pct: 0.2 };
-  let best = generate(shop, story, k);
+  let best = { ...k };
   let bestErr = Infinity;
   for (let round = 0; round < 14; round++) {
     const h = generate(shop, story, k);
     const got = measure(h, shop.profile);
+    const tried = { ...k };
     let err = 0;
     for (const id of Object.keys(goals) as MeasuredId[]) {
       err += Math.abs(got[id] / goals[id] - 1);
@@ -387,7 +391,7 @@ function calibrate(shop: SampleShop, story: Story): ShopHistory {
     }
     if (err < bestErr) {
       bestErr = err;
-      best = h;
+      best = tried;
     }
   }
   return best;
@@ -400,7 +404,7 @@ export function shopHistory(shopId: string): ShopHistory {
   if (!h) {
     const shop = SAMPLE_SHOPS.find((s) => s.id === shopId);
     if (!shop || !STORY[shopId]) throw new Error(`No sample history for ${shopId}`);
-    h = calibrate(shop, STORY[shopId]);
+    h = generate(shop, STORY[shopId], (KNOBS as Record<string, Knobs>)[shopId]);
     cache.set(shopId, h);
   }
   return h;

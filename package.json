@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "demo:check": "node scripts/check-demo-data.mjs",
+    "demo:tune": "node scripts/check-demo-data.mjs --tune",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

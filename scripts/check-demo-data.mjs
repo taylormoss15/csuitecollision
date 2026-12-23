@@ -1,12 +1,18 @@
 // Checks that the demo's made-up job history still matches the sample scorecards. Run: npm run demo:check
+// After changing the generator or a sample shop, run npm run demo:tune first to re-fit lib/demo/knobs.json.
+import { existsSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
+
+const KNOBS = "lib/demo/knobs.json";
+const tune = process.argv.includes("--tune");
+if (tune && !existsSync(KNOBS)) writeFileSync(KNOBS, "{}\n");
 
 const { outputFiles } = await build({
   stdin: {
     contents: `
       export { SAMPLE_SHOPS } from "@/lib/scoring/sample-shops";
       export { scoreShop } from "@/lib/scoring/engine";
-      export { shopHistory } from "@/lib/demo/shop-history";
+      export { shopHistory, tuneKnobs } from "@/lib/demo/shop-history";
       export { demoValues } from "@/lib/demo/summary";`,
     resolveDir: process.cwd(),
     loader: "ts",
@@ -14,6 +20,12 @@ const { outputFiles } = await build({
   bundle: true, write: false, format: "esm", platform: "node", tsconfig: "tsconfig.json",
 });
 const m = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
+
+if (tune) {
+  writeFileSync(KNOBS, JSON.stringify(Object.fromEntries(m.SAMPLE_SHOPS.map((s) => [s.id, m.tuneKnobs(s)])), null, 2) + "\n");
+  console.log(`Wrote ${KNOBS}. Now run npm run demo:check.`);
+  process.exit(0);
+}
 
 const problems = [];
 for (const s of m.SAMPLE_SHOPS) {

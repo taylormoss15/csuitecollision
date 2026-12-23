@@ -38,7 +38,8 @@ sign-in (`app/signin`, `app/auth/verify`), `app/account`, `app/welcome`,
   importing `lib/scoring/config.ts` and `plan-catalog.ts` as before.
 - The public demo is `app/demo/[shop]` (scorecard, `year`, `today`). Its made-up
   13 months of jobs come from `lib/demo/shop-history.ts`, measured by
-  `lib/demo/measure.ts`; run `npm run demo:check` after changing either.
+  `lib/demo/measure.ts`; after changing either, run `npm run demo:tune`
+  then `npm run demo:check`.
   The real CCC importer isn't built yet; when it is, it must load 12 full months.
 - Editable lists: `lib/onboarding/providers.ts` (systems),
   `lib/onboarding/plan-catalog.ts` (targets and data problems),
